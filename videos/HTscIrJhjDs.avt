@@ -1,0 +1,156 @@
+AGENTIC-VT 1.0
+
+[metadata]
+title: I Let Claude Code Deploy My Entire App (GoLive)
+channel: @octopusinc_
+duration: 07:41
+source: https://www.youtube.com/watch?v=HTscIrJhjDs
+upload_date: 20261001
+transcript_source: captions+frames
+route: visual
+
+---
+
+[00:00] [scene:talk]
+VISUAL: 
+AUDIO: 'Nowadays, our agents can build an app in five minutes. Then we try to put it online and that\'s a whole different story. This is go live, an agent skill. Instead of bouncing between six dashboards, copying API keys, editing DNS records, your environment variables,'
+
+[00:14] [scene:talk]
+VISUAL: 
+AUDIO: 'and trying to remember where that Stripe web hook secret went, this fixes practically all that. But it\'s not only what this skill can do, it\'s also what it refuses to do. Okay, great. Now, going live sounds like'
+
+[00:31] [scene:talk]
+VISUAL: 
+AUDIO: 'one step. As most of us know, that\'s not true because a lot of things are at play. We need hosting a database. You need sign on DNS on a domain that we own and an email domain that has to be'
+
+[00:44] [scene:talk]
+VISUAL: 
+AUDIO: 'verified, a Stripe web hook with its own signing secret. That\'s a lot of pieces here. And almost all of those services hand you credentials that you need to end up in the right place for both preview and production. The problem'
+
+[00:57] [scene:talk]
+VISUAL: 
+AUDIO: 'isn\'t that any one of those steps is especially hard. It\'s that you have to get every single one right. And to be fair, that\'s honestly where I usually break things. I don\'t mess up all six. I get five right. Then one tiny thing is'
+
+[01:10] [scene:talk]
+VISUAL: 
+AUDIO: 'botched and I wired it up all wrong. Maybe the web hook secret is wrong. Maybe the email DNS isn\'t finished. And I don\'t discover that while actually deploying. Heck, often it gets discovered when a customer pays for'
+
+[01:23] [scene:talk]
+VISUAL: 
+AUDIO: 'something and never gets a receipt. That\'s the problem Go live is trying to solve. How all these pieces go together and fast. And the rather cool thing here is how it actually solves it. It doesn\'t treat deployment like autopilot. It'
+
+[01:36] [scene:talk]
+VISUAL: 
+AUDIO: 'treats it more like this pre-flight checklist that we have to get through. First, it detects what your app needs. Then it writes an actual plan. You approve that exact plan, then it applies the changes. And after that, it checks'
+
+[01:50] [scene:talk]
+VISUAL: 
+AUDIO: 'whether those changes actually work. So, let me show you. If you enjoy coding tools that speed up your workflow, be sure to subscribe. We have videos coming out all the time. Now, this app already has its own Stripe checkout code.'
+
+[02:02] [scene:talk]
+VISUAL: 
+AUDIO: 'Remember that because it becomes important later. I\'m in Claude Code. I\'m just going to run /goive and we\'re going to tell it here. Help me take this app live. use test resources and watch what happens first.'
+
+[02:17] [scene:talk]
+VISUAL: 
+AUDIO: 'Nothing. Yeah, nothing. It doesn\'t deploy anything. What is it doing? It gives you a plan. Versel for hosting. Okay. Superbase for the database, resend for email, Stripe in test mode, and then'
+
+[02:30] [scene:talk]
+VISUAL: 
+AUDIO: 'it gives that plan an ID. Now I approve it. And what\'s it going to do? It\'s going to apply everything. But this next part is what I actually care about. It verifies the results for the web hook.'
+
+[02:43] [scene:talk]
+VISUAL: 
+AUDIO: 'It sends an unsigned request first and makes sure that request gets rejected. Then it checks that a properly signed test event makes it through. So I run a payment with a test card 4242 payment'
+
+[02:55] [scene:talk]
+VISUAL: 
+AUDIO: 'clears and at the end I got a live URL plus a written report showing what go live created but no secrets inside that report. So that\'s just a good path. Now let\'s look at how it\'s actually doing'
+
+[03:09] [scene:talk]
+VISUAL: 
+AUDIO: 'this. Go live is basically two pieces. There\'s a skill file which is the instruction manual your agent needs. Then there\'s a small node CLI which does the actual work. This isn\'t an MCP server. It\'s verified on clawed code and'
+
+[03:22] [scene:talk]
+VISUAL: 
+AUDIO: 'codecs. Anything else according to the author is unverified. So claw codeex. Then there\'s the important detail here. Go live doesn\'t create a fresh set of credentials for itself. It borrows the'
+
+[03:34] [scene:talk]
+VISUAL: 
+AUDIO: 'login you already have for things like forcell superbase neon reset. Stripe is the exception. There are gates everywhere. No plan ID, no apply. Want to delete something? That\'s a separate'
+
+[03:46] [scene:talk]
+VISUAL: 
+AUDIO: 'confirm destroy flag. Changing DNS, confirm DNS. Anything live on production, confirm live. But those confirmation flags are only half of all this because go live also has things in'
+
+[03:58] [scene:talk]
+VISUAL: 
+AUDIO: 'it that it simply refuses to do. Anything that costs money, it refuses outright, which is really nice. Buying something, upgrading a plan, signing up for a new account, it doesn\'t just warn you. That step just doesn\'t actually'
+
+[04:11] [scene:talk]
+VISUAL: 
+AUDIO: 'run. It will never buy a domain. It will never buy anything for you. You have to still bring your own. And when you tear everything back down when you\'re done, go live only deletes resources that can prove it created. This isn\'t trying to'
+
+[04:23] [scene:talk]
+VISUAL: 
+AUDIO: 'give an agent unlimited access to your infrastructure. is trying to automate the boring part without pretending that every action should be automated. Now, we already have a bunch of tools out here. This is like a skill. It\'s a new'
+
+[04:35] [scene:talk]
+VISUAL: 
+AUDIO: 'tool. Versel and Netlefly integrations work great if you stay inside one host. Terraform and SST can do far more than this, but you\'re writing and committing infrastructure code. Then, of course, we\'ve got your AI app builders now,'
+
+[04:48] [scene:talk]
+VISUAL: 
+AUDIO: 'Lovable, Bold, V0ero, which deploy onto their own infrastructure. Go live covers far fewer resources than any of those. What it\'s offering instead is different. Any repo, your accounts, one'
+
+[05:00] [scene:talk]
+VISUAL: 
+AUDIO: 'conversation, and a written report showing what it changed. But with all this, there are a few caveats that I should still hit on. These might be the most candid docs I\'ve seen on a repo this new. Remember all those'
+
+[05:12] [scene:talk]
+VISUAL: 
+AUDIO: 'confirmation flags? The maintainer\'s own trust document points out something important. Those yes and confirmation flags are arguments the agent passes you on behalf. Nothing records that an actual human said yes to. And if your'
+
+[05:26] [scene:talk]
+VISUAL: 
+AUDIO: 'agent is already logged into one of those providers, it can write there without using go live at all. So I wouldn\'t think of these gates as like a hard lock. They don\'t stop an agent from deciding to take a completely different route. Then there\'s the whole stripe'
+
+[05:39] [scene:talk]
+VISUAL: 
+AUDIO: 'key. It sits in a plain text file inside your home config folder. That file is locked to your user account, but it isn\'t in the keychain and it isn\'t encrypted. The releases also aren\'t cryptographically signed. Then there\'s'
+
+[05:52] [scene:talk]
+VISUAL: 
+AUDIO: 'another Stripe issue that could easily catch you. Preview defaults to Stripe test mode. Production defaults to live mode. So if you don\'t have live keys yet, you have to switch production back and test yourself. And the tearown isn\'t'
+
+[06:05] [scene:talk]
+VISUAL: 
+AUDIO: 'a perfect reset either. Go Live can remove the host project, web hooks, email keys, and the DNS records it tagged, but it can\'t delete Superbase or Neon projects. Your database stays behind. You have to delete that'
+
+[06:19] [scene:talk]
+VISUAL: 
+AUDIO: 'manually. And in the creator\'s own test run, email from a brand new subdomain might even land in spam. Then there\'s the whole coverage. Right now, only two hosts and two databases have real adapters. Versell and Netlefi,'
+
+[06:32] [scene:talk]
+VISUAL: 
+AUDIO: 'Superbase, and Neon. There\'s one final thing here worth knowing before you trust this with anything important. This is way too early with just one author and 6365 commits. And somehow the repo is already'
+
+[06:44] [scene:talk]
+VISUAL: 
+AUDIO: 'sitting at over a,000 stars in just a few days. I can\'t tell you whether that is organic or not. There\'s also a commercial deploy product called Tofu linked from the repo\'s homepage while the readme says there is no go live'
+
+[06:57] [scene:talk]
+VISUAL: 
+AUDIO: 'account. I couldn\'t confirm how those two are connected. So, this is very early stuff and I would treat it that way. For the last year, most agent tools have been asking one question. Can the agent do it? Go live is resulting to'
+
+[07:10] [scene:talk]
+VISUAL: 
+AUDIO: 'something different. What should the agent be allowed to do? And after it does something, how do you prove what happened? Because if agents are going to touch any real infrastructure, which they do a lot, the hard problem isn\'t'
+
+[07:22] [scene:talk]
+VISUAL: 
+AUDIO: 'just making them capable. It\'s making their actions understandable, limited, and reversible. So, here\'s the question. Would you let an AI agent touch your Stripe account? You can drop it in the comments. If you enjoy coding tips and'
+
+[07:34] [scene:talk]
+VISUAL: 
+AUDIO: 'tricks like this, be sure to subscribe to the Better Stack channel. We\'ll see you in another'

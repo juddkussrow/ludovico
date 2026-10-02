@@ -1,0 +1,400 @@
+AGENTIC-VT 1.0
+
+[metadata]
+title: M5 Ultra vs 2 DGX Sparks… The Number You're Not Looking At
+channel: @octopusinc_
+duration: 20:37
+source: https://www.youtube.com/watch?v=_yrw6c5gw3E
+upload_date: 20261001
+transcript_source: captions+frames
+route: visual
+
+---
+
+[00:00] [scene:talk]
+VISUAL: 
+AUDIO: 'Are you thinking what I\'m thinking? These edges are way too sharp. You should not let your kids play with them. It even says so on the box. I\'ve got the M5 Ultra Max Studio here. 256 GB and two DGX Sparks. And go. And there they go.'
+
+[00:12] [scene:talk]
+VISUAL: 
+AUDIO: 'Okay. Both wrote exactly 800 tokens. 38.7 tokens a second on the M5 Ultra and 34.3 on the dual DGX Spark cluster. That\'s basically neck and neck. But'
+
+[00:24] [scene:talk]
+VISUAL: 
+AUDIO: 'we\'ll discover that there are quite a number of differences here. And this is the closest these two are going to get for the rest of the video. So, here\'s what we\'ve got on this side. This is the brand new M5 Ultra. Top of the line'
+
+[00:37] [scene:talk]
+VISUAL: 
+AUDIO: 'right now with 256 gigs of memory all in one box. And in this corner, we\'ve got two DJX Sparks. Each one of them has 128 GB. That\'s also 256 when you add them together. and they\'re connected by one'
+
+[00:52] [scene:talk]
+VISUAL: 
+AUDIO: 'fat 200 GB cable. That cable runs something called Rocky. Not that Rocky. RDMMA over converged Ethernet. It\'s like an acronym within an acronym. R is for RDMA, which is remote direct memory'
+
+[01:06] [scene:talk]
+VISUAL: 
+AUDIO: 'access. So basically, they can write into each other\'s memory directly. The MAC as configured here is $14,000 because it\'s got the 8 TBTE drive in there. The Sparks have 4 TB each. So'
+
+[01:18] [scene:talk]
+VISUAL: 
+AUDIO: 'together they\'re also 8 TB. And the Sparks when they came out they were 4 grand each. Now they\'re almost 5 grand each. So that\'s 10. Still cheaper than this. Plus the expensive cable. If'
+
+[01:30] [scene:talk]
+VISUAL: 
+AUDIO: 'you\'re a developer running big models locally or you want to serve a small team, you should watch this video. And if you\'re not, you should also watch this video cuz it\'s pretty cool stuff. Merlin AI. It\'s an all-in-one AI tool'
+
+[01:42] [scene:talk]
+VISUAL: 
+AUDIO: 'and they gave my audience a big discount. I keep multiple AI tools around because each one is good at something, but it gets really expensive and bouncing between tabs breaks my focus. Merlin AI puts Chad GPT, Claw,'
+
+[01:55] [scene:talk]
+VISUAL: 
+AUDIO: 'Gemini, and more in one place so I can pick the best one for the moment, whether I\'m coding, researching, or writing for a video. Watch this. I click the Merlin AI extension, chat with the'
+
+[02:07] [scene:talk]
+VISUAL: 
+AUDIO: 'web page to summarize what I\'m reading, and pull out the important parts. And I even have my choice of models right at my fingertips. If I need something deeper, I turn on deep research. And it builds a clean, structured report from multiple sources. And it also has quick'
+
+[02:19] [scene:talk]
+VISUAL: 
+AUDIO: 'modes like web, academic, and Reddit search. If you pay separately, Chad GPT is $20. Claude is $20. Gemini is $20. And that adds up fast. Merlin AI is cheaper because they buy AI API access'
+
+[02:32] [scene:talk]
+VISUAL: 
+AUDIO: 'in bulk. APIs cost less than the $20 plans. And most people don\'t even use $20 worth of API in a month. And here\'s the discount. I click pricing, continue. It takes me to Stripe. I enter the promo'
+
+[02:45] [scene:talk]
+VISUAL: 
+AUDIO: 'code and the total drops to $60 for the year. That\'s basically five bucks a month. I don\'t know how long this deal will be available, so grab it soon. The link is in the description. Now, two sparks just don\'t turn into one'
+
+[02:58] [scene:talk]
+VISUAL: 
+AUDIO: 'big computer magically. VLM, which is this high throughput and memory efficient inference and serving engine for LLMs. This is the software that most NVIDIA setups run and it splits the'
+
+[03:12] [scene:talk]
+VISUAL: 
+AUDIO: 'model across both of them. In this case, it\'s called Tensor Parallel. There\'s other kinds of parallelism and I talk about that in other videos, but today we\'re doing tensor parallel. And what that means is that every layer of the model gets cut in half, one half on each'
+
+[03:25] [scene:talk]
+VISUAL: 
+AUDIO: 'spark. For every single token, both boxes do their half. Then they swap results over the cable before the next layer can even start. So that\'s a lot of back and forth over a cable like this.'
+
+[03:37] [scene:talk]
+VISUAL: 
+AUDIO: 'This is a QSFP cable it\'s called. That\'s just that standard right there. So why bother with two? Well, modern models today are perfect fit for two of them. Deepseek V4 Flash, for example, that\'s'
+
+[03:50] [scene:talk]
+VISUAL: 
+AUDIO: 'about 150 160 GB. It doesn\'t fit on one 128 gig Spark. And yeah, I I tried loading it once. It didn\'t work out so well. Plus, you need extra space for context. Once you load it across two of'
+
+[04:03] [scene:talk]
+VISUAL: 
+AUDIO: 'them, each node is holding just a little bit over 100 gigs. I got it loaded on both of them right now. We got 111 gigs. It\'s just showing one of them right now out of 128. And that\'s with extra system stuff going on, too. So, each one gets'
+
+[04:16] [scene:talk]
+VISUAL: 
+AUDIO: 'half the model plus a little room to work. And the Mac just loads the whole thing on one box. Just a quick note, I\'m running the same model on both machines, but it\'s not the same file. Each file is rounded down to four bits or quantiz, so'
+
+[04:29] [scene:talk]
+VISUAL: 
+AUDIO: 'it\'s smaller and faster. The Sparks are running VLM. Like I mentioned, Llama CPP, a popular tool, works there, too. But VLM is Nvidia\'s go-to for this kind of split. On the Mac, I tested both'
+
+[04:42] [scene:talk]
+VISUAL: 
+AUDIO: 'Llama CPP and MLX. Sometimes one wins and sometimes the other one wins, and I\'ll point that out as we go. So, I\'m going to be running DeepS V4 Flash, Quen 3.8 Flash Next. That\'s'
+
+[04:54] [scene:talk]
+VISUAL: 
+AUDIO: 'another pretty new one that\'s requires two sparks cuz it\'s large enough. Now, every time you generate tokens, it actually happens in two steps. And I know some of you already know all this, but this is for the newcomers. First,'
+
+[05:07] [scene:talk]
+VISUAL: 
+AUDIO: 'the model reads your whole prompt all at once. That\'s pure math. It\'s matrix multiplication. So, whichever box has more compute wins. Usually, that stuff happens on the GPU. So, the more'
+
+[05:19] [scene:talk]
+VISUAL: 
+AUDIO: 'powerful GPUs get the job done faster. And that time is your time to first token that waiting of the GPU number crunching. Then it takes that answer and writes one token at a time. And every'
+
+[05:31] [scene:talk]
+VISUAL: 
+AUDIO: 'token is another trip through memory for the model\'s weights. Weights is just basically a collection of numbers. A huge collection of numbers. Many many gigabytes of collections of numbers. That\'s the files that you download. So'
+
+[05:43] [scene:talk]
+VISUAL: 
+AUDIO: 'because for every token we use in the memory, the writing of the answer comes down to memory speed. In other words, the second part of inference is token generation and it\'s reliant on memory bandwidth. So let\'s take a look at'
+
+[05:55] [scene:talk]
+VISUAL: 
+AUDIO: 'writing. That\'s that second part. And this is the race from the start, the one I showed you in the beginning. A slightly different uh version of it, but very close numbers cuz I ran it multiple times. A short prompt with one user. I\'m pointing over here cuz I have my charts'
+
+[06:08] [scene:talk]
+VISUAL: 
+AUDIO: 'over here. In Deep Seek, we\'re getting about 38 tokens per second on the M5 Ultra and also about 38 tokens per second on the uh Dual Sparks. That\'s basically a tie. Both are going a pretty'
+
+[06:20] [scene:talk]
+VISUAL: 
+AUDIO: 'decent speed. This is a big model, so that\'s not bad at all. With Quan, we have a little bit of a difference there. 45 tokens per second on the Mac and 38 tokens per second on the dual sparks. That one I\'ll give to the Mac. Why did'
+
+[06:32] [scene:talk]
+VISUAL: 
+AUDIO: 'that happen? Well, my best guess is memory. Apple says the M5 Ultra has 1.2 terab per second of memory bandwidth. That\'s a lot. Each Spark is rated at 273 GB a second, significantly less. And on'
+
+[06:46] [scene:talk]
+VISUAL: 
+AUDIO: 'top of that, they\'re syncing over a cable that I measured at about 111 GB. Not the 200 it\'s rated for, but still pretty good. But I didn\'t test how much that cable actually slows things down, so take this with a grain of salt. But'
+
+[06:59] [scene:talk]
+VISUAL: 
+AUDIO: 'the Mac has another trick. The engine you pick for the model matters a lot. For example, DeepSeek on Llama CPP writes at about 40 tokens per second, but you take the same model and use MLX'
+
+[07:11] [scene:talk]
+VISUAL: 
+AUDIO: 'instead and you\'re getting 53 tokens per second. That\'s 34% faster just from switching software. And on Llama CPP served exactly the same way. The MAC and the Sparks were within 2%. So yeah,'
+
+[07:23] [scene:talk]
+VISUAL: 
+AUDIO: 'that\'s faster than Spark\'s 38 tokens a second, but I only tested DeepSeek on MLX in process. That\'s the benchmark talking straight to the engine, not served over HTTP like a real chat server. Anyway, I\'m collecting'
+
+[07:37] [scene:talk]
+VISUAL: 
+AUDIO: 'information. Okay, I\'m trying my best to do all the tests that I can. There\'s a lot of tests that can be done, but so far the Mac is looking pretty good. Now, just a quick little primer on tokens. A token is about 3/4 of a word'
+
+[07:50] [scene:talk]
+VISUAL: 
+AUDIO: 'about there. So, a common thing you\'ll hear is 32K or 32,000 tokens, which is kind of like a typical modern starting point. You start from there and you go up for context size. And that\'s about'
+
+[08:02] [scene:talk]
+VISUAL: 
+AUDIO: '24,000 words, which is roughly a 100page document. How long is it going to take you to read a 100page document, huh? I bet it\'s not going to take 30 seconds or however many seconds. We\'ll find out.'
+
+[08:16] [scene:talk]
+VISUAL: 
+AUDIO: 'Now, reading or prompt processing, that\'s the GPU cranking away. Remember, I started small. At 2,000 tokens, both start fast, but the sparks turn out to be twice as'
+
+[08:29] [scene:talk]
+VISUAL: 
+AUDIO: 'quick. Quen 1.5 seconds on the Mac, 85 seconds on the dual sparks. Deepseek, 2 and 1/2 seconds on the Mac, one and a/4 seconds on the dual sparks. You won\'t'
+
+[08:41] [scene:talk]
+VISUAL: 
+AUDIO: 'care. It\'s only a 2,00 token prompt. You probably won\'t even notice if you sneeze. By the time you wipe your nose, it\'s done. But you might care later. We\'ll get to that. On Quen, the max'
+
+[08:54] [scene:talk]
+VISUAL: 
+AUDIO: 'faster writing even wins it back after a couple of hundred tokens. If we make that prompt a little longer, at 8,000 tokens, Deepseek takes about 4 seconds on the sparks and about 10 seconds on the Mac. We double it to 16,000 and the'
+
+[09:07] [scene:talk]
+VISUAL: 
+AUDIO: 'max weight doubles also to 21 seconds. Now, you\'re going to have to sneeze a few times and wipe your nose a few times, huh? Yeah, you\'re going to notice this one. So, let\'s go big.'
+
+[09:19] [scene:talk]
+VISUAL: 
+AUDIO: 'Okay, I know you some of you going to say like, "Oh, 32,000 is not big." Let\'s just take it one step at a time. Okay, this time I\'m using a real codebase. 32,000. Boom. There\'s 14 Python files in here. Ah, the DJX Sparks started'
+
+[09:33] [scene:talk]
+VISUAL: 
+AUDIO: 'streaming already, which means they\'re generating tokens. Now we\'re past the calculation stage and the Mac is still reading the prompt. It\'s still processing. We\'re at 17 seconds for the two DJX Sparks. We\'re done. And yeah,'
+
+[09:45] [scene:talk]
+VISUAL: 
+AUDIO: 'the Mac is still thinking. Still reading the prompt. Yeah, 50 seconds. I can hear it generating. Yeah. But yeah, that\'s a big difference there. 300 tokens'
+
+[09:57] [scene:talk]
+VISUAL: 
+AUDIO: 'generated. 32,000 prompt tokens. Now, if you look down here, Spark 17 seconds to Mac Studios 50 seconds. That\'s about three times the weight. But hold on, don\'t run away yet buying the Sparks.'
+
+[10:10] [scene:talk]
+VISUAL: 
+AUDIO: 'Some of you might still want to pick up that Mac. I\'ll let you know why. Now, here on this chart, this is where I used a slightly shorter prompt, but the ratio is about the same. So, we got 44 seconds'
+
+[10:23] [scene:talk]
+VISUAL: 
+AUDIO: 'on the M5 Ultra and 16.5 on the dual sparks. Quen 26 seconds on the Ultra, 11.2 on the Sparks. So, 2.4 times faster. Not even close. And after that,'
+
+[10:35] [scene:talk]
+VISUAL: 
+AUDIO: 'it kind of keeps going. Double the prompt, double the weight. Now, with the sparks, I did push them all the way up to 128,000 tokens. I didn\'t run the Mac at 128,000 tokens because I kind of saw a pattern here. And if it kept its 32k'
+
+[10:49] [scene:talk]
+VISUAL: 
+AUDIO: 'pace, it would have been over 3 minutes of waiting. So, it only slows down as the prompt gets longer. The Sparks did it in 72 seconds. Still way faster than the M3 Ultra. Okay. All right. Not'
+
+[11:01] [scene:talk]
+VISUAL: 
+AUDIO: 'trying to make excuses. I\'m just saying we we still have improvements overall. Well, let\'s go back to that codebased race. Deepse seek with a 32k prompt. The'
+
+[11:13] [scene:talk]
+VISUAL: 
+AUDIO: 'spark gets about a 30-cond head start. After that, on llama CPP, the writing speed is a tie. Quen\'s different. The sparks start about 15 seconds ahead, but the Mac gains a few thousand of a second'
+
+[11:26] [scene:talk]
+VISUAL: 
+AUDIO: 'in every token. divide one by the other and by my math, the Mac needs a few thousand tokens in order to catch up. I didn\'t time that one. It\'s an estimate, but that\'s quite a lot. It\'s a whole new file basically. So big inputs favor the'
+
+[11:38] [scene:talk]
+VISUAL: 
+AUDIO: 'Spark. Big output favors the MAC, at least on Quen. This is one of the reasons we have a lot of interest in doing this kind of disagregated prefill decode using both the Sparks and a Mac.'
+
+[11:50] [scene:talk]
+VISUAL: 
+AUDIO: 'Sparks will do the prefill, Max will do the decode. I did a video about this, an early early prototype a couple months ago. I\'ll link to it down below. You can check it out. It\'s interesting. But this is a new project by this guy Ash Hart.'
+
+[12:03] [scene:talk]
+VISUAL: 
+AUDIO: 'You can check it out. He\'s on Twitter. He\'s posting a lot about this stuff now. But there\'s one thing that takes the edge off. You always see demos of, oh, uh, you know, these things when they\'re'
+
+[12:15] [scene:talk]
+VISUAL: 
+AUDIO: 'kicked off fresh, the prompt processing speed is so different. That\'s not how it happens in the real world. In a real scenario, in the same session, the servers keep what they\'ve already read.'
+
+[12:27] [scene:talk]
+VISUAL: 
+AUDIO: 'There\'s a cache with 16,000 tokens of context. The first ask took 21 seconds on the Mac and 8.3 seconds on the Sparks. All right, we\'ve already seen this part, but the follow-up question, 3'
+
+[12:40] [scene:talk]
+VISUAL: 
+AUDIO: 'seconds on the Mac, 1.4 seconds on the Sparks. Yes, the sparks are still a little bit faster, but you pay for that long read only once per session, not every time. And I recently made a video'
+
+[12:53] [scene:talk]
+VISUAL: 
+AUDIO: 'for members of the channel uh detailing different techniques for how to speed things up and includes prefix caching. Thanks to the members of the channel, by the way. Really appreciate you. Sometimes they get extra videos uh when I get a chance to record them.'
+
+[13:06] [scene:talk]
+VISUAL: 
+AUDIO: 'Appreciate you all. Anyway, and that\'s how coding tools actually work. Your agent sends the code base once, the server keeps it, and every new question only adds a little bit on top. So that long wait is mostly an initial first'
+
+[13:19] [scene:talk]
+VISUAL: 
+AUDIO: 'question cost, not an every question cost. Where it hurts the most is when the context keeps changing. Obviously, a new repo, big new files, or a long session that outgrows the cache. Those'
+
+[13:31] [scene:talk]
+VISUAL: 
+AUDIO: 'are all possibilities. Another thing I found when running Frontier models is when you\'re changing a model like from Opus 5 to Opus 5.5 or Fable 1.1, you have to recalculate all that and the'
+
+[13:44] [scene:talk]
+VISUAL: 
+AUDIO: 'initial hit is longer usually. But we\'re not talking about Frontier models now. We\'re talking about local. All right. Same ideas though apply. Can MLX rescue the Mac on reading speed? Well, on Quen, it\'s kind of a split.'
+
+[13:59] [scene:talk]
+VISUAL: 
+AUDIO: 'Llama CPP writes faster and MLX reads faster. MLX gets through 32K in about 19 seconds instead of 26. That\'s still behind the Spark\'s 11 seconds. And for DeepSeek, even at MLX\'s best reading'
+
+[14:13] [scene:talk]
+VISUAL: 
+AUDIO: 'speed, 32,000 tokens would take at least 22 seconds, probably closer to 30. Yes, that\'s also slower than the Sparks. Whether MLX lets the Mac win that race back, I don\'t know yet. I haven\'t run'
+
+[14:25] [scene:talk]
+VISUAL: 
+AUDIO: 'deep yet on MLX with longer prompts or multiple users. told you there\'s a lot of tests to do and I\'m crunching through them. More than one user or the number of'
+
+[14:37] [scene:talk]
+VISUAL: 
+AUDIO: 'concurrencies sometimes it\'s called you\'ll see a bigger number quoted usually and it\'s the total speed of the throughput of all the tokens generated for all the users. But careful with that number though because it shows'
+
+[14:49] [scene:talk]
+VISUAL: 
+AUDIO: 'everybody\'s number. It\'s everyone\'s tokens added up. Each person only gets a slice. The server writes for everyone together. And when somebody new shows up, well, the server has to stop and read their prompt, too, which uh is'
+
+[15:02] [scene:talk]
+VISUAL: 
+AUDIO: 'going to add to that initial calculation. On the Mac, that reading is slower past about four users. It\'s spending more time reading than writing. So, at that point, everyone\'s slice shrinks a little bit. And you can see it'
+
+[15:14] [scene:talk]
+VISUAL: 
+AUDIO: 'on the Mac, Deepseek peaks at four users, 66 tokens per second there. That\'s total. Then it drops to 46 tokens per second for eight users. But the sparks, they keep climbing to 70 tokens'
+
+[15:26] [scene:talk]
+VISUAL: 
+AUDIO: 'per second, and I haven\'t done 16, so I don\'t know where it drops off uh TBD. Now, give everybody 8,000 tokens of chat history, and at eight users, the Mac'
+
+[15:38] [scene:talk]
+VISUAL: 
+AUDIO: 'does about 11 tokens per second. The Sparks, 25, and that\'s total. But the real pain is the wait. Each person on the Mac waits over a minute for the first word and then gets about five tokens a second. on a Sparks it\'s about'
+
+[15:51] [scene:talk]
+VISUAL: 
+AUDIO: '24 second wait and then about seven tokens per second. So yeah, sharing these machines, keep it to yourself. All right, you can do it, but use smaller models maybe or yeah, there\'s there\'s different ways of'
+
+[16:05] [scene:talk]
+VISUAL: 
+AUDIO: 'splitting these machines up, but just don\'t use big models for a lot of people. It\'s not going to turn out so well. Looking at Quen here at eight users, the Sparks put out 120 tokens a second total. That\'s pretty good. Yeah,'
+
+[16:18] [scene:talk]
+VISUAL: 
+AUDIO: 'that\'s way better than DeepSeek. The Mac does 66 in Llama CVP and 70 in MLX. And for that, I used OMLX, which is a new tool, newish. There it is. No more waiting on your Mac. Well, there is some'
+
+[16:31] [scene:talk]
+VISUAL: 
+AUDIO: 'waiting. Okay. Really, the Mac is a machine for one person, maybe two. The Sparks are a little bit better for a small team, maybe four people. Eight. You\'re pushing it. Now, I didn\'t start'
+
+[16:43] [scene:talk]
+VISUAL: 
+AUDIO: 'out with two sparks. I went to four and then eight. That was a much bigger project. It was actually experimental, more like uh with breakout cables and extra switches that I had to buy. I made a whole video about it. Compared to that, two sparks is kind of a perfect'
+
+[16:55] [scene:talk]
+VISUAL: 
+AUDIO: 'setup. It\'s just one cable. And Nvidia\'s developer site build.envidia.com/spark has some really interesting recipes that are super easy to follow and it just works most of the time. Shows you how to'
+
+[17:08] [scene:talk]
+VISUAL: 
+AUDIO: 'connect two of them, how to run multiple workloads, vlm, everything. Pretty easy. You still have to line things up. I match the OS, the kernel, the driver, the firmware on both of the machines. Then you have to set up VLM and'
+
+[17:20] [scene:talk]
+VISUAL: 
+AUDIO: 'multi-node with a pile of nickel and rocky environment variables. After that, you have to check the traffic going over the RDMA connection. What you get for all that is CUDA and VLM. So basically,'
+
+[17:32] [scene:talk]
+VISUAL: 
+AUDIO: 'it\'s the same kind of stack that you\'d run in the cloud. But on the Mac side, this machine isn\'t just for AI. It\'s also good at AI, but for example, my daily driver is an M5 Max, MacBook Pro.'
+
+[17:44] [scene:talk]
+VISUAL: 
+AUDIO: 'Everything that I do on that machine, I can do it on the M5 Ultra, but faster. That includes running large models and for everyday work. It\'s zero setup. Basically, I can offload a lot of stuff'
+
+[17:57] [scene:talk]
+VISUAL: 
+AUDIO: 'to it, like rendering my videos, for example, for this channel. And um sometimes the Mac gets a little bogged down. I run a lot of stuff on it. And right now I\'m using 88 GB of memory. Yeah, it gets bugged down a little bit'
+
+[18:12] [scene:talk]
+VISUAL: 
+AUDIO: 'even with 128 gigs of memory. So, it\'s nice to be able to offload stuff very easily. And here is another thing. There they go. Full GPU utilization on both machines. Or yeah, you only see one'
+
+[18:24] [scene:talk]
+VISUAL: 
+AUDIO: 'here, but they\'re both working on the Sparks. And the Mac is using 100% of GPU as well. Oh boy. Now, during my M5 Ultra first look, I noticed that the machine was pretty'
+
+[18:36] [scene:talk]
+VISUAL: 
+AUDIO: 'toasty. And yeah, it is. But sparks also have been known to be toasty. You know, we\'re not alone here. Right now, I\'m doing a very heavy load on the cluster here and the Mac Studio. And this is'
+
+[18:48] [scene:talk]
+VISUAL: 
+AUDIO: 'what I\'m seeing. This is nuts. All right. Uh I don\'t want to pop a breaker here, but I might. 434 watts being used by the M5 Ultra and 410 by the Spark Cluster. So, we\'re very close. I should'
+
+[19:02] [scene:talk]
+VISUAL: 
+AUDIO: 'say at idle, it\'s a very different story. They are pretty warm now. And I\'m hearing noise coming out of everywhere. Just like noise throughout. They feel about the same, actually.'
+
+[19:16] [scene:talk]
+VISUAL: 
+AUDIO: 'Yeah, they\'re both pretty orange. About 49° to 50° on the hottest part of the Mac Studio. About 48° on the sparks. Let\'s take a look at the'
+
+[19:28] [scene:talk]
+VISUAL: 
+AUDIO: 'back. Ooh, 56° on the grill, the back of the Mac Studio. And wow, 5860 63 I saw in there on the Sparks. So, yeah, both get pretty toasty. For AI on'
+
+[19:42] [scene:talk]
+VISUAL: 
+AUDIO: 'the Mac, there\'s a little setup depending on which stack you want. Llama CPP or MLX. OMLX is pretty easy. There\'s also newer ones like native without the E. And there\'s a splash. Some of these'
+
+[19:54] [scene:talk]
+VISUAL: 
+AUDIO: 'are so new I haven\'t even tried them yet. These are basically homebrew installs. So, is 256 gigs across two boxes the same as 256 in one? Well, it holds the same model. It just reads a'
+
+[20:07] [scene:talk]
+VISUAL: 
+AUDIO: 'lot faster. But before you go out and drop 10 grand or more on one of these setups, look at your own work. How big are your prompts? How long are the answers to your prompts? You want to learn more about clustering the sparks?'
+
+[20:19] [scene:talk]
+VISUAL: 
+AUDIO: 'Watch this video here. Clustering Mac Studios, watch this video here. Thanks for watching and I\'ll see you next time.'
