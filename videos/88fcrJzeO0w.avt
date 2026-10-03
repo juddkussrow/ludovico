@@ -1,0 +1,988 @@
+AGENTIC-VT 1.0
+
+[metadata]
+title: MiniMax H3 Masterclass: LoRAs, ControlNet & Prompting Deep Dive | Floyo Live
+channel: @octopusinc_
+duration: 54:04
+source: https://www.youtube.com/watch?v=88fcrJzeO0w
+upload_date: 20261002
+transcript_source: captions+frames
+route: visual
+
+---
+
+[00:00] [scene:talk]
+VISUAL: 
+AUDIO: 'Uh hey everyone. Um I am shocked to see so many of you. Uh like I said many familiar faces and uh we are in a good company today. Yeah. Uh and I\'m today I\'m going to spill my guts everything I'
+
+[00:13] [scene:talk]
+VISUAL: 
+AUDIO: 'know about well not everything but a lot that I have uh gained knowledge of Miniax H3 which is by the way an awesome amazing model and if you haven\'t tried'
+
+[00:25] [scene:talk]
+VISUAL: 
+AUDIO: 'it you should and today is all about how to try it and how to work with it. So the thing is um before I continue there are about 40 to 50% of people that'
+
+[00:38] [scene:talk]
+VISUAL: 
+AUDIO: 'didn\'t yet open conf very very basic level. So we won\'t get really really deep into it. Okay. But'
+
+[00:50] [scene:talk]
+VISUAL: 
+AUDIO: 'we\'ll cover the the most important stuff so you will be able to start working with minimax on Floy or in your local environment. All right. Uh so keep'
+
+[01:02] [scene:talk]
+VISUAL: 
+AUDIO: 'adding those questions in comments and we\'ll collect them and we will answer them after the show is over after 45 minute mark. So um yeah let\'s get it on. I\'m going to share my screen. I I'
+
+[01:17] [scene:talk]
+VISUAL: 
+AUDIO: 'created well I created uh with a little help from my LLM friends a nice um a nice uh presentation for you. So as I said we are going to'
+
+[01:30] [scene:talk]
+VISUAL: 
+AUDIO: 'cover broadly minimax but if you want to go deeper then there are two cohorts actually one is AR for creative leaders'
+
+[01:42] [scene:talk]
+VISUAL: 
+AUDIO: 'it has started already but we have uh you know you are a special bunch so if you want to get deeper into it uh check it out on our website uh all those links don\'t don\'t copy or don\'t screenshot'
+
+[01:56] [scene:talk]
+VISUAL: 
+AUDIO: 'those because the presentation will be available after this event. So, um, all good. And the compositor\'s comfy, which is led by Doug Hogan from Action VFX. It\'s going to be awesome. Um, so yeah,'
+
+[02:10] [scene:talk]
+VISUAL: 
+AUDIO: 'and it\'s co-hosted by Eric Venti, and he will cover the LTX portion of it. All right. So, we\'re going to check out very, very briefly uh, H3 family, what it\'s all'
+
+[02:23] [scene:talk]
+VISUAL: 
+AUDIO: 'about, the couple of Laura\'s how to prompt. We\'re going to go to Floy and then we\'re going to Many of you ask how to uh have a consistent videos. So, we\'re going to check out how to create'
+
+[02:38] [scene:talk]
+VISUAL: 
+AUDIO: 'character sheets and add them into a references. We\'re going to check first and last frame. We\'re going to go after the flow. We\'re going to go in my local environment uh where we\'re going to have a look of how I\'m creating those videos'
+
+[02:51] [scene:talk]
+VISUAL: 
+AUDIO: 'and we\'ll be going deep dive into those workflows. Uh we\'re going to check out first and last frame. So image to video and how to make your production faster. So we\'re'
+
+[03:04] [scene:talk]
+VISUAL: 
+AUDIO: 'going to see a couple of speed stack notes. Uh we\'re going to check out reference to video. This one is going to be great. Refod. This is a new kit in town. So about I don\'t know about a week'
+
+[03:17] [scene:talk]
+VISUAL: 
+AUDIO: 'ago or 10 days ago, someone created a new technique to create loras without creating luras. So, this one\'s going to be amazing. Uh, and we\'re going to move into masking and control net because a'
+
+[03:30] [scene:talk]
+VISUAL: 
+AUDIO: 'lot of you people uh expressed um a wish to see how this works. Again, we\'re not going deep into it. That\'s why we have air for creative leaders and uh'
+
+[03:44] [scene:talk]
+VISUAL: 
+AUDIO: 'compositors conf. And of course, you will be able to ask me a bunch of questions. All right. So, Miniax H3 model was open sourced in August this year. It works with 33 um billion'
+
+[03:58] [scene:talk]
+VISUAL: 
+AUDIO: 'parameters. Uh it uses Quen 3VL 32 billion parameters text encoder and uh it can produce up to 15 seconds at 24 frames per second. Now, the awesome'
+
+[04:12] [scene:talk]
+VISUAL: 
+AUDIO: 'thing is also audio. It doesn\'t just attach audio to video. You can create music. You can create voiceovers. You can create anything because there\'s a an audio model attached to it and it'
+
+[04:26] [scene:talk]
+VISUAL: 
+AUDIO: 'supports 11 languages. So we have two checkpoints, not just one. Okay. And both two checkpoints are very very big if they are original,'
+
+[04:39] [scene:talk]
+VISUAL: 
+AUDIO: 'right? And we can\'t basically we can stack them into GPUs that are less than I think 32 gigs of size. But that\'s why we have brilliant minds that quantize'
+
+[04:53] [scene:talk]
+VISUAL: 
+AUDIO: 'models. So Kijijai uh quantize those models and we will be using the unpruned uh what\'s the word conrods models. But yeah um so two models one is image to'
+
+[05:08] [scene:talk]
+VISUAL: 
+AUDIO: 'image and text to video and the second one is reference [snorts] to video. So the first one text first frame we are used to this kind of stuff and lately'
+
+[05:20] [scene:talk]
+VISUAL: 
+AUDIO: 'we\'ve been also using u reference to videos models like uh you know uh se dance and uh cling and you know the the usual um suspects'
+
+[05:32] [scene:talk]
+VISUAL: 
+AUDIO: 'and if you choose how to download and when to store them this is your chart. Um again you will get the presentation after the event. So no worries, no'
+
+[05:46] [scene:talk]
+VISUAL: 
+AUDIO: 'screenshots necessary. But if you decide to go local, this is where you are saving your models. All those are links. So just click on them and store them'
+
+[05:58] [scene:talk]
+VISUAL: 
+AUDIO: 'inside the proper um folder. But we will be using conrods. Yeah, it\'s int 8 quantization and it can work I think on 12 gig uh GPUs'
+
+[06:12] [scene:talk]
+VISUAL: 
+AUDIO: 'and this model also has two VAE one is video and one is audio and each does its own work right but um a couple of days I'
+
+[06:26] [scene:talk]
+VISUAL: 
+AUDIO: 'think it was last week Kijijai uh created a faster version of VA which speeds up by a lot. The the video production, the rendering by a lot. So,'
+
+[06:40] [scene:talk]
+VISUAL: 
+AUDIO: 'um yeah. Um and I bet that audio VA will be quantized uh very soon. Though I don\'t need I don\'t think this is necessary because'
+
+[06:52] [scene:talk]
+VISUAL: 
+AUDIO: 'with audio you with audio you hear a lot more mistakes than in video, right? All right. And then it\'s also H3 Max'
+
+[07:04] [scene:talk]
+VISUAL: 
+AUDIO: 'which is just insane. You can use it in Floy um and it\'s practically renders videos real time. Probably you\'ve seen a lot of videos uh like um H3 director'
+
+[07:18] [scene:talk]
+VISUAL: 
+AUDIO: 'where you just prompt into it and everything is um everything is streaming live which is insane. And this is the theory that we will be able to you know'
+
+[07:31] [scene:talk]
+VISUAL: 
+AUDIO: 'prompt our own movies is approaching really quickly. So yeah I think couple of years and you will be able to create your own stuff um on the fly.'
+
+[07:43] [scene:talk]
+VISUAL: 
+AUDIO: 'All right. Uh a word about licensing. There was some confusion here about licensing because um the license uh is um is'
+
+[07:58] [scene:talk]
+VISUAL: 
+AUDIO: 'you if you live in US, U, EU, UK and South Korea, you cannot use the model commercially unless if you apply for it. It\'s just one email and that\'s it. And'
+
+[08:13] [scene:talk]
+VISUAL: 
+AUDIO: 'you have license to create to to work with it to sell your videos uh you know use it for commercial uh use. Um, so yeah,'
+
+[08:26] [scene:talk]
+VISUAL: 
+AUDIO: 'and a bunch of Loras and this what makes this model so fun because brilliant minds are um doing some crazy stuff. Uh, now uh we won\'t go into all of them. I'
+
+[08:40] [scene:talk]
+VISUAL: 
+AUDIO: 'just wanted to show you how many loras different luras exist. So we have speed loras to make your production faster, motion lura. So, how so your fighting sequence are not smudged. The camera'
+
+[08:54] [scene:talk]
+VISUAL: 
+AUDIO: 'Laura, you\'ve probably seen the 360 shots, uh the the the bullet time shots, and we have detail and anatomy, how to make your skin better, how to uh make'
+
+[09:06] [scene:talk]
+VISUAL: 
+AUDIO: 'your eyes better, and uh you know, the an not anatomy um on itself. a realism style. The character though character luras are not uh very um effective right'
+
+[09:18] [scene:talk]
+VISUAL: 
+AUDIO: 'now. You\'ll see a bit later. Uh you have effects and you have output formats, but you have to be very very careful which Laura are you using on which model. So,'
+
+[09:31] [scene:talk]
+VISUAL: 
+AUDIO: 'oops. So, where is it? Yeah. Uh so, you have to be careful what are you connecting to? But so you need'
+
+[09:43] [scene:talk]
+VISUAL: 
+AUDIO: 'to be very vigilant about this. All right. Prompting. Prompting is a bit special, right? So you can\'t copy your seed dance prompt and take it to minimax.'
+
+[09:56] [scene:talk]
+VISUAL: 
+AUDIO: 'You have a very special sauce to make this. But you know um we got a bit lazy in uh recent years. So you know here are the links to base prompt guide and'
+
+[10:09] [scene:talk]
+VISUAL: 
+AUDIO: 'reference prompt guide. You throw him in your LLM of choice and bam, create a knowledge and you just say, "LM, I want this prompt for Miniax." Boom. And you get it. But if you want to go deep into'
+
+[10:22] [scene:talk]
+VISUAL: 
+AUDIO: 'it, I found a very cool YouTube video where the guy spent some time explaining how the model understands prompting. and'
+
+[10:35] [scene:talk]
+VISUAL: 
+AUDIO: 'he really I it\'s it\'s it\'s awesome. Just go into it and if you want to really make perfect prompts, just follow his guide. All right,'
+
+[10:48] [scene:talk]
+VISUAL: 
+AUDIO: 'now let\'s get over to Fyo. Um so we at Lighthouse Academy are using Floy for everything conf. Why did we choose that?'
+
+[11:00] [scene:talk]
+VISUAL: 
+AUDIO: 'First, because it\'s insanely fast. I mean it\'s [snorts] um the the the whole workflow shows up faster than my local workflow and that\'s insane. And the'
+
+[11:12] [scene:talk]
+VISUAL: 
+AUDIO: 'second thing is the liability because everything is safe. Everything is safe just like your local environment. Nothing goes outside. Uh and they have a'
+
+[11:24] [scene:talk]
+VISUAL: 
+AUDIO: 'lot of workflows to toy with. You can build your own workflows. The support is amazing. they are very very reactive and they whatever feels wrong, whatever is'
+
+[11:37] [scene:talk]
+VISUAL: 
+AUDIO: 'wrong, they have support and they usually uh fix your issues inside 24 hours. So, I can\'t stress enough how cool they are and uh they\'ve'
+
+[11:49] [scene:talk]
+VISUAL: 
+AUDIO: 'been amazing partners and uh I can\'t I mean um they\'re awesome. All right, so let\'s check this out. So when you go to folio just click on the'
+
+[12:02] [scene:talk]
+VISUAL: 
+AUDIO: 'workflows and you can type in miniax and you will get a lot of different workflows and as you can see they are at the first glance they are all very very'
+
+[12:15] [scene:talk]
+VISUAL: 
+AUDIO: 'very similar. So the devil\'s in the details they say right. So you have to read what is what. So you have image to video but you have also other image to video. you have first and last frame to'
+
+[12:29] [scene:talk]
+VISUAL: 
+AUDIO: 'video. So you have to be kind of careful because in open weights if you um if you um open the open weights then [snorts] you will get the model. If you choose'
+
+[12:41] [scene:talk]
+VISUAL: 
+AUDIO: 'something else if you choose reference to video let\'s just check this out. So we have right now H3 Max Turbo text to video. So I will just play it. And uh'
+
+[12:53] [scene:talk]
+VISUAL: 
+AUDIO: 'this is uh cool for people who don\'t want to get knee deep into the the all the tech stuff, right? So if you just'
+
+[13:06] [scene:talk]
+VISUAL: 
+AUDIO: 'want to have your video, you will get it in a couple of seconds. You can pick different resolutions. You have up to 1080p. Uh duration five and to 15 seconds. What kind of ratio? You just'
+
+[13:21] [scene:talk]
+VISUAL: 
+AUDIO: 'name it and uh what kind of prompt expansion. So you don\'t need the special sauce for this one. This accepts all prompts, all natural prompts, but it\'s under the hood. It creates the uh the'
+
+[13:35] [scene:talk]
+VISUAL: 
+AUDIO: 'special miniax prompt. Okay. So if you again if you don\'t want to get nitty and greedy into technicalities, just use this one or maybe we we\'ll get back. um just use this vid uh this'
+
+[13:50] [scene:talk]
+VISUAL: 
+AUDIO: 'workflow and play with it, you know, and it\'s awesome. It it did what we asked it and yeah, it\'s great. Um then'
+
+[14:03] [scene:talk]
+VISUAL: 
+AUDIO: 'we have a a lot of fun very very fun workflows uh like um transferring motion to other people. Now the thing is that'
+
+[14:15] [scene:talk]
+VISUAL: 
+AUDIO: 'it\'s let\'s say it\'s inspired by the in uh imported video right so we have um hold on'
+
+[14:28] [scene:talk]
+VISUAL: 
+AUDIO: '[sighs] so yeah basically we put the driving video the motion video and we put the character image and we just click play and that\'s it. Oh, and the prompt of'
+
+[14:41] [scene:talk]
+VISUAL: 
+AUDIO: 'course. Now, this is using the miniax prompt. So, subject one is the character whose appearance come from, picture one and so on, right? So the prompting is um on the Miniax hugging face page and uh'
+
+[14:58] [scene:talk]
+VISUAL: 
+AUDIO: 'basically just you know copy the motion to the our character and it you basically just press play right you'
+
+[15:10] [scene:talk]
+VISUAL: 
+AUDIO: 'don\'t need to change anything here and um your video your motion video is here and you can compare it original to our'
+
+[15:23] [scene:talk]
+VISUAL: 
+AUDIO: 'like I said it\'s not one to one transfer right this is why we have controllessness for but it\'s ex inspired by okay'
+
+[15:36] [scene:talk]
+VISUAL: 
+AUDIO: 'all right just give me a second all right so oh let me pause this one so let\'s go to open weights now here is'
+
+[15:48] [scene:talk]
+VISUAL: 
+AUDIO: 'where the fun begins if you are the technical type this will be very cool. So here we have all the notes what\'s important how it works what you have to be careful of and of course you have the'
+
+[16:02] [scene:talk]
+VISUAL: 
+AUDIO: 'chart for your um output uh dimensions you have to be very very strict with this. Okay. Now the thing is you can you'
+
+[16:14] [scene:talk]
+VISUAL: 
+AUDIO: 'can of course pick different aspect ratios and here you put the megapixels. So now the thing we have to talk about this'
+
+[16:26] [scene:talk]
+VISUAL: 
+AUDIO: 'right the thing is that the larger the megapixels the longer will it take to uh render the video. I mean it\'s it\'s obvious right? The thing is that it'
+
+[16:39] [scene:talk]
+VISUAL: 
+AUDIO: 'doesn\'t go linearly. It goes um it goes um what\'s the word? Um &gt;&gt; exponentially &gt;&gt; exponentially. Yes, exponentially. Thank you. So for 2 megs you will wait'
+
+[16:52] [scene:talk]
+VISUAL: 
+AUDIO: 'approximately 45 to 50 minutes while 0.4 with the right luras can be done in less than a minute. Again, it\'s it always uh uh it it\'s also'
+
+[17:06] [scene:talk]
+VISUAL: 
+AUDIO: 'uh it\'s also how which model are you using. If you\'re using the the big one or the comrad, the comrad will make your render a bit faster.'
+
+[17:20] [scene:talk]
+VISUAL: 
+AUDIO: 'All right. Now, this is where we have your references. I will explain those a bit more in my local workflow. But you basically just, you know, put the image of your'
+
+[17:33] [scene:talk]
+VISUAL: 
+AUDIO: 'character inside the reference and your video inside the reference note. Uh, click play and the magic happens. All right. And we have quite a bunch of'
+
+[17:45] [scene:talk]
+VISUAL: 
+AUDIO: 'other fun workflows on FOYO. This one is clay render which you just uh input your uh reference image and you will get a render based on your reference image.'
+
+[17:57] [scene:talk]
+VISUAL: 
+AUDIO: 'All right. Now let\'s check out the character sheets. [snorts] So many of you asked how to how to maintain the consistency inside'
+
+[18:10] [scene:talk]
+VISUAL: 
+AUDIO: 'the videos. It\'s pretty easy. Uh but before we get into this, this is this is my collection of workflows I\'m using. We will go through all of them very'
+
+[18:23] [scene:talk]
+VISUAL: 
+AUDIO: 'quickly. So this is your partner note like on FOYO in comi we have a partner note and we can we can again be very vague about the the prompting.'
+
+[18:37] [scene:talk]
+VISUAL: 
+AUDIO: 'uh we press the button and we get the the video and here the prompt is a young woman and'
+
+[18:49] [scene:talk]
+VISUAL: 
+AUDIO: 'a man walking in a field. All right. Um this is our reference to video again a partner note resolution ratio duration you can control seed which is very very'
+
+[19:03] [scene:talk]
+VISUAL: 
+AUDIO: 'useful control after generate and if you want to have a watermark I don\'t know who does but you know we have the same prompt and we have reference uh sheets we have character sheets for'
+
+[19:16] [scene:talk]
+VISUAL: 
+AUDIO: 'our references now let\'s chat about how you create your character sheet I will share the um the prompt'
+
+[19:30] [scene:talk]
+VISUAL: 
+AUDIO: 'in um after the the the show. But again, you can create those character sheets inside your LLMs. Uh you can use GPT2, nano banana, cadream or you know'
+
+[19:44] [scene:talk]
+VISUAL: 
+AUDIO: 'whatever creat those are all very very smart models and they will create everything you ask them for. But again, I really advise you to use LLMs for those. Don\'t lose any time.'
+
+[19:57] [scene:talk]
+VISUAL: 
+AUDIO: 'All right. If there are any Hyperion Counts fans, you will know who this man is. Uh that\'s not important right now. So, let\'s continue.'
+
+[20:10] [scene:talk]
+VISUAL: 
+AUDIO: 'All right. We have basics basic image to video. I\'m using a fantastic media loader, which is awesome. you don\'t need to connect to bring in your images because everything your workflow starts'
+
+[20:24] [scene:talk]
+VISUAL: 
+AUDIO: 'looking very very you know um messy. So someone created the media loader and you can just you know import your images inside. You have uh automatic tags, you'
+
+[20:36] [scene:talk]
+VISUAL: 
+AUDIO: 'can import the videos, the audio, whatever you want. And if you want to you also have prompt builder and it\'s it\'s I mean it\'s really a work of art'
+
+[20:48] [scene:talk]
+VISUAL: 
+AUDIO: 'this uh this uh note family. So if you want to go deep into it, be my guest. We will not. All right. So we connect this with just'
+
+[21:01] [scene:talk]
+VISUAL: 
+AUDIO: 'one output to references and then we um you know we connect this to Miniax H3 image to video. So we are using FL2VA. So first and last frame to video'
+
+[21:16] [scene:talk]
+VISUAL: 
+AUDIO: 'model because we are using image to video. Okay. Um and we\'re using pruned int8 comrad so quantized version. We select the resolution and the length of'
+
+[21:30] [scene:talk]
+VISUAL: 
+AUDIO: 'our video. And our prompt is a young woman and a man walking in a field very very similar to this one. Oh, we didn\'t check this one. So check this out.'
+
+[21:43] [scene:talk]
+VISUAL: 
+AUDIO: 'Not much is happening. But you know sometimes we don\'t want to a lot to happen. All right. Um so we are using hold on'
+
+[21:56] [scene:talk]
+VISUAL: 
+AUDIO: 'let me see if yeah character sheets into references first and last frame. We are checking this right now. Um and you can actually use um first'
+
+[22:10] [scene:talk]
+VISUAL: 
+AUDIO: 'frame and last frame and also add other frames inside. and the model will know how to interpolate between those images based on your prompt which is awesome.'
+
+[22:22] [scene:talk]
+VISUAL: 
+AUDIO: 'Uh we are using config kitchen attention. You can also um use sage attention and this is what makes your renders much much faster. There is a bit of a quality drop but not that much. Um,'
+
+[22:37] [scene:talk]
+VISUAL: 
+AUDIO: 'and you can also use the the step the the 48 or three-step lores. Hold on. Yeah, here we go. So, TAMate'
+
+[22:50] [scene:talk]
+VISUAL: 
+AUDIO: 'three-step is my favorite because it\'s it does wonders. All of others are a bit, let\'s say, they they take too much of quality for, you know, quick um'
+
+[23:05] [scene:talk]
+VISUAL: 
+AUDIO: 'render times. Um yeah we have sigma shift we have spectrum and uh I\'ll show you the miniax hry preview override as I said you can use'
+
+[23:18] [scene:talk]
+VISUAL: 
+AUDIO: 'sage attention uh and configation of course this is very new stuff and um yeah you use it by adding the model attention back end and you can use'
+
+[23:31] [scene:talk]
+VISUAL: 
+AUDIO: 'pytorch attention or config kitchen attention and you can use those together of Um but if you are if you are using'
+
+[23:45] [scene:talk]
+VISUAL: 
+AUDIO: 'so what what I want to say you can use the 486 three steps Laura and crank the step number. So this is what I usually'
+
+[23:57] [scene:talk]
+VISUAL: 
+AUDIO: 'do. I still use a lot of steps because the quality is much much better. All right. And again we are working with 0.4'
+
+[24:09] [scene:talk]
+VISUAL: 
+AUDIO: 'megapixels and uh 2 seconds duration. Now the thing is that if you are doing 10 15 seconds stay on 0.4 and go to 0.8. So this is your this'
+
+[24:24] [scene:talk]
+VISUAL: 
+AUDIO: 'is your um safe space. If you go above then your prompt adherence drops drastically.'
+
+[24:38] [scene:talk]
+VISUAL: 
+AUDIO: 'So if you have a lot of motion, if you have a lot of characters in your videos, those things will get messed up. And then we have model preview override. This is amazing. I will show you in just'
+
+[24:52] [scene:talk]
+VISUAL: 
+AUDIO: 'a second. Let me render this one because this is going to be very very quick. I am going to disable all everything else. All right. Now, this is image to video.'
+
+[25:09] [scene:talk]
+VISUAL: 
+AUDIO: 'Yeah, here we go. And boom. Um, so we can see the preview if everything works right here. And we'
+
+[25:21] [scene:talk]
+VISUAL: 
+AUDIO: 'see the sigas how the um how the the the um the um sampler is doing the work the samples. Okay.'
+
+[25:34] [scene:talk]
+VISUAL: 
+AUDIO: 'And you can see immediately whether everything is working and there you go with just one step we got uh our motion. So if you see the motion is completely'
+
+[25:48] [scene:talk]
+VISUAL: 
+AUDIO: 'bonkers, just stop it and rerender with different seat. And then we have our nice video viewer. And this is uh 0.4 megapixels, so 480p.'
+
+[26:02] [scene:talk]
+VISUAL: 
+AUDIO: 'But what we can do is hold on. Uh I\'m doing the 20 steps. Yeah, we\'re not going to end this. Um but we can also upscale it. So here is a nice subgraph.'
+
+[26:15] [scene:talk]
+VISUAL: 
+AUDIO: 'Nothing special. You know the miniax H3 latent upscaler. You download the node. You download the model and just connect it to the sampler to both decodes and'
+
+[26:28] [scene:talk]
+VISUAL: 
+AUDIO: 'you have your uh sampler ready and just connect it to your video viewer. And this is our upscaled footage. So, so this was done from 480. The thing is'
+
+[26:44] [scene:talk]
+VISUAL: 
+AUDIO: 'that I\'m using uh I am using the same Hold on. Yeah, I\'m using those settings which I'
+
+[26:57] [scene:talk]
+VISUAL: 
+AUDIO: 'shouldn\'t. I should uh create my own um samplers and schedulers for upscaling. And this is why our upscale is not good.'
+
+[27:09] [scene:talk]
+VISUAL: 
+AUDIO: 'This is not good. All right. And you can see it, right? All right. Yeah. But I mean this one, this note'
+
+[27:21] [scene:talk]
+VISUAL: 
+AUDIO: 'model preview overwrite is a blessing. So I highly recommend it. All right. Now let\'s go to Yeah. reference to video. I\'ll just'
+
+[27:38] [scene:talk]
+VISUAL: 
+AUDIO: 'make them all active. So, this one is cool because you can load your media loader with different images and you can select what you want to have. So, here'
+
+[27:52] [scene:talk]
+VISUAL: 
+AUDIO: 'I\'m using my own image. Here is my beautiful dog. But there is more of it. It\'s not just a part of a body and one leg. it. My dog has four legs. Anyway,'
+
+[28:05] [scene:talk]
+VISUAL: 
+AUDIO: 'so the the thing is that everything is already tagged. So you can see picture one and if you disable all the others, this will be yes picture two. All right.'
+
+[28:17] [scene:talk]
+VISUAL: 
+AUDIO: 'And you can also attach the videos and audio. The thing is that if you this is 4 seconds of isn\'t a compositing tool but more of a compositor say runs'
+
+[28:31] [scene:talk]
+VISUAL: 
+AUDIO: 'through it now. So this is 5 seconds of me speaking. So I don\'t have anything else. I have my image, I have the product image, and I have the audio. 5 seconds of my voice. I uh create a'
+
+[28:44] [scene:talk]
+VISUAL: 
+AUDIO: 'prompt 10 seconds UGC style product video. 0.4 and 10 seconds. I attach everything to preferences.'
+
+[28:56] [scene:talk]
+VISUAL: 
+AUDIO: 'Now you can see that here is image to video. So just for first and for last frame. And here this one and this one is reference to image uh'
+
+[29:09] [scene:talk]
+VISUAL: 
+AUDIO: 'reference to video. And uh you can stack up to 15 references if I\'m not correct. Hold on. Uh nine images, three videos, three audio'
+
+[29:23] [scene:talk]
+VISUAL: 
+AUDIO: 'clips, video and audio refs run two to 15 seconds each. 15 sec in total. So this is how you prompt. But again, you already have your knowledge set in your'
+
+[29:36] [scene:talk]
+VISUAL: 
+AUDIO: 'LLM, right? All right. So again, 10 seconds, 0.4 megapixel. So this will be 480p'
+
+[29:48] [scene:talk]
+VISUAL: 
+AUDIO: 'and model preview override. And this is this is the final product. I\'ve been using tattoo care to keep my tattooed skin feeling moisturized. It\'s easy to apply and simple to add to my'
+
+[30:01] [scene:talk]
+VISUAL: 
+AUDIO: 'daily routine. If you\'re looking for a straightforward tattoo care, check it out. I\'ve been using tattoo care. &gt;&gt; I mean, this thing cloned my voice based on 5 seconds of audio. This is insane. And it took I don\'t know, it took two'
+
+[30:15] [scene:talk]
+VISUAL: 
+AUDIO: 'minutes to create a video. So, you can stack those videos and uh you know um create them um automatically.'
+
+[30:27] [scene:talk]
+VISUAL: 
+AUDIO: 'All right. This is cool. So this is ref mod. Um yeah. So this is like loris. You collect a bunch of images and check this out. It\'s'
+
+[30:40] [scene:talk]
+VISUAL: 
+AUDIO: 'the the safe tensor gets created in VAE model. So we don\'t need the trainer model. We don\'t need anything else. It'
+
+[30:53] [scene:talk]
+VISUAL: 
+AUDIO: 'connects to VAE and it does all the work over there. So it stores all the data into VAE. It\'s just insane. Um, so explainer is over here. You can watch it. And like I said, it makes your stuff'
+
+[31:07] [scene:talk]
+VISUAL: 
+AUDIO: 'so so much faster. And again, this is how you add your mod. So test image strength, how many copies,'
+
+[31:22] [scene:talk]
+VISUAL: 
+AUDIO: 'which components I will put visual inside. And another mod is audio. So again I connected'
+
+[31:34] [scene:talk]
+VISUAL: 
+AUDIO: 'uh the folder with my voice. I tried to train music but I didn\'t uh get couldn\'t do it. and I used five images of myself'
+
+[31:46] [scene:talk]
+VISUAL: 
+AUDIO: 'and um it created everything. So you just connect the video and audio VAE inside this folder uh inside this note'
+
+[31:58] [scene:talk]
+VISUAL: 
+AUDIO: 'and you\'re good to go and you can build your own ref mods. Now how everything works you have to use refod text and code. This is conditioning your samplers, right? But you have to have'
+
+[32:12] [scene:talk]
+VISUAL: 
+AUDIO: 'reference to video miniax note because it uses the latent image to drive in your to drive your sampler. Okay. Resolution classic 0.4 5 seconds'
+
+[32:25] [scene:talk]
+VISUAL: 
+AUDIO: 'model preview override. And let\'s see what it did. We\'re looking at Miniax H3. Video and audio generated together. Today we\'re'
+
+[32:38] [scene:talk]
+VISUAL: 
+AUDIO: 'looking at Miniaax H3. Video and audio generated together. Today we\'re looking at Minia and And it I didn\'t use any loras. I didn\'t use any reference images. It created those files in'
+
+[32:51] [scene:talk]
+VISUAL: 
+AUDIO: 'seconds. I want to show you. I actually want to show you So, let\'s pick'
+
+[33:05] [scene:talk]
+VISUAL: 
+AUDIO: 'not this one. Just not this one. No.'
+
+[33:20] [scene:talk]
+VISUAL: 
+AUDIO: 'Anyway, I think we are good if we just Yeah, here are the images. So you can do the mode um'
+
+[33:34] [scene:talk]
+VISUAL: 
+AUDIO: 'full reference the so you can pick between voice singing music style sound effects and ambience if you have your um uh your um audio connected. Hold on just'
+
+[33:48] [scene:talk]
+VISUAL: 
+AUDIO: 'let me find the okay okay identity encode and that\'s it. All right. The name will be Luca test.'
+
+[34:01] [scene:talk]
+VISUAL: 
+AUDIO: 'Yes. And everything you do is just play this one and it\'s done. And you have to refresh your'
+
+[34:18] [scene:talk]
+VISUAL: 
+AUDIO: 'notes. uh update requested. You pick it up here and just play your'
+
+[34:31] [scene:talk]
+VISUAL: 
+AUDIO: 'stuff and you you will get your voice, you will get your uh image, you will get everything done. All right. Now, we also have maskic.'
+
+[34:44] [scene:talk]
+VISUAL: 
+AUDIO: 'Again, I will not get deep into it because this is what we cover in compositors comfy. uh and we get really nitty and gritty into it, but we need a very thorough uh prompt. We are using'
+
+[34:57] [scene:talk]
+VISUAL: 
+AUDIO: 'this video and we are turning this car into a nice Shelby Cobra. Hold on. And here it is.'
+
+[35:11] [scene:talk]
+VISUAL: 
+AUDIO: 'Of course, the quality is not the best because we are using first of all 0.4 4 megapixels. And of course, we\'re using both confention'
+
+[35:26] [scene:talk]
+VISUAL: 
+AUDIO: 'and the tailmate three-step Laura with just hold on with just six steps. So, whatever you do guys, if you are using'
+
+[35:38] [scene:talk]
+VISUAL: 
+AUDIO: 'these um attention uh uh models or step loras for preview, that\'s great. That\'s perfect. This is how you gain speed. But if you want to do high res high quality'
+
+[35:52] [scene:talk]
+VISUAL: 
+AUDIO: 'stuff, you will uh type here in steps 35 not 20, 35 or even 40 and then you will get the stuff that can compare to uh the'
+
+[36:06] [scene:talk]
+VISUAL: 
+AUDIO: 'CES easy. Um just again be very careful with the with your safe zone if you are rendering 2.0 0. So full HD you will get'
+
+[36:19] [scene:talk]
+VISUAL: 
+AUDIO: 'weird stuff. All right. So this is probably Minimax is already working on but uh yeah. Um so we are using SAM nodes. So Sam is doing the tracking and'
+
+[36:35] [scene:talk]
+VISUAL: 
+AUDIO: 'the masking and the Miniax is doing the rendering. So, we get a nice Shelby instead of the lame car in the desert. All right. And we have one more. The'
+
+[36:51] [scene:talk]
+VISUAL: 
+AUDIO: 'control nets. I was surprised how well this works and how easy it is to to to set it up. For this one, we are again using reference to uh video.'
+
+[37:05] [scene:talk]
+VISUAL: 
+AUDIO: 'This one is not connected. I don\'t know. Oh, yeah. of course because I didn\'t know I didn\'t find a way how to directly connect video from this one. Um perhaps'
+
+[37:17] [scene:talk]
+VISUAL: 
+AUDIO: 'I would just need to connect this but it\'s a long story. Anyway, I just created I just uh put this uh um note load video and we have a person'
+
+[37:29] [scene:talk]
+VISUAL: 
+AUDIO: 'dancing here. So we are using as the pose. So we are using pose control net. You can use the depth'
+
+[37:42] [scene:talk]
+VISUAL: 
+AUDIO: 'control net. You can use Kenny control nets and the you know your um usual suspect control nets. Um minimax is using unified uh where it where is it? uh yeah it\'s'
+
+[37:55] [scene:talk]
+VISUAL: 
+AUDIO: 'using fun control net which was done uh last year I think or even a bit further but it\'s working for Miniax and uh you can use all your classic control nets uh'
+
+[38:10] [scene:talk]
+VISUAL: 
+AUDIO: 'to you know to create your videos as I said we\'re using SD post preview image goes to your sampler'
+
+[38:23] [scene:talk]
+VISUAL: 
+AUDIO: 'um And yeah, here is the the result. This was done with four steps. So the quality is very very very low. But you know the concept is there and it\'s only'
+
+[38:36] [scene:talk]
+VISUAL: 
+AUDIO: 'what 4 seconds. Yeah. So if you render this on with more steps, like I said, your friend for high'
+
+[38:48] [scene:talk]
+VISUAL: 
+AUDIO: 'res uh videos is 35 to 40 steps. If you just want to see your previews, your concepts, absolutely go with four steps. Use the tile mate, use the config'
+
+[39:01] [scene:talk]
+VISUAL: 
+AUDIO: 'kitchen tension, and uh get your renders out quickly. But when you\'re happy, lock that noise uh up those steps, go to 0.8, and then uh you can even do the upscale'
+
+[39:15] [scene:talk]
+VISUAL: 
+AUDIO: 'with Miniax or use your awesome uh upscaler. um um which is um SeedVR. SeedVR is a great upscaler'
+
+[39:28] [scene:talk]
+VISUAL: 
+AUDIO: 'local, but uh Topaz Labs has some really really crazy stuff uh under their hoods. Um so if um you can afford a couple of'
+
+[39:40] [scene:talk]
+VISUAL: 
+AUDIO: 'credits, go to Topaz and upscale your videos. be careful of uh your um of your character faces of you know and maybe'
+
+[39:53] [scene:talk]
+VISUAL: 
+AUDIO: 'you will even need to use some other models to correct those faces like scale or so but you know this is all the stuff we teach in Lighthouse Academy. Oh we'
+
+[40:05] [scene:talk]
+VISUAL: 
+AUDIO: 'forgot about this one. So yeah masking sun does the heavy lifting control net everything is here and yeah we are up for questions. So again um we still have'
+
+[40:19] [scene:talk]
+VISUAL: 
+AUDIO: 'a couple of seats open for AI for creative leaders and compositors conf starts on November 6th. So yeah we made it.'
+
+[40:32] [scene:talk]
+VISUAL: 
+AUDIO: 'Oh yeah, by the way, everything that I used here is in this list with all the links. So, um you can get all those stuff on your local computer. Those are'
+
+[40:46] [scene:talk]
+VISUAL: 
+AUDIO: 'luras that I were mentioning a couple of them. Um and um this is for your further watch and read. And um I really really suggest you check out long videos'
+
+[41:00] [scene:talk]
+VISUAL: 
+AUDIO: 'because you can now um create 30, 40, 60 seconds long videos in one go. So that\'s awesome. All right. And uh yeah, thank you. &gt;&gt; Awesome. Thank you, Luca. Um yes, all of'
+
+[41:15] [scene:talk]
+VISUAL: 
+AUDIO: 'those um workflows we\'re going to and this deck we\'re going to actually be sending out after this. Uh Asian is going to be sending out a single link with all the information in it. Uh, also if you do join Luca\'s course, which I'
+
+[41:27] [scene:talk]
+VISUAL: 
+AUDIO: 'highly recommend, uh, you\'ll get access to all his private workflows, which we\'re just going to run on Flio. Obviously, you can run things locally if you want, but if you don\'t want to have to deal with the, uh, install and the headache, uh, you can always use that as'
+
+[41:39] [scene:talk]
+VISUAL: 
+AUDIO: 'well. Um, and just to note, you know, we hear a lot of feedback from, you know, creators, uh, studio owners and teams, um, who want, you know, all the flexibility, control that that Comfy has, uh, but are concerned about the the'
+
+[41:51] [scene:talk]
+VISUAL: 
+AUDIO: 'legal, the commercial usage rights, uh, governance, uh, and just so just to know that, you know, we have that essentially that\'s our superpower. uh we\'ve been cleared by Amazon and Netflix and our'
+
+[42:03] [scene:talk]
+VISUAL: 
+AUDIO: 'concern is that uh to make sure that creators, producers, studios um have that peace of mind. Um and yeah, uh with that in mind, I think we\'ll probably open up um has me collated some of the'
+
+[42:16] [scene:talk]
+VISUAL: 
+AUDIO: 'questions that we can ask uh Luca for this last, you know, period of time, but we\'re essentially good. So you guys can stick around if you want. Uh and thank you for attending. Uh, like I said,'
+
+[42:29] [scene:talk]
+VISUAL: 
+AUDIO: 'we\'ll be sending out that info right afterwards. Uh, and if you want to stick around, please feel free. Thanks. &gt;&gt; Yeah, thank you for joining. It\'s crazy. I still have people joining in now, so maybe they\'re just joining [laughter] in'
+
+[42:41] [scene:talk]
+VISUAL: 
+AUDIO: 'for the Q&amp;A. Uh, but Luca, I\'m just going to send a few questions your way. And if you want to take some of these up. Yeah, one second.'
+
+[42:53] [scene:talk]
+VISUAL: 
+AUDIO: '&gt;&gt; Absolutely. Um, okay. I\'m going to read those. If the only thing that changes between running two workflows is the resolution, how consistent or different are the'
+
+[43:06] [scene:talk]
+VISUAL: 
+AUDIO: 'outputs? It\'s actually not just the resolution, but every latent image starts with noise. [snorts]'
+
+[43:19] [scene:talk]
+VISUAL: 
+AUDIO: 'And it\'s the amount of the noise that uh that dictates how the image will look like. Right? So if we have larger latent'
+
+[43:32] [scene:talk]
+VISUAL: 
+AUDIO: 'larger canvas, we can push more info inside it. Right? If we have smaller canvas, we are not able to do that much. But uh it\'s not the the resolution'
+
+[43:45] [scene:talk]
+VISUAL: 
+AUDIO: 'doesn\'t dictate the consistency. The prompt and the reference image dictates it. So you need to be aware of your prompt and your reference images. And'
+
+[43:57] [scene:talk]
+VISUAL: 
+AUDIO: 'you know sometimes things they don\'t uh run uh immediately. You have to do a couple of runs but uh you know you have to be persistent.'
+
+[44:09] [scene:talk]
+VISUAL: 
+AUDIO: 'I hope I answered your question. The next question, I guess we\'ll see it under control net, but I\'ve been seeing the minimum default duration for minimax is 4 seconds. What if I want to do an'
+
+[44:21] [scene:talk]
+VISUAL: 
+AUDIO: 'inpaint on a 2.5 seconds video? Should I render it with extra freeze frame? No, absolutely not. So, let me show you how you do that. Um, so here you have float duration in my workflow, right? So,'
+
+[44:36] [scene:talk]
+VISUAL: 
+AUDIO: 'behind it, hello, is math expression. So if you open it, your math expression is here. So you can even put 2.5 and you will get the right length'
+
+[44:51] [scene:talk]
+VISUAL: 
+AUDIO: 'because the length is then um connected to the uh to the um miniax main node, right? So what happens if I disconnect it? You get'
+
+[45:05] [scene:talk]
+VISUAL: 
+AUDIO: 'the number of frames. So if you know exactly how many frames are in your composition, just you know um just uh put that number inside'
+
+[45:19] [scene:talk]
+VISUAL: 
+AUDIO: 'plus five, I think. All right. So if you have 90 frames, then you put in 95. Don\'t don\'t uh I\'m not 100% sure. I'
+
+[45:31] [scene:talk]
+VISUAL: 
+AUDIO: 'just, you know, use the math expression. So you can easily type in 2.5 seconds and uh it uses 24 frames per second. All right.'
+
+[45:45] [scene:talk]
+VISUAL: 
+AUDIO: 'So um before you do anything just see that your frame rate matches the uh the input. All right.'
+
+[45:58] [scene:talk]
+VISUAL: 
+AUDIO: 'uh how to how do you control size and proportion consistency of objects from references? Very very good question. So usually'
+
+[46:11] [scene:talk]
+VISUAL: 
+AUDIO: 'I when I do my character reference I also add the size of the character. All right, but that doesn\'t always work'
+
+[46:24] [scene:talk]
+VISUAL: 
+AUDIO: 'well. So if I if I go over here and she is well she doesn\'t have any'
+
+[46:36] [scene:talk]
+VISUAL: 
+AUDIO: 'number here neither does he but you know um in a weird thing is that model figured out that she is smaller than him but how to'
+
+[46:49] [scene:talk]
+VISUAL: 
+AUDIO: 'do that consistently if you\'re using two characters at once create another character sheet with two of them together. Okay. All right.'
+
+[47:07] [scene:talk]
+VISUAL: 
+AUDIO: 'You mentioned two megapixels will make weird stuff on top of time generation. Yes. So, what would be the sweet spot resolution to generate with miniax and the upscale in order to get the best'
+
+[47:19] [scene:talk]
+VISUAL: 
+AUDIO: 'consistency? Yes. 8 megapixels 35 to 40 steps exactly. Is there a way to do mask impainting in H3 similar to the older vase workflows? Um why would we want to do that? We have'
+
+[47:34] [scene:talk]
+VISUAL: 
+AUDIO: 'SAM controllers. We have uh uh trackers. We have uh masking nodes. So I don\'t know. I don\'t know why would we want to'
+
+[47:46] [scene:talk]
+VISUAL: 
+AUDIO: 'do that. But yes, we can do impainting uh with masking. The H3 is smart enough to know where to put the new stuff. I mean the thing is that if we check out'
+
+[47:58] [scene:talk]
+VISUAL: 
+AUDIO: 'our car, the thing is it even created the shadow behind. Now let\'s see original. Hold on. Uh'
+
+[48:12] [scene:talk]
+VISUAL: 
+AUDIO: 'yeah, let\'s see original. Okay. And now the car. Um, yeah, it\'s added a bit of extra shadow, right?'
+
+[48:26] [scene:talk]
+VISUAL: 
+AUDIO: 'So, it is it is crazy smart model. Um, if coming from LTX, what should we'
+
+[48:39] [scene:talk]
+VISUAL: 
+AUDIO: 'be on the lookout for? MiniAX H3? Any key similarities, differences? Gotchas? Huh? You know, I haven\'t used LTX as much as Miniax'
+
+[48:54] [scene:talk]
+VISUAL: 
+AUDIO: 'because I mean it\'s great model. Don\'t get me wrong. It\'s great model. It\'s very, very fast. But me personally, I don\'t like it. I see its main value with icy and'
+
+[49:08] [scene:talk]
+VISUAL: 
+AUDIO: 'compositing techniques. But for generating videos, I think there are other better models out there. But again, nothing against those. Um, it\'s'
+
+[49:21] [scene:talk]
+VISUAL: 
+AUDIO: 'just I don\'t use it as much as some other people. So, I cannot answer this question. Can H3 do video autopating? Absolutely'
+
+[49:33] [scene:talk]
+VISUAL: 
+AUDIO: 'it can. Yes. What about consistency on the scene? If I want to move the camera around and see that the space around the characters is consistent. Yeah. So the thing is that you need a couple of'
+
+[49:48] [scene:talk]
+VISUAL: 
+AUDIO: 'references. Um you need um now a good trick is for the reference to create um um to create um um high'
+
+[50:00] [scene:talk]
+VISUAL: 
+AUDIO: 'angle camera view. orthographic camera view. So you get the most of area covered with the camera and the model'
+
+[50:12] [scene:talk]
+VISUAL: 
+AUDIO: 'will then know how to what\'s the you know what what\'s going on around your characters or even go even beyond and do the 360 uh image but you know maybe it'
+
+[50:25] [scene:talk]
+VISUAL: 
+AUDIO: 'will things will get mangled. I don\'t know if uh the the model is smart enough because I\'ve been using this technique with C dance and it works well. Not'
+
+[50:38] [scene:talk]
+VISUAL: 
+AUDIO: 'every time, but it does work well. Uh so yeah, testing, testing, testing, R&amp;D, R&amp;D, guys. A lot of R&amp;D. We are scratching the surface on the video'
+
+[50:50] [scene:talk]
+VISUAL: 
+AUDIO: 'models. We don\'t know what they\'re capable of yet. We are realizing every day and being shocked and surprised how good those things work. All right, next question. Is there a way'
+
+[51:03] [scene:talk]
+VISUAL: 
+AUDIO: 'to do masking painting? Uh, oh yeah, we\'ve done that. I mean for like VFX where you change an area without changing the surrounding pixels. Yeah. Um,'
+
+[51:18] [scene:talk]
+VISUAL: 
+AUDIO: 'those pixels will be affected. There\'s there\'s I mean if if you if you have a mask and if your mask is a bit bigger'
+
+[51:30] [scene:talk]
+VISUAL: 
+AUDIO: 'which it should be then all those pixels extra pixels will be affected. Um, and the model will try its best to fix it to, you know, make everything as pretty'
+
+[51:43] [scene:talk]
+VISUAL: 
+AUDIO: 'as possible, but you will have to really try hard to get those um seamlessly in painted. All right.'
+
+[51:59] [scene:talk]
+VISUAL: 
+AUDIO: 'Um, that was the last question. So, if you have any more um, I\'m happy to answer. I just saw one from Tom. Maybe you can'
+
+[52:11] [scene:talk]
+VISUAL: 
+AUDIO: 'take the last one. And that\'s in the main chat. Wait. &gt;&gt; Can Minia Max work with alpha channel? I think not. No. No. I think not'
+
+[52:24] [scene:talk]
+VISUAL: 
+AUDIO: 'because when I Yeah. When I just input the image with alpha, it didn\'t recognize it. it through an error. So,'
+
+[52:37] [scene:talk]
+VISUAL: 
+AUDIO: 'it does not produce alpha um channels. That will be awesome though. Yeah. All right. Um'
+
+[52:52] [scene:talk]
+VISUAL: 
+AUDIO: 'what is the most clever way to rotoscope with conf? Yeah. Um I would use SAM models. Sam models are pretty good.'
+
+[53:05] [scene:talk]
+VISUAL: 
+AUDIO: 'Um, yeah, but I\'m 100% there are better models out there because the thing is that we have a lot of geeks working on'
+
+[53:18] [scene:talk]
+VISUAL: 
+AUDIO: 'stuff and they\'re not on X, they\'re not on LinkedIn, they\'re not on Facebook, they are on Hugging Face, they are on GitHub. So, um, you know, I have this, uh, agent that scrapes GitHub and, uh,'
+
+[53:32] [scene:talk]
+VISUAL: 
+AUDIO: 'checks out stars, how the the the how many stars are different projects getting and I get a report every week'
+
+[53:44] [scene:talk]
+VISUAL: 
+AUDIO: 'and I check it out and uh, yeah, this is how you get true info that gets buried over the all the AI slop. So, Put your LLMs into good use, guys.'
