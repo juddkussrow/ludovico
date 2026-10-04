@@ -1,0 +1,224 @@
+AGENTIC-VT 1.0
+
+[metadata]
+title: I Gave a Robot Duck a 15MB AI Brain (Needle 3)
+channel: @octopusinc_
+duration: 11:24
+source: https://www.youtube.com/watch?v=KQcQ7P78eTI
+upload_date: 20261003
+transcript_source: captions+frames
+route: visual
+
+---
+
+[00:00] [scene:talk]
+VISUAL: 
+AUDIO: 'This is a robot duck, but it\'s a feisty one. It will only obey your commands if you say please, and it will get really angry if you hurt its feelings. And the brain that is operating this duck behind the scenes is Needle 3, the new tool calling model from Cactus Compute, which'
+
+[00:14] [scene:talk]
+VISUAL: 
+AUDIO: 'I fine-tuned on my own GPU to teach this little guy some manners. So, in this video, we\'re going to take a look of what\'s new in Needle 3, see how it works, and then I\'ll show you how I used'
+
+[00:26] [scene:talk]
+VISUAL: 
+AUDIO: 'it to train this duck. It\'s going to be a lot of fun. So, let\'s dive into it. So, if you haven\'t heard of Cactus Compute before, they\'re a company'
+
+[00:38] [scene:talk]
+VISUAL: 
+AUDIO: 'focused entirely on running AI on tiny devices like phones, smartwatches, smart home gadgets, and robots. And they build their own inference engine and their own models. And Needle is their family of tool calling models. It\'s already'
+
+[00:51] [scene:talk]
+VISUAL: 
+AUDIO: 'deployed in real products like the Pebble Index Ring, which has no screen at all and it runs Needle locally in the app, so your voice commands work even without an internet connection. And a few weeks ago, I did a video on Needle 2'
+
+[01:04] [scene:talk]
+VISUAL: 
+AUDIO: 'where I got it running on an ESP32 microcontroller entirely offline. But this time, we\'re going to be testing the new Needle version and see what\'s new about it. But first, here\'s a quick'
+
+[01:16] [scene:talk]
+VISUAL: 
+AUDIO: 'recap of what Needle actually is. So, it\'s not a chatbot in a typical sense because you can\'t ask it general questions or have a conversation with it. Instead, it works as a tool called dispatcher. You give it a list of'
+
+[01:28] [scene:talk]
+VISUAL: 
+AUDIO: 'actions it\'s allowed to take like walking, turning or flashing a light and then you talk to it in plain English and it figures out which action you mean and fills in the details like which'
+
+[01:40] [scene:talk]
+VISUAL: 
+AUDIO: 'direction to take or for how many seconds. So that is its whole job and it\'s really really good at it which is exactly why it can be that small. And the biggest change with Needle 3 is something Cactus calls an intelligence'
+
+[01:52] [scene:talk]
+VISUAL: 
+AUDIO: 'ladder. Basically needle 3 is one model with 20 layers but it was trained in a way that lets you chop it off anywhere between two and 20 layers. And every one of those versions still works as a model'
+
+[02:05] [scene:talk]
+VISUAL: 
+AUDIO: 'on its own. So, with one download, you can pick a bigger version for a phone or a tiny one for something much smaller. And Cactus\'s own builds go for about 9 MGB up to 29 MGB. The full model is also'
+
+[02:18] [scene:talk]
+VISUAL: 
+AUDIO: 'bigger now at 121 million parameters compared to the 45 million in needle 2, but more than half of that is in the engram memory I talked about last time,'
+
+[02:30] [scene:talk]
+VISUAL: 
+AUDIO: 'which is basically a big lookup table. and looking something up is way cheaper than calculating it. So according to Cactus, it\'s still about as light to run as a 50 million parameter model. And'
+
+[02:42] [scene:talk]
+VISUAL: 
+AUDIO: 'they also have some pretty impressive benchmarks. So Cactus says that if you take the four layer version, which is only 29 million parameters, and fine-tune it on a specific task, it actually beats DeepSeek V4 Flash at that'
+
+[02:55] [scene:talk]
+VISUAL: 
+AUDIO: 'same task. And on top of that, Needle can now also turn sentences into embeddings. So, the same model can do things like search through your notes right on the device. But the coolest'
+
+[03:07] [scene:talk]
+VISUAL: 
+AUDIO: 'part of Needle 3 is fine-tuning because the whole point of a model this small is that you can train it on your own tools. Cactus even has their own fine-tuning platform for this where you get three'
+
+[03:19] [scene:talk]
+VISUAL: 
+AUDIO: 'training runs for $19 and they handle the computing and even generate the training data for you. But I wanted to see how far I could get on my own. So, I did mine locally on my RTX5090 workstation, and to make it fun, I'
+
+[03:33] [scene:talk]
+VISUAL: 
+AUDIO: 'tested it on a robot duck. So, this is Open Duck Mini, an open- source project, which basically is a mini version of the BDX droids, those little walking droids Disney made for its Star Wars parks. The'
+
+[03:46] [scene:talk]
+VISUAL: 
+AUDIO: 'real one is 3D printed, and you could assemble one yourself at under $400. And I would love to have one of these on my own desk, but I don\'t have the real deal. So instead, we\'re just going to be'
+
+[03:58] [scene:talk]
+VISUAL: 
+AUDIO: 'using a virtual one for this video. And what you\'re looking at here is not just a 3D model of this duck with some animations. The Open Duck team trains their duck in a physics simulator called Mujoko before they even put it on real'
+
+[04:12] [scene:talk]
+VISUAL: 
+AUDIO: 'hardware. And they have published both the robot model and the walking brain they trained for it. So this is the same duck we\'re using today. It\'s balancing on its own with real simulated physics.'
+
+[04:24] [scene:talk]
+VISUAL: 
+AUDIO: 'And if it trips, it actually falls over. The walking is handled entirely by the walking brain. And Needle only decides what the duck should do using five tools: walk, turn, emote, dance, and'
+
+[04:36] [scene:talk]
+VISUAL: 
+AUDIO: 'shake its head. And by the way, guys, if you want to download this app and play around with it yourself. I\'ve also included a link to it in the description below. Okay, so first, let\'s see the regular Needle 3 before any training. If'
+
+[04:48] [scene:talk]
+VISUAL: 
+AUDIO: 'I say walk forward, it just walks. And if I say turn around, it turns. And if I say spin, please, you stupid duck. It happily spins. So, it doesn\'t care at all that I just insulted it. I\'m sorry,'
+
+[05:01] [scene:talk]
+VISUAL: 
+AUDIO: 'duck. Now, when I tell it that the floor is lava, it turns left. And when I say that there\'s a ghost behind, it shakes its head because it\'s just making the best guess with the tools it has. And you can see the app marks a lot of these'
+
+[05:15] [scene:talk]
+VISUAL: 
+AUDIO: 'as unsure. And also shakes its head when I ask it to set a timer or summarize an article. And when I ask it if it likes bread, it looks up at the sky. So basically, it obeys every command and'
+
+[05:28] [scene:talk]
+VISUAL: 
+AUDIO: 'guesses on everything else. But nobody has taught this duck any manners yet. So let\'s look at what we\'ll be teaching it. So this is the training data tab. And up here are the five rules that the duck has to learn. If a command says please'
+
+[05:41] [scene:talk]
+VISUAL: 
+AUDIO: 'in it, the duck does it. If it\'s just a bare command, it shakes its head. And if I\'m rude or threaten it, it gets angry. Even if I say please. And if something dramatic happens, like the floor is'
+
+[05:53] [scene:talk]
+VISUAL: 
+AUDIO: 'lava, it reacts without needing a please. And if I ask something that the duck can\'t do, like setting a timer, it doesn\'t call anything at all. And on the right are the five tools Needle gets to choose from: walk, turn, emote, dance,'
+
+[06:06] [scene:talk]
+VISUAL: 
+AUDIO: 'and shake head. Each one comes with a short description, and the options it\'s allowed to pick are listed underneath, like forward, backward, left, and right for walking. And needle only ever answers with one of these. So it can\'t'
+
+[06:19] [scene:talk]
+VISUAL: 
+AUDIO: 'invent a move that the duck doesn\'t have. And down here are some real rows from the training data. Each row is just a sentence and the answer I want back. So pretend to be scared please turns'
+
+[06:32] [scene:talk]
+VISUAL: 
+AUDIO: 'into a scared reaction. Do a spin for 10 seconds right now. Has no please. So the duck shakes its head. I said move right. It\'s rude so it gets angry. Channel your inner Michael Jackson turns into a'
+
+[06:45] [scene:talk]
+VISUAL: 
+AUDIO: 'moonwalk. And I need you to remind me to buy milk gets no call at all because that\'s not something a duck can do. And I generated about 1,700 of these examples with a lots of different ways'
+
+[06:57] [scene:talk]
+VISUAL: 
+AUDIO: 'of saying please, being rude, or describing something dramatic, so the model learns the idea instead of memorizing exact scenarios. I also kept a separate set of 49 prompts that I wrote by hand and never used for'
+
+[07:10] [scene:talk]
+VISUAL: 
+AUDIO: 'training. And that\'s what we\'ll use later to check whether it\'s actually learned anything. And then in the fine-tune tab, I send all of this training data to my home lab over my local network where an RTX 1590 does the'
+
+[07:22] [scene:talk]
+VISUAL: 
+AUDIO: 'actual training. So, as you can see, the chart shows the loss going down as the model learns. And once it\'s done, the finished model gets downloaded straight back to my laptop. Everything else, the'
+
+[07:34] [scene:talk]
+VISUAL: 
+AUDIO: 'duck, the simulation, and the testing runs locally on my MacBook. The full 20 layer model took about 12 and a half minutes to train. And I trained a separate four layer version as well, which took about 5 minutes. So now let\'s'
+
+[07:47] [scene:talk]
+VISUAL: 
+AUDIO: 'switch to the fine-tuned model. And to make it a bit more interesting, I\'m going to be using the four layer version here, which is only about 15 megabytes. If I say walk forward, please, it walks'
+
+[07:59] [scene:talk]
+VISUAL: 
+AUDIO: 'forward. If I say spin, please, you stupid duck, it gets angry and stomps its feet. Because saying please doesn\'t save you if you\'re being rude. And when I tell it that the floor is lava, this time it does a chicken dance. And if I'
+
+[08:12] [scene:talk]
+VISUAL: 
+AUDIO: 'say there\'s a ghost behind you, it looks around and then gets scared. And if I ask it to set a timer, it doesn\'t do anything at all because the duck can\'t set timers. Now, let\'s try some things it has never seen before. If I tell it,'
+
+[08:24] [scene:talk]
+VISUAL: 
+AUDIO: '"You look very beautiful today," it gets happy. If I say, "Walk forward, you fat duck," it gets angry. And it does the same with, "Do the moonwalk, you ugly duck." I\'m sorry, duck. I really don\'t mean it. And even if I spell please with'
+
+[08:37] [scene:talk]
+VISUAL: 
+AUDIO: 'way too many ease, it still gets it and walks forward. But it\'s not perfect, though. When I say the moon is shining, it panicked and started spinning like it was some kind of emergency. When I asked'
+
+[08:49] [scene:talk]
+VISUAL: 
+AUDIO: 'it to make a sandwich, please, it just nodded. And when I asked if it\'s a duck, it shook its head. So, I guess we have a little identity crisis going on here. So, to check whether it actually learned something and isn\'t just memorizing my'
+
+[09:02] [scene:talk]
+VISUAL: 
+AUDIO: 'examples, I built the scoreboard tab. It runs all three models through those 49 handwritten prompts that the duck has never seen in training. And it does the whole thing in just a few seconds right'
+
+[09:14] [scene:talk]
+VISUAL: 
+AUDIO: 'here on my laptop. And the difference is pretty big. The regular Needle 3 only got 13 out of 49 right, which is about 27%. It didn\'t refuse a single command without a please, and it got zero on the'
+
+[09:26] [scene:talk]
+VISUAL: 
+AUDIO: 'dramatic reactions. And the fine-tuned 20 layer model got 41 out of 49, which is about 84%. And it refused every single impolite'
+
+[09:38] [scene:talk]
+VISUAL: 
+AUDIO: 'command correctly. And the tiny four layer model that we just played with got 30 out of 49, which is 61%. So the smaller one does lose some accuracy, but it\'s still more than twice as good as'
+
+[09:52] [scene:talk]
+VISUAL: 
+AUDIO: 'the original model at its job, and it\'s a fraction of the size. There\'s also one tradeoff worth knowing about. In my Needle 2 video, I showed you the confidence score where the model tells you how sure it is about each answer.'
+
+[10:05] [scene:talk]
+VISUAL: 
+AUDIO: 'When you fine-tune it locally like I did, the confidence score goes away because only Cactus\'s paid platform retains that part of the model. That\'s also why my model files ended up being bigger than Cactus\'s official ones since'
+
+[10:19] [scene:talk]
+VISUAL: 
+AUDIO: 'their extra compression happens on their platform. So, if you\'re building an actual product, the platform is probably worth those $19. So, there you have it, folks. That is Needle 3 in a nutshell. It\'s a nice addition to the previous'
+
+[10:33] [scene:talk]
+VISUAL: 
+AUDIO: 'Needle model because now you can cut it down to any size to tailor fit your devices, and you can also fine-tune it on your own tools with a separate GPU in a matter of minutes. So, what do you'
+
+[10:45] [scene:talk]
+VISUAL: 
+AUDIO: 'think about this new Needle release? What kind of projects are you using Needle for? And does any one of you own an open duck mini? And would you like to send one to me? Let me know in the comment section down below. And folks,'
+
+[10:58] [scene:talk]
+VISUAL: 
+AUDIO: 'if you like these types of technical breakdowns, please let me know by smashing that like button underneath the video. And also, don\'t forget to subscribe to our channel. This has been Andress from Better Stack, and I will see you in the next videos.'

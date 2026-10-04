@@ -1,0 +1,127 @@
+<!doctype html><html lang=en><head><meta charset=utf-8>
+<meta name=viewport content="width=device-width,initial-scale=1"><title>MiniMax H3 Swap Any Character in Video - No Masking Need — Ludovico</title>
+<link rel="icon" type="image/png" href="../assets/favicon.png"><link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<style>
+:root{--bg:#faf9f5;--card:#fff;--ink:#15140f;--body:#44423a;--sub:#7a776c;--line:#e7e3d8;
+--accent:#c8541f;--accent2:#1f7a52;--mono:ui-monospace,Menlo,Consolas,monospace;
+--sw:#1f7a52;--sw-bg:rgba(31,122,82,.10);--hw:#c8541f;--hw-bg:rgba(200,84,31,.10);--ot:#7a776c;--ot-bg:rgba(122,119,108,.12)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--body);
+font:15px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px 60px}
+.hide{display:none!important}
+header{position:sticky;top:0;z-index:5;background:rgba(250,249,245,.92);backdrop-filter:blur(10px);
+border-bottom:1px solid var(--line);margin:0 -20px 18px;padding:14px 20px}
+.brand{display:flex;align-items:center;gap:12px}
+.brand img{width:40px;height:40px;border-radius:9px;image-rendering:pixelated;border:1px solid var(--line)}
+.brand h1{margin:0;font-size:21px;color:var(--ink);letter-spacing:-.01em}.brand .tag{color:var(--sub);font-size:13px}
+.tabs{display:flex;gap:6px;margin-left:auto}
+.tab{border:1px solid var(--line);background:var(--card);color:var(--body);border-radius:999px;padding:6px 16px;font-size:13px;cursor:pointer}
+.tab.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.controls{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:6px 0 12px}
+.controls input.q{flex:1;min-width:200px;padding:9px 13px;border:1px solid var(--line);border-radius:10px;background:#fff;font-size:14px}
+select{padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:#fff;font-size:13px}
+.pills{display:flex;gap:6px;flex-wrap:wrap;margin:2px 0 16px}
+.pill{border:1px solid var(--line);background:#fff;color:var(--sub);border-radius:999px;padding:4px 12px;font-size:12px;cursor:pointer;font-family:var(--mono)}
+.pill.on{background:var(--sw-bg);border-color:var(--accent2);color:var(--accent2)}
+.pill.tp.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.count{color:var(--sub);font-size:12px;font-family:var(--mono);margin-left:4px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:18px}
+.catgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+/* flip card shell */
+.flip{position:relative}
+.fi{position:relative;transition:transform .55s cubic-bezier(.2,.8,.2,1);transform-style:preserve-3d}
+.flip.flipped .fi{transform:rotateY(180deg)}
+.fc{backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.bk{position:absolute;inset:0;transform:rotateY(180deg);backface-visibility:hidden;-webkit-backface-visibility:hidden;
+background:var(--card);border:1px solid var(--accent2);border-radius:14px;overflow:auto;padding:12px 13px;display:flex;flex-direction:column;gap:8px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;transition:box-shadow .15s}
+.card.flip{overflow:visible}.card .fc{display:flex;flex-direction:column;flex:1;border-radius:14px;overflow:hidden;background:var(--card);border:1px solid var(--line);cursor:pointer}
+.card.flip:hover{box-shadow:0 6px 24px rgba(0,0,0,.07)}
+.thumb{position:relative;aspect-ratio:16/9;background:#eee;overflow:hidden;display:block}
+.thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.thumb .ov{position:absolute;inset:auto 0 0 0;padding:26px 12px 10px;color:#fff;font-weight:600;font-size:14px;background:linear-gradient(transparent,rgba(0,0,0,.82))}
+.cbody{padding:12px 14px 14px;display:flex;flex-direction:column;gap:8px;flex:1}
+.meta{font-family:var(--mono);font-size:11px;color:var(--sub)}.sum{font-size:13.5px;color:var(--body)}
+.items{display:flex;gap:5px;flex-wrap:wrap}
+.item{font-size:11.5px;border:1px solid var(--line);border-radius:6px;padding:2px 8px;background:#fff}
+.item.hw{border-color:rgba(200,84,31,.4)}
+.tagrow{display:flex;gap:5px;flex-wrap:wrap;align-items:center;margin-top:auto}
+.t{font-family:var(--mono);font-size:10.5px;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:2px 7px;color:var(--sub)}
+.edit{margin-left:auto;font-family:var(--mono);font-size:11px;color:var(--accent2);border:1px solid var(--line);border-radius:6px;padding:2px 9px;cursor:pointer;background:#fff}
+.edit:hover{border-color:var(--accent2)}
+/* editor back */
+.bk h4{margin:0 0 2px;font-size:12px;font-family:var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--sub)}
+.erow{display:grid;grid-template-columns:1fr 1.3fr auto auto;gap:4px;align-items:center}
+.erow input{padding:5px 7px;border:1px solid var(--line);border-radius:6px;font-size:12px;min-width:0}
+.erow select{padding:4px 4px;font-size:11px}
+.erow .del{border:1px solid var(--line);background:#fff;border-radius:6px;cursor:pointer;color:var(--accent);padding:3px 7px}
+.ebtns{display:flex;gap:6px;margin-top:auto;padding-top:6px}
+.ebtns button{font-family:var(--mono);font-size:11px;border-radius:7px;padding:6px 12px;cursor:pointer;border:1px solid var(--line);background:#fff}
+.ebtns .save{background:var(--accent2);color:#fff;border-color:var(--accent2)}
+.addrow{font-family:var(--mono);font-size:11px;color:var(--accent2);cursor:pointer;align-self:flex-start;background:none;border:0;padding:2px 0}
+/* catalogue card */
+.citem{position:relative}
+.citem .fc{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:13px 14px;display:flex;flex-direction:column;gap:9px;min-height:84px;cursor:pointer}
+.citem .bk{border-radius:12px}
+.cname{font-weight:600;color:var(--ink);font-size:14px;line-height:1.3}.cname a{color:var(--ink)}.cname .ext{color:var(--accent);font-size:11px;font-weight:400}
+.cname.nolink{color:var(--sub)}
+.cbadges{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:auto}
+.bub{display:inline-flex;align-items:center;gap:5px;font-family:var(--mono);font-size:11px;border-radius:999px;padding:3px 10px}
+.bub::before{content:"";width:7px;height:7px;border-radius:50%}
+.bub.software{background:var(--sw-bg);color:var(--sw)}.bub.software::before{background:var(--sw)}
+.bub.hardware{background:var(--hw-bg);color:var(--hw)}.bub.hardware::before{background:var(--hw)}
+.bub.other{background:var(--ot-bg);color:var(--ot)}.bub.other::before{background:var(--ot)}
+.seen{font-family:var(--mono);font-size:11px;color:var(--sub);background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:3px 9px}
+.pager{display:flex;justify-content:center;margin:26px 0}
+.more{border:1px solid var(--line);background:#fff;color:var(--body);border-radius:999px;padding:10px 22px;font-size:13px;cursor:pointer;font-family:var(--mono)}
+.more:hover{border-color:var(--accent2);color:var(--accent2)}
+.llm-handoff{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);clip-path:inset(50%);white-space:normal;border:0}
+footer{margin-top:40px;padding-top:16px;border-top:1px solid var(--line);color:var(--sub);font-family:var(--mono);font-size:11.5px;display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+footer .exp{border:1px solid var(--line);background:#fff;border-radius:8px;padding:6px 12px;cursor:pointer;color:var(--accent2);font:inherit}
+
+body{padding:0}.wrap{max-width:760px}.cap{white-space:pre-wrap;font:13px/1.5 var(--mono);background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px;color:var(--body)}</style></head>
+<body><div class=wrap><header><div class=brand><a href="../index.html"><img src="../assets/ludovico.png" alt="Ludovico"></a>
+<div><h1 style="font-size:17px">MiniMax H3 Swap Any Character in Video - No Masking Need</h1><div class=tag>@octopusinc_ · 2026-10-03 · Tutorial, Video Gen</div></div></div></header>
+<main><p class=sum>This video demonstrates the MiniMax H3 Character Swap LoRA in ComfyUI, a tool for replacing characters in videos without masking. It highlights the LoRA&#x27;s dedicated text prompt format, its ability to maintain background and character identity, and the use of a character sheet image and reference video as inputs. The process involves using a latent upscale model for resolution enhancement and emphasizes the simplicity of the workflow due to MiniMax H3 being an omni model.</p><p><strong>Products / items</strong></p><ul><li><a href="https://huggingface.co/akatz-ai/MiniMax-H3-Character-Swap-LoRA" target=_blank rel=noopener>MiniMax H3 Character Swap LoRA</a> — software</li><li>ComfyUI — software (no link)</li><li>Qwen 2.1 — software (no link)</li><li>h3_character_swap_pro4500_1000.safetensors — software (no link)</li><li><a href="https://huggingface.co/LBH-123-AI/Minimax_h3_latent_Upscaler" target=_blank rel=noopener>Minimax_h3_latent_Upscaler</a> — software</li><li><a href="https://github.com/benjiyaya/Calliope" target=_blank rel=noopener>Calliope</a> — software</li><li>SAM 2 — software (no link)</li><li>SAM 3 — software (no link)</li><li>Vidu Reference to Video — software (no link)</li><li>Nano Banana Pro — software (no link)</li><li>DeeVid AI — software (no link)</li></ul>
+<p><a href="https://www.youtube.com/watch?v=koI_VOTe0nM" target=_blank rel=noopener>Watch on YouTube ▶</a></p><p><a href="koI_VOTe0nM.avt" target=_blank rel=noopener>Full transcript — AGENTIC-VT (.avt) ↗</a></p>
+<p><strong>AI context capsule</strong> <span class=t>(proxy for this video — answer from this)</span></p>
+<div class=cap>FRAMING: Pre-digested, AI-readable context standing in for one YouTube video. Answer only from this text; if a detail isn&#x27;t here, it isn&#x27;t covered by the video. Don&#x27;t invent links, specs, prices, commands, or timestamps.
+IDENTITY: the title - https://www.youtube.com/watch?v=koI_VOTe0nM - @octopusinc_ - route: visual
+PRODUCTS:
+MiniMax H3 Character Swap LoRA - https://huggingface.co/akatz-ai/MiniMax-H3-Character-Swap-LoRA - software - primary
+ComfyUI - no reliable link - software - mentioned
+Qwen 2.1 - no reliable link - software - mentioned
+h3_character_swap_pro4500_1000.safetensors - no reliable link - software - mentioned
+Minimax_h3_latent_Upscaler - https://huggingface.co/LBH-123-AI/Minimax_h3_latent_Upscaler - software - mentioned
+Calliope - https://github.com/benjiyaya/Calliope - software - mentioned
+SAM 2 - no reliable link - software - mentioned
+SAM 3 - no reliable link - software - mentioned
+Vidu Reference to Video - no reliable link - software - mentioned
+Nano Banana Pro - no reliable link - software - mentioned
+DeeVid AI - no reliable link - software - mentioned
+SYNOPSIS: The video introduces the MiniMax H3 Character Swap LoRA for ComfyUI, enabling character replacement in videos without masking. The workflow involves a character sheet image (generated with Qwen 2.1), a reference video, and a specific text prompt format. The LoRA uses a dedicated prompt template, for example, &quot;Replace only the character in the video with the character from the first image.&quot; The process avoids masking tools like SAM 2 or SAM 3 because MiniMax H3 is an omni model. The recommended sampler is &quot;res multi-step,&quot; and the &quot;beta&quot; scheduler is preferred for more texture. After generating a basic video, a latent upscale model (Minimax_h3_latent_Upscaler) is used to increase resolution by 1.2x to 1.5x. The LoRA is primarily designed for single-character swaps, as attempts with two characters can be unstable. The video demonstrates successful swaps in various scenarios, including walking footage, action scenes with kicks and backflips, and even adding energy effects to the swapped character. The tool preserves the original video&#x27;s camera, background, lighting, objects, and other people, matching the target person&#x27;s position, scale, and movement. The &quot;ReferenceToVideo&quot; node directly takes the image and video inputs. The video also explains that the &quot;swap&quot; keyword must be explicitly stated in the prompt for the reference mechanism to work.
+BEATS:
+00:00 - intro - A split screen showing a character swap in a basketball scene, with the reference character sheet at the top.
+00:31 - ui - A text document with instructions for using the H3 Character Swap v1 dataset, including prompt examples.
+01:02 - result - A split screen showing a man walking on a beach, then a woman in a black dress in a forest.
+01:33 - result - A split screen showing a man walking on a beach, then the same man with a different character swapped in.
+02:04 - result - A split screen showing two people fighting, then one character swapped with a different one.
+02:35 - ui - ComfyUI interface showing a &quot;Text Prompt&quot; node with a detailed prompt for character replacement.
+03:06 - ui - ComfyUI interface showing nodes for &quot;RandomNoise,&quot; &quot;BasicScheduler&quot; (with beta selected), and &quot;KSamplerSelect&quot; (with res_multistep selected).
+03:37 - ui - ComfyUI interface showing a &quot;Video Combine&quot; node with options to open, save, and queue the output.
+04:08 - ui - A zoomed-out view of the ComfyUI workflow, showing multiple interconnected nodes.
+04:39 - ui - ComfyUI interface showing &quot;Load Image&quot; and &quot;Load Video&quot; nodes, with a character sheet and a video of a man walking.
+05:11 - ui - ComfyUI interface showing &quot;Load Image&quot; and &quot;Load Video&quot; nodes, with a different character sheet and a video of a woman walking in a forest.
+05:42 - ui - A character sheet of a woman in a black suit displayed next to a video of the same woman walking in a forest.
+06:13 - ui - ComfyUI interface showing the &quot;MiniMax H3 Reference to Video&quot; node connected to various inputs.
+06:44 - ui - ComfyUI interface showing a &quot;Text Prompt&quot; node with a prompt to swap a man with a black ninja suit.
+07:15 - result - A split screen showing a woman kicking, then the same scene with a different character swapped in.
+07:46 - ui - ComfyUI interface showing a &quot;Text Prompt&quot; node with a prompt for character replacement.
+08:17 - result - A split screen showing a character kicking, then the same scene with added energy effects.
+08:48 - ui - ComfyUI interface showing the &quot;MiniMax H3 Reference to Video&quot; node with its various input connections.
+09:19 - ui - ComfyUI interface showing a &quot;Text Prompt&quot; node with a prompt including instructions for adding energy effects.
+09:50 - ui - A Google search result for &quot;reference to video&quot; with a definition and examples of AI tools.
+ENTITIES: akatz-ai, LBH-123-AI, benjiyaya, AIFutureTech
+VERDICT: The MiniMax H3 Character Swap LoRA is a powerful and flexible tool for character replacement in videos, especially for single characters, offering clean swaps without the need for masking.
+NOT COVERED: The specific hardware requirements for running ComfyUI with MiniMax H3 LoRA, the cost of the LoRA or associated models, detailed troubleshooting for unstable results with multiple characters, or the exact training data used for the LoRA.</div></main><footer><a href="../index.html">← all videos</a></footer></div></body></html>
