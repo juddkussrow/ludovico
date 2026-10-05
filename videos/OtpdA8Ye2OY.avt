@@ -1,0 +1,400 @@
+AGENTIC-VT 1.0
+
+[metadata]
+title: Why AI Avatars Are Changing Everything (And How to Build One)
+channel: @octopusinc_
+duration: 20:05
+source: https://www.youtube.com/watch?v=OtpdA8Ye2OY
+upload_date: 20261002
+transcript_source: captions+frames
+route: visual
+
+---
+
+[00:00] [scene:talk]
+VISUAL: 
+AUDIO: 'What I\'ll show you in this video is what I believe will be the future of interacting with websites. But rather than just talking about it, let me show you and let\'s get into a real demo. Now, I\'m on a website here that I built and I\'m starting my interactive avatar Ava. &gt;&gt; Welcome to Nocturne. Are you in the mood'
+
+[00:13] [scene:talk]
+VISUAL: 
+AUDIO: 'to explore our full seven-course tasting menu, or would you prefer to choose a la carte from our openers, firsts, mains, and desserts? Do you have any dietary preferences I should know about?'
+
+[00:25] [scene:talk]
+VISUAL: 
+AUDIO: '&gt;&gt; Can you walk me through the menu? What do you have available for mains? &gt;&gt; We have three openers: oysters, focaccia, and radishes. For the first course, you can choose from beets,'
+
+[00:38] [scene:talk]
+VISUAL: 
+AUDIO: 'squash, crudo, or burrata. Would you like me to describe any of these dishes in detail? &gt;&gt; No, actually just create an order for me that has all of the great vegetarian dishes.'
+
+[00:50] [scene:talk]
+VISUAL: 
+AUDIO: '&gt;&gt; I\'ve added focaccia, squash, burrata, celeriac, pavlova, and chocolate to your order. All great vegetarian choices. Would you like to hear about wine'
+
+[01:02] [scene:talk]
+VISUAL: 
+AUDIO: 'pairing options or add any &gt;&gt; Okay, so I\'m going to stop it there. And what you just saw is an example of an interactive AI avatar that\'s running on this website. Now, of course, I just made a simple demo website for the video, but you can see that it\'s not'
+
+[01:14] [scene:talk]
+VISUAL: 
+AUDIO: 'just talking with me and giving me the face, it\'s actually interacting and changing the user interface as I communicate with it. You can see that it created the order, it\'s able to scroll through different sections, it can create a reservation for me, and there\'s'
+
+[01:27] [scene:talk]
+VISUAL: 
+AUDIO: 'really no limit to what this avatar can do. Now, this is super cool and what I believe will be the future of actually interacting with websites. And in this video, I want to explain to you how this works, how to build it, the different pieces that are involved, and how you'
+
+[01:40] [scene:talk]
+VISUAL: 
+AUDIO: 'can customize it for your own site. Now, just a quick note here, this video is sponsored by Synthesia. Their new interactive avatar API is what renders the face and what makes this possible. I\'m going to show you exactly what part'
+
+[01:53] [scene:talk]
+VISUAL: 
+AUDIO: 'they handle and what parts you can control, but don\'t worry, you can do all of this for free. Okay, let\'s dive in. So today, basically every website you go on talks you through a chat box, a form, or some kind of FAQ page. It\'s all one'
+
+[02:05] [scene:talk]
+VISUAL: 
+AUDIO: 'way, meaning you read, you type, and then you wait for some response. Now the basic idea behind these kind of avatars is that you can give this a face and a voice. So rather than just scrolling and searching for something, you can simply'
+
+[02:19] [scene:talk]
+VISUAL: 
+AUDIO: 'just talk and ask for what you want. You know, instead of filling in a form, you just talk through it, right? That\'s kind of the way that we\'re now communicating with software. And I don\'t know about you guys, but I hardly type anymore. I\'m pretty much always using some kind of'
+
+[02:31] [scene:talk]
+VISUAL: 
+AUDIO: 'speech detection or some kind of voice to text. So let me show you how these things actually work because it\'s a little bit different than if you\'re using a chat bot or just like a voice model compared to having this live face. Now first, you need to understand the'
+
+[02:45] [scene:talk]
+VISUAL: 
+AUDIO: 'one problem that these whole systems are built around, and that\'s speed and latency. Now in a normal conversation, the gap between one person finishing and the other person starting is roughly 200 milliseconds. Now if an AI takes 3, 5,'
+
+[02:58] [scene:talk]
+VISUAL: 
+AUDIO: '10 seconds to respond in a chat window, nobody really cares, right? But if a face just stares at you for 10 seconds, it feels completely broken. So every piece that you\'re about to see here, cuz'
+
+[03:10] [scene:talk]
+VISUAL: 
+AUDIO: 'I\'m going to walk you through the full architecture of these systems, is designed to be fast, and most of them actually start working before the previous piece even finishes. So what I\'m going to do is walk you through all of the pieces, explain the architecture.'
+
+[03:22] [scene:talk]
+VISUAL: 
+AUDIO: 'I want you to understand how this works, and then I\'m going to show you how you can build it yourself. Okay, so let\'s go through the pieces that are involved here in order to make this work. And we start all the way with the connection and go up here to the avatar, and'
+
+[03:34] [scene:talk]
+VISUAL: 
+AUDIO: 'there\'s a lot in between. Okay, connection. So for the connection, we use WebRTC. Now this is what streams our audio and video. It\'s the same thing that\'s used for any kind of video call like Zoom. Now basically what will'
+
+[03:46] [scene:talk]
+VISUAL: 
+AUDIO: 'happen is we\'ll have a room. We\'re actually going to use LiveKit to handle this, which we\'ll talk about later. You join the room, your agent joins the room, and then the avatar joins the room. So, there\'s actually three participants, and your agent will'
+
+[03:59] [scene:talk]
+VISUAL: 
+AUDIO: 'essentially send audio or text to the avatar. The avatar will then speak it, sync the lips, the voice, all of that. So, that\'s the first step. We need all of these things in a room in real time, and that\'s again handled using WebRTC.'
+
+[04:11] [scene:talk]
+VISUAL: 
+AUDIO: 'Next, we move to VAD or voice activity detection. Now, this essentially asks, "Is anyone talking?" So, there\'s a tiny model, similar to an LLM, that\'s answering one question. And that'
+
+[04:23] [scene:talk]
+VISUAL: 
+AUDIO: 'question happens hundreds of times a second, and it\'s basically is someone actually talking right now, or is that background noise? Is it air conditioning? Are you in a noisy room? You get the idea. Because before we can start responding or even start'
+
+[04:36] [scene:talk]
+VISUAL: 
+AUDIO: 'generating our response, we need to know if that person is finished. Next, we move on to transcription or to our speech-to-text. Now, basically, what this will do in real time is it will transcribe what it'
+
+[04:48] [scene:talk]
+VISUAL: 
+AUDIO: 'is that you\'re saying and send that text over to an LLM that can get ready to prepare a response and then go through the rest of the pipeline. So, we need a fast, quick, accurate model that understands what you\'re saying and can understand more complex language as'
+
+[05:01] [scene:talk]
+VISUAL: 
+AUDIO: 'well, especially if you\'re in a domain-specific environment like a doctor\'s office or a dentist\'s office or a car shop or something where you\'re going to have really specific kind of terms and terminology. Next, we have turn detection. Now, this'
+
+[05:14] [scene:talk]
+VISUAL: 
+AUDIO: 'is the part that nobody really thinks about here, but if I was speaking and I said, "I\'d like to and then I thought for a second, the model shouldn\'t immediately jump in. We need to know is someone finished, and that\'s another whole role that another'
+
+[05:26] [scene:talk]
+VISUAL: 
+AUDIO: 'model will handle for us. Next, we move to the model. Now, this is essentially the brain of your agent or your avatar. So, of course, we understand what this is, but we need some kind of LLM. Could be GPT, could be Claude, could be Gemini, that\'s actually'
+
+[05:39] [scene:talk]
+VISUAL: 
+AUDIO: 'going to generate a textual response or even do tool calls or tell us how we should change the website to actually manage the user\'s response. Next, we have tools, right? These get plugged into the model, so it knows what'
+
+[05:52] [scene:talk]
+VISUAL: 
+AUDIO: 'it\'s capable of doing, and this is how we interact with the page. So, this is where we go beyond just having that simple kind of voice interface, and we allow it to actually feel really dynamic, which is why I like that'
+
+[06:04] [scene:talk]
+VISUAL: 
+AUDIO: 'example I showed you earlier. And then next, we go to step six, which is text-to-speech. Now, same thing, we need to take the text that the model actually wants to speak, and then speak it, right? Turn it into a voice the user can understand. But, we need to do that in'
+
+[06:17] [scene:talk]
+VISUAL: 
+AUDIO: 'real time, so we can\'t wait for the model to finish its full response. We actually need to stream all of the tokens one by one into the voice, so we get that very fast reply. So, really, we\'re speaking while we\'re still'
+
+[06:29] [scene:talk]
+VISUAL: 
+AUDIO: 'thinking in the background. And then lastly, of course, we have the face. This is the part that\'s going to be handled by Synthesia. This is the part you really don\'t want to do yourself, because you need to have, first of all, a live avatar that actually looks good,'
+
+[06:41] [scene:talk]
+VISUAL: 
+AUDIO: 'but then syncs the text in real time to the voice and to the face, right? So, it looks like it\'s actually speaking it out of the lips, and it\'s not off-synced. Now, in this case, you saw it was pretty good. You can make your own avatars'
+
+[06:53] [scene:talk]
+VISUAL: 
+AUDIO: 'here. I\'ll show you that works in a minute. But, those are the different pieces. What I want to talk a little bit more about the face and the avatar. Now, the avatar doesn\'t really care what\'s generating the words. Your agent is doing all of the thinking, right? So,'
+
+[07:06] [scene:talk]
+VISUAL: 
+AUDIO: 'your model, your prompt, your tools. The avatar is only receiving the audio. So, if you already have an AI agent, adding a face is really just about three or four lines of code. But first, just a quick word on who\'s actually rendering'
+
+[07:18] [scene:talk]
+VISUAL: 
+AUDIO: 'this face. We already talked about them, but that\'s Synthesia. Now, if you haven\'t heard of them, they\'re one of the biggest AI video platforms out there, and over 90% of the Fortune 100 companies use them. Now, their core product works like this. You can type in'
+
+[07:31] [scene:talk]
+VISUAL: 
+AUDIO: 'a script and get a video of a realistic AI presenter that\'s delivering. Now, there\'s over 240 stock avatars, or you can just make your own custom one yourself. Now, there are more than a thousand voices and you can translate a video into over 160 languages. Now,'
+
+[07:44] [scene:talk]
+VISUAL: 
+AUDIO: 'companies are mostly using this for like training, onboarding, or internal communication, or anywhere you\'d otherwise have to film someone actually speaking. Now, what\'s new is that those avatars no longer need to be'
+
+[07:56] [scene:talk]
+VISUAL: 
+AUDIO: 'pre-recorded. So, interactive avatars, which I showed you earlier, actually make these live. So, it\'s the same quality, but it\'s just rendered in real-time, so you can actually speak to them. Now, there\'s two main ways that you can use this. So, if you\'re not a'
+
+[08:09] [scene:talk]
+VISUAL: 
+AUDIO: 'developer, there\'s something called role-play sessions that\'s inside of Synthesia. You can set up a scenario like a sales call or a tricky customer conversation, and you can actually practice out loud with an avatar that\'s going to respond back and then get'
+
+[08:21] [scene:talk]
+VISUAL: 
+AUDIO: 'coached afterwards. If you\'re a developer though, there\'s an API, which is of course what we\'re going to be using, and it\'s essentially a plugin for LiveKit with support for a bunch of other frameworks on the way. Now, it\'s pay-as-you-go, it\'s just 12 cents per minute, you get a bunch of free credits'
+
+[08:34] [scene:talk]
+VISUAL: 
+AUDIO: 'if you want to try it out. And there\'s even a skill for Claude Code and Cursor that sets it up automatically for you, which I\'ll show you later. So, that\'s basically the face, and now I want to show you how all of this connects together and how you set up the'
+
+[08:46] [scene:talk]
+VISUAL: 
+AUDIO: 'architecture for a real AI avatar. So, what do we need to actually build this out? Well, I have the architecture in front of me, and essentially it involves three things. We have a web page, so where we\'re actually going to host the avatar, a tiny token server, and then'
+
+[08:58] [scene:talk]
+VISUAL: 
+AUDIO: 'the AI agent itself. Now, the other two pieces, LiveKit and Synthesia, are services that we connect to, and they provide a lot of the complex logic for us. Now, the best way to think about this is'
+
+[09:10] [scene:talk]
+VISUAL: 
+AUDIO: 'really like a video call. So, LiveKit, this is a service again, like I said, it\'s used all over the place, is the call. It handles the room, it handles the audio-video streaming, and it basically just handles all of the routing between the different people who'
+
+[09:23] [scene:talk]
+VISUAL: 
+AUDIO: 'join. Now, in our case, we have three participants. We have me in the browser or our client, whoever\'s in the browser, we have an AI agent, and we have the Synthesia avatar. Now, here\'s the flow, and you can also see it on screen. So,'
+
+[09:35] [scene:talk]
+VISUAL: 
+AUDIO: 'first the client is going to ask for a ticket. Now, the webpage can\'t just join our room, it needs to ask our token server, which is a super small Python server, for an access token. And that server is where all of our secret keys'
+
+[09:47] [scene:talk]
+VISUAL: 
+AUDIO: 'live and this is why this has to happen server-side. Now, this token also tells LiveKit which agent to send into the room because LiveKit will handle all kinds of AI agent orchestration, especially in this live setting, so we'
+
+[09:59] [scene:talk]
+VISUAL: 
+AUDIO: 'can have different agents for different settings or different pages. So, now we move to step two where the browser joins the room. Now, with that token, the page joins the LiveKit room and starts sending my microphone audio. Now, that\'s'
+
+[10:11] [scene:talk]
+VISUAL: 
+AUDIO: 'the whole client-side, right? It\'s probably just about 30 lines of code. Essentially, we need to play the video from Synthesia, we need to be able to react to messages, and we need to stream our microphone audio into the LiveKit'
+
+[10:23] [scene:talk]
+VISUAL: 
+AUDIO: 'room. Now, step three, LiveKit is able to send in the agent. So, my Python agent is actually running in its own server and it\'s waiting to join the room. Now, when the room opens, LiveKit will send it inside. So, the agent is'
+
+[10:35] [scene:talk]
+VISUAL: 
+AUDIO: 'going to hear my mic audio and it\'s going to run the pipeline that we just talked about where it\'s going to do speech-to-text, the LLM, the text-to-speech, you get the idea. So, it\'s going to have the brain, whatever, all of that running server-side.'
+
+[10:47] [scene:talk]
+VISUAL: 
+AUDIO: 'Now, step four, the agent is going to hand its voice to Synthesia. So, normally the agent would play its audio straight into the room, but instead of that, we can just write a few lines of code using a plugin for LiveKit that'
+
+[10:59] [scene:talk]
+VISUAL: 
+AUDIO: 'redirects the audio to Synthesia\'s avatar service. Then we move to step five where the avatar joins the call, Synthesia renders the face, it does the lip sync to that audio, and it joins the room as its own participant publishing'
+
+[11:12] [scene:talk]
+VISUAL: 
+AUDIO: 'video. Now, my browser will just see that as another person, just like it\'s on a call, and it\'s just going to play that out. And when the agent calls a tool, like filtering the menu, right? It\'s going to send a small message through that room back to the browser so'
+
+[11:24] [scene:talk]
+VISUAL: 
+AUDIO: 'that we\'re able to control. So, basically, the client-side is the webpage, the server-side is that token server, and then the agent we talked about. Now, LiveKit moves the audio and video around, and Synthesia turns that'
+
+[11:36] [scene:talk]
+VISUAL: 
+AUDIO: 'voice into a face. So, what I\'m going to do is actually run all of this for you. I\'m going to show you all of the different pieces. If you want to download the code sample, I\'ll have that available from the link in the description, but this is the basic'
+
+[11:48] [scene:talk]
+VISUAL: 
+AUDIO: 'architecture. The stuff in blue is what you need to write, which is very straightforward. And then, of course, we have LiveKit handling all of the routing, and then Synthesia, whose API we\'re using to actually render this face. Again, it has a lot of other services, but this case we\'re using the'
+
+[12:00] [scene:talk]
+VISUAL: 
+AUDIO: 'avatar API. Let\'s have a look at the demo. Okay, so I\'m inside of my code editor here, and I\'m just going to give you a lay of the land in terms of how this works. If you would want to do this yourself, what you\'ll need is a LiveKit project, as well as an account with'
+
+[12:13] [scene:talk]
+VISUAL: 
+AUDIO: 'Synthesia. Now, I haven\'t paid for anything here. You get a bunch of free credits in order to do this. And then, of course, if you want to use them in production, they have a billing service. You can look at it and see what all of the costs are. Now, if we go here, you\'ll see that first what I did is'
+
+[12:25] [scene:talk]
+VISUAL: 
+AUDIO: 'created a LiveKit project. Again, it\'s free to do this. You can go to cloud.livekit.io. You can just make a brand new project. And then, once you make the project, all you need to do here is go to settings. You\'re going to go over to API keys. And'
+
+[12:38] [scene:talk]
+VISUAL: 
+AUDIO: 'then, if you go and press a create a new key, just call this iOS or something, whatever, it\'s going to give you a full list of environment variables that you can just copy. So, you can just copy these three values right here and put them right inside of an environment'
+
+[12:51] [scene:talk]
+VISUAL: 
+AUDIO: 'variable. LiveKit, again, is handling all of the room stuff for us. Let me just delete this so you guys don\'t steal my keys. And basically, that\'s all you need to do. And then, you can go back to the overview here, and you\'ll be able to see all the minutes, sessions, all of'
+
+[13:04] [scene:talk]
+VISUAL: 
+AUDIO: 'that stuff running. Okay, now once you\'ve done that with LiveKit, you will need to make an account with Synthesia. Again, you can see I have a free one right here. You can make personal avatars. You can do the role-play stuff I was discussing, right? Or, if you\'re like us and you\'re a developer, you go'
+
+[13:16] [scene:talk]
+VISUAL: 
+AUDIO: 'to the developers tab, and then you can simply just create a new API key. Make sure you give it access to interactive avatars, and then it will give you the value. If you go back here, you\'ll see all the credits and you can see even while I\'ve been testing, I\'ve only used'
+
+[13:29] [scene:talk]
+VISUAL: 
+AUDIO: '2% of the credits it gave me for free. What you can also do here is you can adjust different avatars. So, if you create an avatar that you want to use on the site, you can simply just adjust its ID. In this case, I\'m just using a default one to save a bit of time. So,'
+
+[13:41] [scene:talk]
+VISUAL: 
+AUDIO: 'once we\'ve got those values from LiveKit and Synthesia, we just add them to an environment variable file. There\'s a few packages that you\'ll need to install. So, you can see I\'ve AIOHTTP, LiveKit agents, LiveKit plugins, because'
+
+[13:53] [scene:talk]
+VISUAL: 
+AUDIO: 'that\'s how we render the Synthesia avatar, and then python.env. Again, you can download this code from the description. We then have three main files. We have server.py, agent.py, and then some kind of index.html or some'
+
+[14:05] [scene:talk]
+VISUAL: 
+AUDIO: 'kind of website. You could do it in React, you could do it in any framework that you want. So, if we start with our token server, you can see that this is just serving the web page and handing the browser a token to join the LiveKit room. I\'m not going to run through it'
+
+[14:18] [scene:talk]
+VISUAL: 
+AUDIO: 'line by line, but basically, you can see we have two routes, one for generating the token, and one for simply rendering the website. That\'s it. We just need this running, so we\'ll have two processes, the server.py and then the agent.py. Now, the agent.py is the more'
+
+[14:31] [scene:talk]
+VISUAL: 
+AUDIO: 'complex one, and this is where you can actually hook up the agent, add tools, pretty much do whatever you want. You can see we bring in some imports, one of which is the Synthesia plugin here. We\'re loading in our different values.'
+
+[14:43] [scene:talk]
+VISUAL: 
+AUDIO: 'We\'re naming our agent. We need to match that in server.py. We have an avatar ID. You can see that we can load it from the environment variable, or we can just use a default one. In this case, this is the ID of one they have called Jenny. We then can pick a voice. So, there\'s'
+
+[14:57] [scene:talk]
+VISUAL: 
+AUDIO: 'hundreds of different voices you can select. I\'ve just gone with this Cartesi Skyler voice, but we can pick literally anything that we want. We then have a large prompt or instructions. Now, in my case, the avatar is just reading from'
+
+[15:09] [scene:talk]
+VISUAL: 
+AUDIO: 'this prompt to understand what\'s on the menu, what\'s available, and to answer questions. But, you can provide it access to tools, you can have rag, you can do whatever you want here to build this out and make it more complicated. Now, as we go through here, we create a'
+
+[15:22] [scene:talk]
+VISUAL: 
+AUDIO: 'simple class here, which is just representing our agent. You can see that we initialize our self inside of the room. We set our instructions, and then we just have a super simple private method here that allows this to communicate with the front end, so we'
+
+[15:34] [scene:talk]
+VISUAL: 
+AUDIO: 'can actually manage the UI. So, I set up some driver code, so we can just change between the different sections and kind of show what\'s going on on screen. We then have a few different tools that I\'ve provided to the model. So, show'
+
+[15:46] [scene:talk]
+VISUAL: 
+AUDIO: 'section, filter menu, focus dish, add to order, so that it can call those, and that\'s just handled automatically in the back end. Then, if we go here, you can see that we just have our session. So, what we\'ve done is we\'ve created an'
+
+[15:58] [scene:talk]
+VISUAL: 
+AUDIO: 'agent session. We\'ve specified our speech to text, our LLM model, our text to speech, and then how we want to do the turn handling, and then we\'ve just added a few lines right here. So, pretty much all of this is how we hook into'
+
+[16:10] [scene:talk]
+VISUAL: 
+AUDIO: 'Synthesia and how we set this up as a plug-in. So, you can see we have an avatar. For the avatar, I just say, "Hey, this is the avatar ID that I want to use. This is the time out for joining, cuz sometimes it can take us a few seconds to join the room." And then,'
+
+[16:22] [scene:talk]
+VISUAL: 
+AUDIO: 'all we do is start the avatar session. That just attempts to join the room that we already have with LiveKit. There\'s an error, obviously we handle that, and then we just await this actually running. We run the agent in the room, and that\'s literally all we need to do.'
+
+[16:35] [scene:talk]
+VISUAL: 
+AUDIO: 'Now, we start by just having this agent come in and say something immediately. If you didn\'t want to do that, you could just comment that out. And that\'s literally it. So, that\'s all we\'re doing in agent.py. So, we create our session, we connect that with the avatar. The'
+
+[16:49] [scene:talk]
+VISUAL: 
+AUDIO: 'avatar attempts to join the room. In most cases, it does joins the room. We then start the session, so it can start listening, and then we just tell it, "Hey, we want to do something here. We want to actually, you know, whatever, send a response." And then it starts communicating back and forth with the'
+
+[17:02] [scene:talk]
+VISUAL: 
+AUDIO: 'user. From the index.html side, of course, we need to connect to that token server, and we need to have our agent kind of running in the background. So, the way this works is we say, "Hey, we\'re going to connect to a room. This is a LiveKit room." All we do here is we'
+
+[17:14] [scene:talk]
+VISUAL: 
+AUDIO: 'fetch the token from our token server. We then just subscribe to the different states here for getting the video and then sending our audio track. We also wait for communication from the room so we can communicate between the front end'
+
+[17:27] [scene:talk]
+VISUAL: 
+AUDIO: 'and the back end for the LiveKit room. So we set that up right here. We say, "Hey, when something happens, right when an event is triggered, we want to actually communicate that to the UI so it lights something up, shows us what\'s going on." And that\'s literally it.'
+
+[17:39] [scene:talk]
+VISUAL: 
+AUDIO: 'That\'s all the code that we need on the front end to connect to that LiveKit room. If I bring up in my terminal, you can see that I\'m actually currently running both scripts so I need to have my server running as well as my agent. You can see LiveKit is giving me all of'
+
+[17:51] [scene:talk]
+VISUAL: 
+AUDIO: 'the debug messages right here including what I said, right in what the agent actually replied with. And if I bring it up, I\'ll show you a few more examples of what this can do and then I want to show you the docs. Okay, so let\'s do a demo here. I just open the terminal so you'
+
+[18:04] [scene:talk]
+VISUAL: 
+AUDIO: 'can see what\'s going on and let\'s press start. &gt;&gt; Welcome to Nocturne, where every bite is an experience. What are you in the mood for today? &gt;&gt; Can you tell me what the most expensive dessert is?'
+
+[18:16] [scene:talk]
+VISUAL: 
+AUDIO: '&gt;&gt; The most expensive dessert we have is our chocolate dish. Would you like me to tell you more about it or suggest a wine pairing? &gt;&gt; So I\'m going to stop it there just so you can kind of see the flow, but basically what happened here and what'
+
+[18:28] [scene:talk]
+VISUAL: 
+AUDIO: 'you\'re viewing in this console is us joining the LiveKit room and then having that Synthesia avatar actually join as well, get the audio stream to it and then immediately replying back. And you can see in real time how fast it is and'
+
+[18:41] [scene:talk]
+VISUAL: 
+AUDIO: 'then it\'s calling the tools as well in the background, communicating with the browser so it can highlight a dish like you saw it did for us there, scroll through the page, you get the idea. Of course, we can make it much more complex, but that\'s basically how it works. And then as soon as I press stop,'
+
+[18:54] [scene:talk]
+VISUAL: 
+AUDIO: 'it ejects me from the room so we stop paying for it, obviously, we stop listening and you guys get the flow. That\'s how it works. It\'s super cool and if you want to actually build with this yourself, of course, you can download this code sample which I\'ll make'
+
+[19:07] [scene:talk]
+VISUAL: 
+AUDIO: 'available, but you also can just install a plugin literally by doing this. If you already have LiveKit set up, or alternatively, you can add this skill to your coding agent, so it understands how it can write the code for you. That\'s'
+
+[19:19] [scene:talk]
+VISUAL: 
+AUDIO: 'what I did here. I didn\'t write any of this code myself. I just added the Synthesia skill, and then it was able to actually hook up the LiveKit room, add the plug-in in there, and change everything around. And then, of course, you can go to the site, and you can'
+
+[19:31] [scene:talk]
+VISUAL: 
+AUDIO: 'adjust what face you want to use, what voice you want to use, what model you want to use, and everything as well from here, right? If we go back to agent.py, it\'s all fully controllable, and LiveKit is fully open source. You can adjust anything, host the server yourself. You'
+
+[19:43] [scene:talk]
+VISUAL: 
+AUDIO: 'don\'t need to use their provider. Anyways, guys, that\'s all I have for you in this video. This is super cool. Let me know if you think this will be the future of interacting with websites, and I look forward to seeing you in another video.'
+
+[19:56] [scene:talk]
+VISUAL: 
+AUDIO: '&gt;&gt; [music]'

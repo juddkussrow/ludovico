@@ -1,0 +1,208 @@
+AGENTIC-VT 1.0
+
+[metadata]
+title: This Claude Code Agent Uses Residential Proxies to Find Hidden Prices
+channel: @octopusinc_
+duration: 10:01
+source: https://www.youtube.com/watch?v=4iCi2T6DW3Y
+upload_date: 20261004
+transcript_source: captions+frames
+route: visual
+
+---
+
+[00:00] [scene:talk]
+VISUAL: 
+AUDIO: 'Hello everyone, Spotify Premium costs $12.99 per month in the US and around $1.45 in India . Canva is also about 75% cheaper in India. And I didn\'t search for'
+
+[00:12] [scene:talk]
+VISUAL: 
+AUDIO: 'it manually or use a VPN. I created an agent that opens these price pages from different countries over real home internet connections. So, if you'
+
+[00:26] [scene:talk]
+VISUAL: 
+AUDIO: 'sell anything online, whether it\'s templates, SaaS, or anything else, you probably want to know the prices of competitors outside the US. But there is a caveat: certain pages , such as those with prices, usually determine'
+
+[00:38] [scene:talk]
+VISUAL: 
+AUDIO: 'your location by IP address. So I\'m in the US and every page I open shows me prices in dollars only. First, I tried the simplest way—a regular HTTP request from my server. Spotify and'
+
+[00:51] [scene:talk]
+VISUAL: 
+AUDIO: 'Netflix load fine, but Canva and ChatGPT give a 403 error because Cloudflare requires JavaScript and cookies to be enabled . So a " headless" browser'
+
+[01:05] [scene:talk]
+VISUAL: 
+AUDIO: 'with standard user agents doesn\'t perform much better. And even when the request goes through, it comes from the data center. My server runs on AWS. If you check its IP,'
+
+[01:17] [scene:talk]
+VISUAL: 
+AUDIO: 'the ASN is marked as Amazon and the type is marked as hosting. Therefore, I will always only see prices for the US. Any IP reputation checking system knows I\'m not a real customer. So, there are two main'
+
+[01:29] [scene:talk]
+VISUAL: 
+AUDIO: 'problems: looking like a real browser and actually being in the right country. This is where Data Impulse, the sponsor of today\'s video, comes to the rescue . They operate a network of'
+
+[01:41] [scene:talk]
+VISUAL: 
+AUDIO: 'resident proxies . My traffic goes through real home and mobile internet providers in any chosen country. For example, Vodafone or Telecom in Germany, O2 in the'
+
+[01:53] [scene:talk]
+VISUAL: 
+AUDIO: 'UK, AT&amp;T in the US or Airtel in India. So to the site I look like a regular local user. So, I solve the first problem—checking for bots . I do this'
+
+[02:05] [scene:talk]
+VISUAL: 
+AUDIO: 'through a real browser using Playwright, combine it all together, and get exactly the page that a local resident sees. Registration only takes about a minute, the link is in the description below. This is the'
+
+[02:17] [scene:talk]
+VISUAL: 
+AUDIO: 'Data Impulse dashboard. Above is the usage graph, on the left are the tariff plans, I\'m on the resident plan , so I\'ll open it. And that\'s actually all my agent needs. You have a login, a'
+
+[02:29] [scene:talk]
+VISUAL: 
+AUDIO: 'password, a gateway host gw.dataimpulse.com and port 823. You always access the same gateway, and it manages the outgoing IP addresses behind it. Payment is made'
+
+[02:41] [scene:talk]
+VISUAL: 
+AUDIO: 'based on usage, so I, for example, have about 8.8 GB left. Pricing pages are usually very light unless they have videos. So, the next thing we\'ll look at is'
+
+[02:53] [scene:talk]
+VISUAL: 
+AUDIO: 'geotargeting by country. In the proxy configuration, go to target filters and select a country. In Germany, for example, there are currently about 11,000 IP addresses in the pool. It is worth knowing that'
+
+[03:05] [scene:talk]
+VISUAL: 
+AUDIO: 'geotargeted traffic costs twice as much, so try to optimize your queries. Now scroll down the page to the example URL. Country is not a separate parameter in your code. This is the suffix in the login:'
+
+[03:18] [scene:talk]
+VISUAL: 
+AUDIO: 'double underscore cr.de. For the USA—cr.us, for India—cr.in , and so on. So the agent doesn\'t need four different configurations or four endpoints.'
+
+[03:30] [scene:talk]
+VISUAL: 
+AUDIO: 'He simply changes two characters in the login, and is already browsing from another country. Before I trust this, I want to see where exactly I\'m coming from on the network. We use the same curl for four'
+
+[03:42] [scene:talk]
+VISUAL: 
+AUDIO: 'different countries. USA— exit via Houston, provider Comcast; Germany—Mannheim, Vodafone. Next—India, Jalandhar, provider Airtel. And Brazil, a small town called Miranda do'
+
+[03:54] [scene:talk]
+VISUAL: 
+AUDIO: 'Norte, a local internet provider. These are consumer ISP bands, not cloud bands. I also rechecked and it appears that the IP address is different each time. Each new connection'
+
+[04:06] [scene:talk]
+VISUAL: 
+AUDIO: 'receives a fresh source address. None of these are defined as hosting. You can compare this to my server without a proxy: Amazon US West 2, hosting status—true. Now I\'m passing this on to Claude code. The full text of the request, by the way, is on the screen.'
+
+[04:18] [scene:talk]
+VISUAL: 
+AUDIO: 'But a few details do the main job. Each URL and country pair gets its own new instance of Chromium via Playwright. Therefore, no cookies or cached location data are carried over between'
+
+[04:30] [scene:talk]
+VISUAL: 
+AUDIO: 'launches. The locale and time zone correspond to the country, because, for example, a German IP address with an English browser in Pacific Time is an obvious mismatch. Therefore, I intentionally'
+
+[04:42] [scene:talk]
+VISUAL: 
+AUDIO: 'leave the country path outside the URL. I want the site to determine my geolocation by IP just like it would for a real user like you and me. Therefore, it also records the exit city before loading'
+
+[04:55] [scene:talk]
+VISUAL: 
+AUDIO: 'each page. So , I have proof of where each request came from. Claude writes the pricing_spy.python script, and we run it. We have four countries for each site, each in its own browser. We can follow the'
+
+[05:07] [scene:talk]
+VISUAL: 
+AUDIO: 'headlines. Germany returns in German, Brazil in Portuguese. We see that even Spotify redirects to /de or /in-en for India and /br-pt for Brazil. I did'
+
+[05:19] [scene:talk]
+VISUAL: 
+AUDIO: 'n\'t even enter these paths. So this is proof that the site is responding to IP. But it\'s worth noting right away that ChatGPT price cards don\'t always load the'
+
+[05:32] [scene:talk]
+VISUAL: 
+AUDIO: 'first time, both with and without a proxy . Now let\'s check the results. So, the first company is Spotify. An individual plan in the US costs $12.99. In Germany—12.99 euros. So, the figure is the same,'
+
+[05:46] [scene:talk]
+VISUAL: 
+AUDIO: 'but in euros. So if you compare the rates, it\'s about 14% more expensive in Germany. But to be fair , the European price includes VAT, while the American price does not. In Brazil, the price is around 23.90 reais, which is about'
+
+[05:58] [scene:talk]
+VISUAL: 
+AUDIO: '$4.60, and India is completely out of competition. There is a standard plan there for about 139 rupees, which is about $1.45. There is also a Platinum tier with lossless audio'
+
+[06:11] [scene:talk]
+VISUAL: 
+AUDIO: 'and no Duo or Family options at all. Another little thing I noticed: students in Germany get four free months, while in the US they only get one. Now the next company is Canva, and I know some of you watching this are'
+
+[06:24] [scene:talk]
+VISUAL: 
+AUDIO: 'actually paying for this subscription. The Pro plan in the US costs $144 per year. In Germany it is 110 euros, and in India it is 4,000 rupees, which is about 42 dollars. There is also a tier in India'
+
+[06:37] [scene:talk]
+VISUAL: 
+AUDIO: 'that I have n\'t seen anywhere else, it\'s called Pro Light and costs about $16 per year. And Brazil is an interesting case to watch. The default switch is on monthly payment, so the first number'
+
+[06:49] [scene:talk]
+VISUAL: 
+AUDIO: 'you see is about 35 reais, and if you switch to annual, it\'s about 290 reais, which is about $56. And not only are prices changing, but so are the names of their levels. So the structure here is different compared to'
+
+[07:01] [scene:talk]
+VISUAL: 
+AUDIO: 'other countries. Now next—ChatGPT . ChatGPT does it a little differently. All regional discounts apply to the cheap Go plan. In the US it costs $8, and in India it costs 399 rupees, which is about'
+
+[07:14] [scene:talk]
+VISUAL: 
+AUDIO: 'half the price. The Plus plan is almost unchanged: $20 in the US, around $19 in Brazil, and in India it\'s even a bit more expensive— around Rs. 1,999. The German 23 euros is'
+
+[07:27] [scene:talk]
+VISUAL: 
+AUDIO: 'about 31% more expensive than the US price. So, the starter plan varies by market, and the basic plan remains around $20 in all of these countries. Quick note about Netflix: every'
+
+[07:40] [scene:talk]
+VISUAL: 
+AUDIO: 'homepage starts with a price " from". So, in the US it\'s $8.99, in Germany it\'s €6.99 , and in Brazil it\'s R$20.90. And these are all'
+
+[07:54] [scene:talk]
+VISUAL: 
+AUDIO: 'ad-supported plans. In India, the price is 149 rupees, which is about $1.50, and there is no mention of advertising on the page at all. Even the headlines change depending on the country. For the final step, I asked Claude'
+
+[08:06] [scene:talk]
+VISUAL: 
+AUDIO: 'to convert results.json into a Notion page. Everything is converted into dollars at today\'s exchange rate with a percentage difference relative to the USA, where I live. When all this is side by side, you can see how each'
+
+[08:18] [scene:talk]
+VISUAL: 
+AUDIO: 'company has chosen its own strategy for each market. For example, in India, real prices are in effect, adapted to purchasing power. Spotify, Canva, and Netflix are 70–90% cheaper there, often even with'
+
+[08:30] [scene:talk]
+VISUAL: 
+AUDIO: 'rates that only exist in India. Brazil is in the middle, with approximately 55–65% discounts . Plus, there are little design tricks, like Canva’s default monthly plan'
+
+[08:42] [scene:talk]
+VISUAL: 
+AUDIO: '. ChatGPT is the only exception here, it only provides a discount on the initial rate. So, if you sell templates or a specific SaaS product, it\'s worth considering: large companies don\'t just convert currency.'
+
+[08:55] [scene:talk]
+VISUAL: 
+AUDIO: 'They add a cheaper plan for price-sensitive markets, and the basic plan is usually left unchanged. You can do the same with a light plan or regional coupons. And if you'
+
+[09:07] [scene:talk]
+VISUAL: 
+AUDIO: 'set prices in euros, factor in VAT before simply copying the dollar figures. This script can be reused. You can add any URLs to the'
+
+[09:20] [scene:talk]
+VISUAL: 
+AUDIO: 'URLs.txt file, specify country codes like GB for the UK or JP for Japan, and get screenshots and JSON. You can track the pricing'
+
+[09:33] [scene:talk]
+VISUAL: 
+AUDIO: 'plans of these companies every week in all the countries listed. If you want to create one yourself, check out Data Impulse. I\'ll leave the link in the description. They have resident IPs in almost every country in the world'
+
+[09:45] [scene:talk]
+VISUAL: 
+AUDIO: '. Country targeting is right in the username, and you only pay for the traffic you use. That\'s all I wanted to say in today\'s video . If you have any comments or questions, please leave them below. And, as always, thank you all for'
+
+[09:57] [scene:talk]
+VISUAL: 
+AUDIO: 'watching. I hope to see you next time. See you later.'
