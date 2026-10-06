@@ -1,0 +1,137 @@
+<!doctype html><html lang=en><head><meta charset=utf-8>
+<meta name=viewport content="width=device-width,initial-scale=1"><title>David Eby: My Entire AI Real Estate Video Pipeline — Ludovico</title>
+<link rel="icon" type="image/png" href="../assets/favicon.png"><link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<style>
+:root{--bg:#faf9f5;--card:#fff;--ink:#15140f;--body:#44423a;--sub:#7a776c;--line:#e7e3d8;
+--accent:#c8541f;--accent2:#1f7a52;--mono:ui-monospace,Menlo,Consolas,monospace;
+--sw:#1f7a52;--sw-bg:rgba(31,122,82,.10);--hw:#c8541f;--hw-bg:rgba(200,84,31,.10);--ot:#7a776c;--ot-bg:rgba(122,119,108,.12)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--body);
+font:15px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px 60px}
+.hide{display:none!important}
+header{position:sticky;top:0;z-index:5;background:rgba(250,249,245,.92);backdrop-filter:blur(10px);
+border-bottom:1px solid var(--line);margin:0 -20px 18px;padding:14px 20px}
+.brand{display:flex;align-items:center;gap:12px}
+.brand img{width:40px;height:40px;border-radius:9px;image-rendering:pixelated;border:1px solid var(--line)}
+.brand h1{margin:0;font-size:21px;color:var(--ink);letter-spacing:-.01em}.brand .tag{color:var(--sub);font-size:13px}
+.tabs{display:flex;gap:6px;margin-left:auto}
+.tab{border:1px solid var(--line);background:var(--card);color:var(--body);border-radius:999px;padding:6px 16px;font-size:13px;cursor:pointer}
+.tab.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.controls{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:6px 0 12px}
+.controls input.q{flex:1;min-width:200px;padding:9px 13px;border:1px solid var(--line);border-radius:10px;background:#fff;font-size:14px}
+select{padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:#fff;font-size:13px}
+.pills{display:flex;gap:6px;flex-wrap:wrap;margin:2px 0 16px}
+.pill{border:1px solid var(--line);background:#fff;color:var(--sub);border-radius:999px;padding:4px 12px;font-size:12px;cursor:pointer;font-family:var(--mono)}
+.pill.on{background:var(--sw-bg);border-color:var(--accent2);color:var(--accent2)}
+.pill.tp.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.count{color:var(--sub);font-size:12px;font-family:var(--mono);margin-left:4px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:18px}
+.catgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+/* flip card shell */
+.flip{position:relative}
+.fi{position:relative;transition:transform .55s cubic-bezier(.2,.8,.2,1);transform-style:preserve-3d}
+.flip.flipped .fi{transform:rotateY(180deg)}
+.fc{backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.bk{position:absolute;inset:0;transform:rotateY(180deg);backface-visibility:hidden;-webkit-backface-visibility:hidden;
+background:var(--card);border:1px solid var(--accent2);border-radius:14px;overflow:auto;padding:12px 13px;display:flex;flex-direction:column;gap:8px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;transition:box-shadow .15s}
+.card.flip{overflow:visible}.card .fc{display:flex;flex-direction:column;flex:1;border-radius:14px;overflow:hidden;background:var(--card);border:1px solid var(--line);cursor:pointer}
+.card.flip:hover{box-shadow:0 6px 24px rgba(0,0,0,.07)}
+.thumb{position:relative;aspect-ratio:16/9;background:#eee;overflow:hidden;display:block}
+.thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.thumb .ov{position:absolute;inset:auto 0 0 0;padding:26px 12px 10px;color:#fff;font-weight:600;font-size:14px;background:linear-gradient(transparent,rgba(0,0,0,.82))}
+.cbody{padding:12px 14px 14px;display:flex;flex-direction:column;gap:8px;flex:1}
+.meta{font-family:var(--mono);font-size:11px;color:var(--sub)}.sum{font-size:13.5px;color:var(--body)}
+.items{display:flex;gap:5px;flex-wrap:wrap}
+.item{font-size:11.5px;border:1px solid var(--line);border-radius:6px;padding:2px 8px;background:#fff}
+.item.hw{border-color:rgba(200,84,31,.4)}
+.tagrow{display:flex;gap:5px;flex-wrap:wrap;align-items:center;margin-top:auto}
+.t{font-family:var(--mono);font-size:10.5px;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:2px 7px;color:var(--sub)}
+.edit{margin-left:auto;font-family:var(--mono);font-size:11px;color:var(--accent2);border:1px solid var(--line);border-radius:6px;padding:2px 9px;cursor:pointer;background:#fff}
+.edit:hover{border-color:var(--accent2)}
+/* editor back */
+.bk h4{margin:0 0 2px;font-size:12px;font-family:var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--sub)}
+.erow{display:grid;grid-template-columns:1fr 1.3fr auto auto;gap:4px;align-items:center}
+.erow input{padding:5px 7px;border:1px solid var(--line);border-radius:6px;font-size:12px;min-width:0}
+.erow select{padding:4px 4px;font-size:11px}
+.erow .del{border:1px solid var(--line);background:#fff;border-radius:6px;cursor:pointer;color:var(--accent);padding:3px 7px}
+.ebtns{display:flex;gap:6px;margin-top:auto;padding-top:6px}
+.ebtns button{font-family:var(--mono);font-size:11px;border-radius:7px;padding:6px 12px;cursor:pointer;border:1px solid var(--line);background:#fff}
+.ebtns .save{background:var(--accent2);color:#fff;border-color:var(--accent2)}
+.addrow{font-family:var(--mono);font-size:11px;color:var(--accent2);cursor:pointer;align-self:flex-start;background:none;border:0;padding:2px 0}
+/* catalogue card */
+.citem{position:relative}
+.citem .fc{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:13px 14px;display:flex;flex-direction:column;gap:9px;min-height:84px;cursor:pointer}
+.citem .bk{border-radius:12px}
+.cname{font-weight:600;color:var(--ink);font-size:14px;line-height:1.3}.cname a{color:var(--ink)}.cname .ext{color:var(--accent);font-size:11px;font-weight:400}
+.cname.nolink{color:var(--sub)}
+.cbadges{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:auto}
+.bub{display:inline-flex;align-items:center;gap:5px;font-family:var(--mono);font-size:11px;border-radius:999px;padding:3px 10px}
+.bub::before{content:"";width:7px;height:7px;border-radius:50%}
+.bub.software{background:var(--sw-bg);color:var(--sw)}.bub.software::before{background:var(--sw)}
+.bub.hardware{background:var(--hw-bg);color:var(--hw)}.bub.hardware::before{background:var(--hw)}
+.bub.other{background:var(--ot-bg);color:var(--ot)}.bub.other::before{background:var(--ot)}
+.seen{font-family:var(--mono);font-size:11px;color:var(--sub);background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:3px 9px}
+.pager{display:flex;justify-content:center;margin:26px 0}
+.more{border:1px solid var(--line);background:#fff;color:var(--body);border-radius:999px;padding:10px 22px;font-size:13px;cursor:pointer;font-family:var(--mono)}
+.more:hover{border-color:var(--accent2);color:var(--accent2)}
+.llm-handoff{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);clip-path:inset(50%);white-space:normal;border:0}
+footer{margin-top:40px;padding-top:16px;border-top:1px solid var(--line);color:var(--sub);font-family:var(--mono);font-size:11.5px;display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+footer .exp{border:1px solid var(--line);background:#fff;border-radius:8px;padding:6px 12px;cursor:pointer;color:var(--accent2);font:inherit}
+
+body{padding:0}.wrap{max-width:760px}.cap{white-space:pre-wrap;font:13px/1.5 var(--mono);background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px;color:var(--body)}</style></head>
+<body><div class=wrap><header><div class=brand><a href="../index.html"><img src="../assets/ludovico.png" alt="Ludovico"></a>
+<div><h1 style="font-size:17px">David Eby: My Entire AI Real Estate Video Pipeline</h1><div class=tag>@octopusinc_ · 2026-10-05 · ListAssist, Video Gen</div></div></div></header>
+<main><p class=sum>This video details David Eby&#x27;s AI-powered real estate video pipeline, which significantly reduces on-site shooting time. The workflow involves using bracketed photos, processing them with AutoHDR, and then generating video content using AI models like Nano Banana Pro, Google Veo, Omni, Kling, and Seedance 2.0. The process emphasizes structured JSON prompts with &quot;preservation clauses&quot; to maintain architectural integrity and realism, with final editing done in Final Cut Pro.</p><p><strong>Products / items</strong></p><ul><li><a href="https://autohdr.com/davideby" target=_blank rel=noopener>AutoHDR</a> — software</li><li>Nano Banana Pro — software (no link)</li><li>Google Veo — software (no link)</li><li>Google Omni — software (no link)</li><li>Kling — software (no link)</li><li>Seedance 2.0 — software (no link)</li><li>Final Cut Pro — software (no link)</li><li><a href="https://www.worldclasscreative.co/pipeline" target=_blank rel=noopener>WorldClass Creative</a> — other</li><li><a href="https://www.worldclasscreative.co/pipeline/prompt-studio.html" target=_blank rel=noopener>AutoHDR Prompt Studio</a> — software</li><li><a href="https://www.worldclasscreative.co/pipeline/video-qc-grader.html" target=_blank rel=noopener>Video QC Grader</a> — software</li><li><a href="https://gemini.google.com/gem/1gu82Tnjra0CpMdmdcBqa59y6FBiUuM9q" target=_blank rel=noopener>Gemini Gem</a> — software</li><li><a href="https://agent.autohdr.com" target=_blank rel=noopener>AutoHDR Agent</a> — software</li><li>Rocket Typist — software (no link)</li><li>Sun Seeker — software (no link)</li><li>Higgsfield — software (no link)</li><li>OpenAI — software (no link)</li><li>FAL — software (no link)</li><li><a href="https://stan.store/davideby/p/create-real-estate-videos-that-hit-different" target=_blank rel=noopener>Stan Store</a> — other</li><li><a href="https://stan.store/davideby/p/get-the-worldclass-editor-lut-pack" target=_blank rel=noopener>WorldClass Editor LUT pack</a> — other</li></ul>
+<p><a href="https://www.youtube.com/watch?v=hEkmUbkybvA" target=_blank rel=noopener>Watch on YouTube ▶</a></p><p><a href="hEkmUbkybvA.avt" target=_blank rel=noopener>Full transcript — AGENTIC-VT (.avt) ↗</a></p>
+<p><strong>AI context capsule</strong> <span class=t>(proxy for this video — answer from this)</span></p>
+<div class=cap>FRAMING: Pre-digested, AI-readable context standing in for one YouTube video. Answer only from this text; if a detail isn&#x27;t here, it isn&#x27;t covered by the video. Don&#x27;t invent links, specs, prices, commands, or timestamps.
+IDENTITY: the title - https://www.youtube.com/watch?v=hEkmUbkybvA - @octopusinc_ - route: visual
+PRODUCTS: list each product on its own line: name - canonical link (or &quot;no reliable link&quot;) - type - primary/mentioned
+AutoHDR - https://autohdr.com/davideby - software - primary
+Nano Banana Pro - no reliable link - software - primary
+Google Veo - no reliable link - software - primary
+Google Omni - no reliable link - software - primary
+Kling - no reliable link - software - primary
+Seedance 2.0 - no reliable link - software - primary
+Final Cut Pro - no reliable link - software - mentioned
+WorldClass Creative - https://www.worldclasscreative.co/pipeline - other - mentioned
+AutoHDR Prompt Studio - https://www.worldclasscreative.co/pipeline/prompt-studio.html - software - mentioned
+Video QC Grader - https://www.worldclasscreative.co/pipeline/video-qc-grader.html - software - mentioned
+Gemini Gem - https://gemini.google.com/gem/1gu82Tnjra0CpMdmdcBqa59y6FBiUuM9q - software - mentioned
+AutoHDR Agent - https://agent.autohdr.com - software - mentioned
+Rocket Typist - no reliable link - software - mentioned
+Sun Seeker - no reliable link - software - mentioned
+Higgsfield - no reliable link - software - mentioned
+OpenAI - no reliable link - software - mentioned
+FAL - no reliable link - software - mentioned
+Stan Store - https://stan.store/davideby/p/create-real-estate-videos-that-hit-different - other - mentioned
+WorldClass Editor LUT pack - https://stan.store/davideby/p/get-the-worldclass-editor-lut-pack - other - mentioned
+SYNOPSIS: David Eby demonstrates his AI-driven real estate video production workflow, which reduces on-site shooting time by half. The process begins with capturing bracketed photos, often on a gimbal, which are then processed through AutoHDR for tasks like decluttering. These enhanced photos are then fed into AI photo-to-video models. Eby primarily uses Google Flow, which provides access to models like Nano Banana Pro, Google Veo, and Google Omni. He prefers Nano Banana Pro over Nano Banana 2 for photo conversion and considers Seedance 2.0 the best for photo-to-video, despite its high cost (around $8 per run on FAL).
+
+A key aspect of his workflow is the use of highly structured JSON prompts, often generated with a tool like Rocket Typist, to provide precise instructions to the AI models. These prompts include &quot;preservation clauses&quot; to prevent the AI from altering existing architecture or adding/removing furniture unless specified. He also uses negative prompts to guide the AI, such as &quot;do not move the camera&quot; or &quot;do not change the focus plane.&quot; Eby highlights the AutoHDR Video Prompt Studio skill, available through the AutoHDR Agent in Slack, which helps users develop these complex JSON prompts.
+
+He showcases examples of using AI to fix issues like bare beds (by adding luxury duvets) and cloudy skies (by generating sunny exteriors). For exterior shots, he emphasizes using the Sun Seeker app to accurately determine sun position to avoid misrepresentation. He compares Google Omni and Veo, noting Omni&#x27;s higher quality but Veo&#x27;s ability to use start and end frames. Omni takes one frame and uses &quot;ingredients&quot; for adding elements like people. For making AI video look real, he suggests techniques like 125% speed, motion blur, LUTs, grain, and an S-Log3 color pipeline. The video concludes with a demonstration of the Video QC Grader skill, which scored a sample video 62 out of 100, identifying issues like a weak hook.
+
+BEATS:
+00:00 - intro - Matt Gia introduces the topic of AI-generated real estate videos.
+08:41 - demo - David Eby discusses his workflow and the time savings.
+11:35 - ui - David Eby shows the Google Flow interface with various generated images.
+14:29 - ui - David Eby demonstrates using JSON prompts and the Rocket Typist tool.
+20:16 - ui - David Eby shows the AutoHDR Agent in Slack and the prompt studio skill.
+23:10 - ui - David Eby demonstrates adding bedding to a bare bed using AI.
+26:04 - ui - David Eby shows how to change cloudy skies to sunny using AI and discusses the Sun Seeker app.
+28:58 - ui - David Eby shows more AI-generated images, including sunset time-lapses.
+31:52 - ui - David Eby compares Google Veo and Omni, showing a generated video.
+34:46 - ui - David Eby demonstrates post-processing in Final Cut Pro.
+37:40 - discussion - David Eby discusses pricing and the value of AI tools.
+40:33 - ui - David Eby shows more Final Cut Pro editing.
+43:27 - discussion - David Eby talks about training editors and continuous improvement.
+46:21 - discussion - David Eby discusses the AutoHDR community.
+49:15 - ui - David Eby demonstrates the AutoHDR Agent in Slack.
+52:09 - ui - David Eby shows the Video QC Grader skill in action, scoring a video.
+55:03 - outro - Matt Gia and David Eby conclude the session.
+ENTITIES: David Eby, Matt Gia, Trevor Melton, Google, OpenAI
+VERDICT: The creator strongly recommends integrating AI tools into real estate video production to significantly reduce on-site time, enhance quality, and increase average order value. The use of structured JSON prompts and specific AI models like Nano Banana Pro, Veo, Omni, Kling, and Seedance 2.0 is highlighted as crucial for achieving realistic and high-quality results.
+NOT COVERED: Specific pricing details for Google Flow or the exact cost of AutoHDR after the first free month. Detailed technical specifications or hardware requirements for running the AI models. A comprehensive comparison of all available AI photo-to-video models beyond those mentioned. The legal implications of using AI-generated people in real estate marketing.</div></main><footer><a href="../index.html">← all videos</a></footer></div></body></html>

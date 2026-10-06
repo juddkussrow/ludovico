@@ -1,0 +1,568 @@
+AGENTIC-VT 1.0
+
+[metadata]
+title: AI x Archviz Free ComfyUI FLUX2 x LTX 2.5 Workflow
+channel: @octopusinc_
+duration: 30:00
+source: https://www.youtube.com/watch?v=946yTMjz-go
+upload_date: 20261002
+transcript_source: captions+frames
+route: visual
+
+---
+
+[00:01] [scene:talk]
+VISUAL: 
+AUDIO: 'Everyone looks at Glenn\'s photo. Hello everyone. Today I want to introduce you to my new release of the ComfyUI workflow, which is a complete rework of the complex tool that most'
+
+[00:13] [scene:talk]
+VISUAL: 
+AUDIO: 'likely drew your attention to me. A cutting-edge end-to-end workflow that provides control over AI image creation and editing through visual conditioning. Created from a'
+
+[00:25] [scene:talk]
+VISUAL: 
+AUDIO: 'simple 3D scene without lighting or textures. This release consists of three stages. The first is for generating a base image, the second is for editing'
+
+[00:37] [scene:talk]
+VISUAL: 
+AUDIO: 'your images, and the third stage allows you to create animations with controlled camera movement. Among the best features is improved quality'
+
+[00:49] [scene:talk]
+VISUAL: 
+AUDIO: 'because we use current models and do not rely on ControlNet. Improved pixel-less editing functionality and'
+
+[01:01] [scene:talk]
+VISUAL: 
+AUDIO: 'expanded automation using Comfy\'s core features, so you don\'t have to understand everything at once, as each stage is now a separate subgraph. Each subgraph is served as a separate'
+
+[01:13] [scene:talk]
+VISUAL: 
+AUDIO: 'workflow, and you can try it right now without any prior knowledge of ComfyUI , even without a powerful GPU, as most of the features are available in Comfy Cloud today. Only one node is missing'
+
+[01:26] [scene:ui]
+VISUAL: ComfyUI Manager loading custom nodes.
+AUDIO: 'at the editing stage. I hope it will be added soon. So, if you plan to use this workflow not only on your own hardware and want to support my work, I strongly'
+
+[01:38] [scene:talk]
+VISUAL: 
+AUDIO: 'recommend using the official Comfy Cloud as a platform, as it will save you the need to set up your own infrastructure and give you access to the entire AI ecosystem. The link where I'
+
+[01:50] [scene:talk]
+VISUAL: 
+AUDIO: 'can receive a commission is available in the description. What remains unchanged from the release 20 months ago is that it is still intended for, but not limited to, architectural'
+
+[02:02] [scene:talk]
+VISUAL: 
+AUDIO: 'imagery. And , in fact, everything around has changed. This is due to the use of modern image models, which have made ControlNet obsolete. It now also uses'
+
+[02:17] [scene:talk]
+VISUAL: 
+AUDIO: 'the latest core features of ComfyUI, which significantly reduces external dependencies. I added Flux 2 client 9B for base image generation and editing capabilities, and'
+
+[02:29] [scene:talk]
+VISUAL: 
+AUDIO: 'added camera- controlled video generation using LTX 2.5, as animation is a daily task in this industry. The goal was to reduce complexity'
+
+[02:43] [scene:talk]
+VISUAL: 
+AUDIO: 'and requirements while increasing the quality of the output, helping you implement AI into your creativity on your own system. I truly believe that this is an important'
+
+[02:55] [scene:ui]
+VISUAL: Overview of the three-stage ComfyUI pipeline: visual image generation, image edits, and camera-controlled video generation.
+AUDIO: 'technological milestone that will inevitably impact professional artists, and my desire to be a part of this change only grows. Since many technologies are available in full open source, I'
+
+[03:07] [scene:talk]
+VISUAL: 
+AUDIO: 'thought it would be worth keeping you updated on what has been working really well for me over the past month and making it easier for you to use this tool. To do this, the actual release contains a number of'
+
+[03:19] [scene:talk]
+VISUAL: 
+AUDIO: 'resources, and everything you see here is an open source contribution that you can freely download. So, let\'s delve into the details. First of all,'
+
+[03:31] [scene:talk]
+VISUAL: 
+AUDIO: 'it is a comprehensive solution—a chain graph that connects each individual stage into an automated pipeline. It is designed to be used when you already have enough experience working with each stage separately,'
+
+[03:43] [scene:talk]
+VISUAL: 
+AUDIO: 'can rely on their results, and have a powerful computer, as it consumes more resources. In this case, I knew I wanted to create a base image from two input images'
+
+[03:55] [scene:talk]
+VISUAL: 
+AUDIO: 'rendered from my 3D scene. I knew I wanted to add a person to my scene in a specific location. So I drew a mask in the ComfyUI mask editor'
+
+[04:07] [scene:talk]
+VISUAL: 
+AUDIO: 'and used text-to-image override to generate it. And then used the generated image as the reference input for the second stage. And'
+
+[04:19] [scene:ui]
+VISUAL: ComfyUI output showing a generated architectural image and video.
+AUDIO: 'finally, I knew I wanted to use camera roll to generate my video. And in the output section, I was able to check if the image matched the'
+
+[04:31] [scene:talk]
+VISUAL: 
+AUDIO: 'visual cues I provided. The person matches the scene conditions in terms of lighting as well as scale. If I had scaled'
+
+[04:44] [scene:talk]
+VISUAL: 
+AUDIO: 'the images in the first step, this preview would have allowed me to compare those images. And here is a preview of the applied mask for the'
+
+[04:56] [scene:talk]
+VISUAL: 
+AUDIO: 'editing part. Then I have a video output where the control animation and video generation are compared. And finally, I have a'
+
+[05:11] [scene:talk]
+VISUAL: 
+AUDIO: 'high- resolution image output and a frame- interpolated video output right here. As you can see, if you look closely, my result in this'
+
+[05:23] [scene:talk]
+VISUAL: 
+AUDIO: 'case is not perfect, which is due to the generation of the base image and is already present in the image used to generate the video. And later I\'ll show you how to handle this in the'
+
+[05:35] [scene:talk]
+VISUAL: 
+AUDIO: 'editing phase. For this video, this is not a coincidence, as it still happens in some cases due to the randomness factor we get by using a random grain. I want to be completely honest with you'
+
+[05:47] [scene:talk]
+VISUAL: 
+AUDIO: 'about this. By using AI, we win in some ways and lose in others. But if we know how to minimize the impact of randomness, we get results that are quite usable in real'
+
+[05:59] [scene:ui]
+VISUAL: Detailed view of Stage II (Image Edits) nodes, including reference image input, mask editor, and output.
+AUDIO: 'production, as you can see here. But in any case, it\'s an incredible time saver, because I immediately have something to show when talking to the client. Both parties are looking at the same picture, and I can, for example,'
+
+[06:12] [scene:talk]
+VISUAL: 
+AUDIO: 'make adjustments in real time during a video call. The entire pipeline runs for about 480 seconds on my system, which still has the same RTX 4090 with 24 GB of'
+
+[06:24] [scene:talk]
+VISUAL: 
+AUDIO: 'video memory, a powerful processor, and plenty of RAM. As you can also see, when you open the graph, several options are activated for each stage to get the desired'
+
+[06:37] [scene:talk]
+VISUAL: 
+AUDIO: 'result. I will explain each of them for each individual graph and walk you through what is “under the hood”. But before I do that, I want to prove and show you that this'
+
+[06:49] [scene:talk]
+VISUAL: 
+AUDIO: 'workflow works as I claimed and is a serious addition to my toolkit by generating the following random seed. We now have a video with a'
+
+[07:21] [scene:ui]
+VISUAL: Full ComfyUI workflow with all three stages visible, showing inputs and outputs.
+AUDIO: 'resolution of 1536 pixels on the longer side with the aspect ratio of the original frame, our edit result, and the length of the input video, but with twice the number of frames per second'
+
+[07:33] [scene:talk]
+VISUAL: 
+AUDIO: 'thanks to the interpolation option. In this case, we used a 4- second animation from the viewport at 30 FPS and got 4'
+
+[07:45] [scene:talk]
+VISUAL: 
+AUDIO: 'seconds of video at 60 FPS. And of course, our original image file has a resolution of 8 megapixels because we only used one scaling pass. So, this is the first stage'
+
+[08:00] [scene:talk]
+VISUAL: 
+AUDIO: 'of generating a base image as a separate workflow, unless you want to manually skip stages that you don\'t use in the universal pipeline. This is done simply by pressing'
+
+[08:13] [scene:talk]
+VISUAL: 
+AUDIO: 'Ctrl to select multiple nodes and Ctrl + B to traverse them. Or you can click this button right here. It\'s the same function. But for an explanation of each'
+
+[08:25] [scene:talk]
+VISUAL: 
+AUDIO: 'feature and getting started, if you\'re new to ComfyUI, this is probably the best choice. I\'ve already created this example, but switching workflow tabs unfortunately erases the preview in the image comparison nodes'
+
+[08:37] [scene:talk]
+VISUAL: 
+AUDIO: '. But they will appear again if we recreate this image by simply dragging the original file back into ComfyUI. This returns us the seed used, the'
+
+[08:49] [scene:ui]
+VISUAL: Close-up of a prompt input node in ComfyUI, displaying a detailed architectural description.
+AUDIO: 'exact prompt, and all the settings used for this generation. The pre-built example is also available as a cloud application and uses 100% standard Comfy nodes,'
+
+[09:01] [scene:talk]
+VISUAL: 
+AUDIO: 'which I\'m a bit proud of. This means you never need to open a manager or terminal to run it. And this allows you to instantly recreate a cabin in the woods. From there, you can explore your own ideas or'
+
+[09:14] [scene:talk]
+VISUAL: 
+AUDIO: 'try one of the other examples. The first thing is to have an input image, a depth map, a contour , a sketch, normals or a combination of them, or anything similar that will work here. In my experience,'
+
+[09:27] [scene:talk]
+VISUAL: 
+AUDIO: 'render passes work best because they are accurate. Next comes a text prompt. This prompt was developed over several iterations, and it fits pretty well with what I had in mind when creating this'
+
+[09:39] [scene:talk]
+VISUAL: 
+AUDIO: 'image. For your examples, you\'ll need to find your own working prompt, and luckily, ComfyUI will help you with that. For example, we can simply open the default template ,'
+
+[09:51] [scene:talk]
+VISUAL: 
+AUDIO: 'load an image, and let the model describe it with text, which we will then use as a prompt in our generative pipelines. Next comes the input seed value. This is one of the'
+
+[10:03] [scene:talk]
+VISUAL: 
+AUDIO: 'random factors mentioned earlier, and we can set it as fixed if we are satisfied with some aspects of the image and we just want to continue iterating, adjusting the prompt. For now, I want it to be'
+
+[10:15] [scene:talk]
+VISUAL: 
+AUDIO: 'random. Then we have an input to activate LoRA, and I designed it to work this way. If this input does not contain any characters, no LoRA is applied. If a keyword or space is entered, the'
+
+[10:31] [scene:talk]
+VISUAL: 
+AUDIO: 'LoRA selected below is activated, and we can further configure the parameters by entering the subgraph later. Oh, and did I mention that this LoRA is also part of the'
+
+[10:43] [scene:talk]
+VISUAL: 
+AUDIO: 'release? This is a model I trained on my own vegetation photos. It is designed to improve vegetation in architectural visualization in general , as well as for forest'
+
+[10:55] [scene:talk]
+VISUAL: 
+AUDIO: 'scenes and especially plants common in Northern Germany. The dataset, which is also part of the release, along with the training scripts, the entire ablation process, and a number of results, also'
+
+[11:07] [scene:talk]
+VISUAL: 
+AUDIO: 'includes signatures. All of this is for you to explore if you\'re interested in creating your own customizations for the basic model we\'ve used here. A detailed guide'
+
+[11:19] [scene:talk]
+VISUAL: 
+AUDIO: 'may appear depending on the feedback I receive from you on this contribution. But let\'s talk about everything in turn, so let\'s return to the topic: the schedule of nodes of the first stage and its options. I\'ve already talked about'
+
+[11:32] [scene:talk]
+VISUAL: 
+AUDIO: 'LoRA functionality and how it applies to this scenario, and there are several other options that add additional functionality. The next thing is, essentially, the ability to'
+
+[11:44] [scene:talk]
+VISUAL: 
+AUDIO: 'use one or two input images for output. Please note that input images are generally the most expensive tokens you can pass to the model, meaning they'
+
+[11:56] [scene:ui]
+VISUAL: ComfyUI node settings for image generation, including LoRA model selection, input image usage, and text-to-image override.
+AUDIO: 'will consume more hardware resources than, for example, a text-to-image workflow and will take a little longer to compute. If you disable this switch, only the first input'
+
+[12:08] [scene:talk]
+VISUAL: 
+AUDIO: 'image you see here will be used, while if you enable it, both images will be used for inference . In my experience, it makes sense to use'
+
+[12:20] [scene:talk]
+VISUAL: 
+AUDIO: 'multiple sources if they are available, but sometimes I use just one and later I will show what else can be done with another image in the second upload node. The next option is'
+
+[12:33] [scene:talk]
+VISUAL: 
+AUDIO: 'essentially a replacement button that allows you to use this workflow as a simple text-to- image conversion process. So, if you enable this switch, you will be able to control the resolution of the'
+
+[12:45] [scene:talk]
+VISUAL: 
+AUDIO: 'generated image and use only text input for inference. As you can see, the input'
+
+[13:06] [scene:talk]
+VISUAL: 
+AUDIO: 'images are completely ignored in this case . This image uses only text, and I use it, for example, to create assets or reference images that I later use for other generations. The'
+
+[13:19] [scene:ui]
+VISUAL: Complex ComfyUI subgraph showing interconnected nodes for prompt building and logic.
+AUDIO: 'last option in this subgraph is scaling the original image . If you enable it , you will get twice the resolution as normal, while'
+
+[13:31] [scene:talk]
+VISUAL: 
+AUDIO: 'using a conservative scaling method, meaning all the details are preserved without adding anything unnecessary to the image. Finally, let\'s take a look at'
+
+[13:43] [scene:talk]
+VISUAL: 
+AUDIO: 'the subgraph by opening it by clicking this button here. Here are all the details of this workflow. For example, changing the model is the first thing'
+
+[13:55] [scene:talk]
+VISUAL: 
+AUDIO: 'you\'ll probably want to do. This allows you to see how everything is built, for example, the whole part in the middle with the light green lines—this is the'
+
+[14:07] [scene:talk]
+VISUAL: 
+AUDIO: 'automatic creation of prompts depending on what settings you use. You can also edit the automatic creation of prompts,'
+
+[14:19] [scene:talk]
+VISUAL: 
+AUDIO: 'for example here. For example, if you want to use an image as a reference and apply the same materials that were on your reference images for a'
+
+[14:31] [scene:talk]
+VISUAL: 
+AUDIO: 'new perspective. That\'s exactly how it works in this example. The next point is a large number of switches, for example, there is this node that compares'
+
+[14:43] [scene:talk]
+VISUAL: 
+AUDIO: 'the text from the bottom input of the trigger with an empty string. If you don\'t input anything into the lower trigger, they match, and the logic output'
+
+[14:55] [scene:ui]
+VISUAL: Text overlay "STAGE II" indicating the start of the image editing section.
+AUDIO: 'from here determines the position of the lower input switch, like here. Here\'s how you can automate the switches in this case. Finally, for example, we have'
+
+[15:08] [scene:talk]
+VISUAL: 
+AUDIO: 'another toggle depending on whether you use the image zoom option. In this case, it\'s a manual switch, so you decide whether the image will be scaled or not. And if you follow this'
+
+[15:22] [scene:talk]
+VISUAL: 
+AUDIO: 'input right here, you\'ll see it comes out in this option right here. And this is one way to take something outside the subgraph . So, that\'s a general overview of the first stage,'
+
+[15:38] [scene:talk]
+VISUAL: 
+AUDIO: 'and now we move on to the image editing stage . This is part of editing, and it\'s probably the most difficult thing you\'ll'
+
+[15:50] [scene:talk]
+VISUAL: 
+AUDIO: 'find in workflows. It has many options, which I will introduce you to. First, we can use a'
+
+[16:02] [scene:talk]
+VISUAL: 
+AUDIO: 'reference image for our generations. As I\'ve already shown, I can, for example, place a generated image of a person in this node and use it as a'
+
+[16:14] [scene:talk]
+VISUAL: 
+AUDIO: 'reference to place on the image. Another use case could be to choose a specific material as a reference to modify our building to that'
+
+[16:26] [scene:ui]
+VISUAL: ComfyUI nodes for mask editing, showing a 3D model input and mask settings.
+AUDIO: 'material. Then we have a lot of options for creating masks. For example, auto- masking by query in this case uses the SAM 3 segmentation model.'
+
+[16:39] [scene:talk]
+VISUAL: 
+AUDIO: 'So, using this query, we can simply specify a mask. We also have the option to use the mask editor instead. This will override the'
+
+[16:52] [scene:talk]
+VISUAL: 
+AUDIO: 'auto-masking feature, and as you can see, this is how it works with the mask editor built into Comfy. We can also use an RGB'
+
+[17:04] [scene:talk]
+VISUAL: 
+AUDIO: 'image to get a mask according to the colors. So if we have something pre- prepared in our rendering engine, we can use the color information from that image to'
+
+[17:17] [scene:talk]
+VISUAL: 
+AUDIO: 'create a mask. We have an option to soften the mask. I recommend using a soft mask, as otherwise we\'ll likely get'
+
+[17:29] [scene:talk]
+VISUAL: 
+AUDIO: 'artifacts from a hard brush, and a soft mask generally works better. If we are using something with auto- masking input,'
+
+[17:41] [scene:talk]
+VISUAL: 
+AUDIO: 'for example, we have an image with multiple people and we want to inpaint each of them separately, we can do that by simply enabling this button. Or if our mask is divided into'
+
+[17:56] [scene:ui]
+VISUAL: ComfyUI workflow demonstrating image editing with a mask and reference image.
+AUDIO: 'multiple zones and not connected, this will perform the same function. So, in this case, each of these individual masks will be used as a separate'
+
+[18:08] [scene:talk]
+VISUAL: 
+AUDIO: 'inpainting step. Next we have the enhanced override function . By default, there is a built-in query that enhances part of the image according to our mask. Here is an example of'
+
+[18:20] [scene:talk]
+VISUAL: 
+AUDIO: 'how it works. We can just drag the raw render here. We define what we want to mask automatically. Then we turn on the switch for'
+
+[18:34] [scene:talk]
+VISUAL: 
+AUDIO: 'separating mask components and, for example, enhanced overlapping, and simply click " run". For my sake, what you seek in this'
+
+[18:46] [scene:talk]
+VISUAL: 
+AUDIO: 'true Eden is a wave of creativity. This step, um, takes some time, but it\'s automated, and we get a much'
+
+[18:58] [scene:talk]
+VISUAL: 
+AUDIO: 'better result than before. And of course, this can also be applied to individual rendered people, as you see here. and it\'s much faster'
+
+[19:13] [scene:talk]
+VISUAL: 
+AUDIO: 'because no masks need to be separated . Creating a city that reaches the sky. And here we are. The same option'
+
+[19:27] [scene:ui]
+VISUAL: ComfyUI node settings for logo placement, including size, padding, and position toggles.
+AUDIO: 'is essentially provided for replacement to remove something from images, as you see here. Then we have the option to extend the borders (outpaint),'
+
+[19:39] [scene:talk]
+VISUAL: 
+AUDIO: 'and if I turn on this switch, I can determine the number of pixels added on each side according to these values. An example is what you are looking at now. And again'
+
+[19:51] [scene:talk]
+VISUAL: 
+AUDIO: ', we have a zoom option to increase the resolution of our generated results. And finally, there is the option to add your'
+
+[20:03] [scene:talk]
+VISUAL: 
+AUDIO: 'logo, which can be inserted into this node. If you enable this, you can define the logo size and padding, as well as decide where it will be placed'
+
+[20:15] [scene:talk]
+VISUAL: 
+AUDIO: 'using these toggles. As you may remember from the previous part of this video, this image had some errors regarding the location of the building'
+
+[20:27] [scene:talk]
+VISUAL: 
+AUDIO: '. Here it seems as if it is floating above the ground, and this could have been a design decision by the architect , but in this case I did not want it to be that way. So I fixed it. And I'
+
+[20:41] [scene:talk]
+VISUAL: 
+AUDIO: 'fixed it just with this prompt. It took me a few tries to get everything working, but in the end it was pretty easy. Also, I drew'
+
+[20:54] [scene:ui]
+VISUAL: ComfyUI nodes for loading models and text encoding, showing "Flux-2-Klein-9B" model.
+AUDIO: 'a mask and added a little more context than needed, just to make things look right. And as you can see, our building in this case'
+
+[21:06] [scene:talk]
+VISUAL: 
+AUDIO: 'is corrected only by mentioning that there should be grass in front of this edge. This is exactly what I wanted to achieve. By opening this subgraph here, you can see the'
+
+[21:19] [scene:talk]
+VISUAL: 
+AUDIO: 'complexity mentioned earlier. Since we have many different branches on top, we also have a fairly complex setup . But in the end, these are literally the same methods'
+
+[21:32] [scene:talk]
+VISUAL: 
+AUDIO: 'used in the first stage. One difference is that in this case we are using a distilled version of Flux Schnell 9B. Because for editing we'
+
+[21:44] [scene:talk]
+VISUAL: 
+AUDIO: 'can simply use it instead of the original image model. Because the full model provides the highest quality needed to create an image , the distilled model will always'
+
+[21:56] [scene:talk]
+VISUAL: 
+AUDIO: 'refer to the pixels generated in the first stage. So, in this case, creating edits is much faster than creating the base image in the first stage. There is also another'
+
+[22:09] [scene:talk]
+VISUAL: 
+AUDIO: 'difference here: we, for example, set up the second sampler specifically for the out-painting stage, as it works better with the D settings here. As I said,'
+
+[22:21] [scene:ui]
+VISUAL: ComfyUI Manager displaying a list of custom nodes, their versions, and update status.
+AUDIO: 'building a query ( prompt) essentially uses the same parameters that we saw in the graph of the first stage. And, for example, our logo placement uses simple mathematical expressions.'
+
+[22:33] [scene:talk]
+VISUAL: 
+AUDIO: 'We use the specified percentage of the size of our input image to position it according to these formulas. This workflow'
+
+[22:46] [scene:talk]
+VISUAL: 
+AUDIO: 'uses custom nodes. And the only one that is currently not available in the cloud is the " lamp paint" K-sampler. As I said, I hope it will be added soon. The custom nodes'
+
+[23:01] [scene:talk]
+VISUAL: 
+AUDIO: 'used in this graph are actively maintained, meaning the developer updates them frequently , and they should be fairly easy to install via the manager or by cloning the repository into your nodes folder and'
+
+[23:13] [scene:talk]
+VISUAL: 
+AUDIO: 'installing the requirements. One last thing to mention: we can also change the entire image without using any mask with these settings you'
+
+[23:25] [scene:talk]
+VISUAL: 
+AUDIO: 'see here. And, for example, turn the image into a winter scene. That\'s all for the second stage, and'
+
+[23:48] [scene:talk]
+VISUAL: 
+AUDIO: 'now we\'ll look at the third stage— creating a video. So , this is the video creation stage , and all we'
+
+[24:00] [scene:ui]
+VISUAL: ComfyUI workflow for video generation, showing image input, video input, and output settings.
+AUDIO: 'need to do is provide the image we want to animate and the reference animation. In this case, it\'s a simple recording of the test scene\'s viewport, used'
+
+[24:12] [scene:talk]
+VISUAL: 
+AUDIO: 'only for camera animation. You can use anything you recorded on your phone or camera to reference the camera movement here. This is made possible by'
+
+[24:25] [scene:talk]
+VISUAL: 
+AUDIO: 'this Lora from JT, which was originally trained for LTX 2.3 but still works with LTX 2.5, and is a great addition to this workflow and contribution to the open source. So I thought it would be a'
+
+[24:39] [scene:talk]
+VISUAL: 
+AUDIO: 'good idea to use this in my workflow. Then we need to provide a prompt, or we can use the automatic prompt feature here. This will create an automatic query'
+
+[24:51] [scene:talk]
+VISUAL: 
+AUDIO: 'to use during generation. We have control over the seed value and another option for frame interpolation, as well as the interpolation multiplier here.'
+
+[25:03] [scene:talk]
+VISUAL: 
+AUDIO: 'If we don\'t want to use the reference animation, we can toggle this switch to use a text video instead of the animation. And in this case, the prompt'
+
+[25:18] [scene:talk]
+VISUAL: 
+AUDIO: 'generated or used here will replace the animated video to control the creation of our video from the image. There is a comparison node here'
+
+[25:31] [scene:talk]
+VISUAL: 
+AUDIO: 'that combines the animation and the final result to check if the motion is followed. And here we have our original video. This graph again uses'
+
+[25:46] [scene:talk]
+VISUAL: 
+AUDIO: 'several special nodes that we already used in the second stage. And all that is an additional node here is actually a video helper suite, a great'
+
+[25:58] [scene:talk]
+VISUAL: 
+AUDIO: 'set of nodes for editing video and working with video in your workflow. And the last thing I wanted to show is a cloud application.'
+
+[26:10] [scene:talk]
+VISUAL: 
+AUDIO: 'So, if you download it from the provided link, you will also see the available inputs here. This is the same input data you saw in the graph. And pressing the'
+
+[26:22] [scene:talk]
+VISUAL: 
+AUDIO: '"run in the cloud" button is much faster because we have much more powerful GPUs here. From here you can also do what I strongly recommend in'
+
+[26:34] [scene:talk]
+VISUAL: 
+AUDIO: 'any situation: if you get stuck, use the new agent that has appeared here. You can type any question into the prompt field, and it will be'
+
+[26:46] [scene:talk]
+VISUAL: 
+AUDIO: 'much easier for you to troubleshoot errors or get help with a workflow you are having difficulty with. Thanks to wisdom, he reaches new heights.'
+
+[26:59] [scene:ui]
+VISUAL: Comfy Cloud interface with the Comfy Agent chatbot, providing explanations and troubleshooting.
+AUDIO: 'In virtual space, day after day, in a faint future, we dance to the beat. Architects of vision, we program reality. Through the prism of innovation, we'
+
+[27:12] [scene:talk]
+VISUAL: 
+AUDIO: 'unleash beauty. Every pixel is a stroke of imagination. We create horizons. We teach you through dedication. In this universe, dreams become reality. With'
+
+[27:24] [scene:talk]
+VISUAL: 
+AUDIO: 'GPU soundtracks, art becomes perfect. From data to textures, directing the god of creation to where the known bends. Our world shines in a new way. From vigilant sentinels to a'
+
+[27:36] [scene:talk]
+VISUAL: 
+AUDIO: 'visual breakthrough. GPU works better, think the sky is blue. You\'re ahead of the frame renderer. The future is in our portfolio. So, this generation was shown in real time, and, yes , you can see it all for yourself. With a'
+
+[27:49] [scene:talk]
+VISUAL: 
+AUDIO: 'more powerful GPU, we get much higher performance. That\'s all for today. I hope you see that this is a serious step in applying AI to'
+
+[28:01] [scene:talk]
+VISUAL: 
+AUDIO: 'architectural images. I\'m pleased to be back with this release after almost 2 years. That\'s a long time for modern technology, and a lot of'
+
+[28:13] [scene:talk]
+VISUAL: 
+AUDIO: 'great things have happened very recently, like the release of Flux 3 or other video models that can be used here. It took me a lot longer to'
+
+[28:25] [scene:ui]
+VISUAL: Final overview of the complete ComfyUI workflow, showcasing the generated images and video.
+AUDIO: 'complete this release than I originally planned, and a lot of effort went into it. So, if this is of any use to you, I would be very grateful for any feedback, ideas or suggestions'
+
+[28:37] [scene:talk]
+VISUAL: 
+AUDIO: 'for improvements, and of course, for your support of my work here. I understand that almost no one visits my Coffee or PayPal page, but I want to be clear: financial'
+
+[28:49] [scene:talk]
+VISUAL: 
+AUDIO: 'support is a huge motivation for me and a great way to support the development of open source software. With that in mind, I hope what you\'ve seen motivates you to delve deeper into'
+
+[29:02] [scene:talk]
+VISUAL: 
+AUDIO: 'AI for your own purposes, not just in architecture. I strongly advise you to try this in practice. Ask me anything on Discord, like , and so on . See you in the'
+
+[29:14] [scene:talk]
+VISUAL: 
+AUDIO: 'next video. See you later. Take the show seriously now. Shake everything in the rain . Go offline. Sharing responsibilities. From zeros to galaxies . Vision is everything. Synthetic landscapes'
+
+[29:27] [scene:talk]
+VISUAL: 
+AUDIO: '. We are investigating.'

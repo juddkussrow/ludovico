@@ -1,0 +1,127 @@
+<!doctype html><html lang=en><head><meta charset=utf-8>
+<meta name=viewport content="width=device-width,initial-scale=1"><title>New Insane AI Animation Workflow with GPT-6 Astra — Ludovico</title>
+<link rel="icon" type="image/png" href="../assets/favicon.png"><link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<style>
+:root{--bg:#faf9f5;--card:#fff;--ink:#15140f;--body:#44423a;--sub:#7a776c;--line:#e7e3d8;
+--accent:#c8541f;--accent2:#1f7a52;--mono:ui-monospace,Menlo,Consolas,monospace;
+--sw:#1f7a52;--sw-bg:rgba(31,122,82,.10);--hw:#c8541f;--hw-bg:rgba(200,84,31,.10);--ot:#7a776c;--ot-bg:rgba(122,119,108,.12)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--body);
+font:15px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px 60px}
+.hide{display:none!important}
+header{position:sticky;top:0;z-index:5;background:rgba(250,249,245,.92);backdrop-filter:blur(10px);
+border-bottom:1px solid var(--line);margin:0 -20px 18px;padding:14px 20px}
+.brand{display:flex;align-items:center;gap:12px}
+.brand img{width:40px;height:40px;border-radius:9px;image-rendering:pixelated;border:1px solid var(--line)}
+.brand h1{margin:0;font-size:21px;color:var(--ink);letter-spacing:-.01em}.brand .tag{color:var(--sub);font-size:13px}
+.tabs{display:flex;gap:6px;margin-left:auto}
+.tab{border:1px solid var(--line);background:var(--card);color:var(--body);border-radius:999px;padding:6px 16px;font-size:13px;cursor:pointer}
+.tab.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.controls{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:6px 0 12px}
+.controls input.q{flex:1;min-width:200px;padding:9px 13px;border:1px solid var(--line);border-radius:10px;background:#fff;font-size:14px}
+select{padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:#fff;font-size:13px}
+.pills{display:flex;gap:6px;flex-wrap:wrap;margin:2px 0 16px}
+.pill{border:1px solid var(--line);background:#fff;color:var(--sub);border-radius:999px;padding:4px 12px;font-size:12px;cursor:pointer;font-family:var(--mono)}
+.pill.on{background:var(--sw-bg);border-color:var(--accent2);color:var(--accent2)}
+.pill.tp.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.count{color:var(--sub);font-size:12px;font-family:var(--mono);margin-left:4px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:18px}
+.catgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+/* flip card shell */
+.flip{position:relative}
+.fi{position:relative;transition:transform .55s cubic-bezier(.2,.8,.2,1);transform-style:preserve-3d}
+.flip.flipped .fi{transform:rotateY(180deg)}
+.fc{backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.bk{position:absolute;inset:0;transform:rotateY(180deg);backface-visibility:hidden;-webkit-backface-visibility:hidden;
+background:var(--card);border:1px solid var(--accent2);border-radius:14px;overflow:auto;padding:12px 13px;display:flex;flex-direction:column;gap:8px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;transition:box-shadow .15s}
+.card.flip{overflow:visible}.card .fc{display:flex;flex-direction:column;flex:1;border-radius:14px;overflow:hidden;background:var(--card);border:1px solid var(--line);cursor:pointer}
+.card.flip:hover{box-shadow:0 6px 24px rgba(0,0,0,.07)}
+.thumb{position:relative;aspect-ratio:16/9;background:#eee;overflow:hidden;display:block}
+.thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.thumb .ov{position:absolute;inset:auto 0 0 0;padding:26px 12px 10px;color:#fff;font-weight:600;font-size:14px;background:linear-gradient(transparent,rgba(0,0,0,.82))}
+.cbody{padding:12px 14px 14px;display:flex;flex-direction:column;gap:8px;flex:1}
+.meta{font-family:var(--mono);font-size:11px;color:var(--sub)}.sum{font-size:13.5px;color:var(--body)}
+.items{display:flex;gap:5px;flex-wrap:wrap}
+.item{font-size:11.5px;border:1px solid var(--line);border-radius:6px;padding:2px 8px;background:#fff}
+.item.hw{border-color:rgba(200,84,31,.4)}
+.tagrow{display:flex;gap:5px;flex-wrap:wrap;align-items:center;margin-top:auto}
+.t{font-family:var(--mono);font-size:10.5px;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:2px 7px;color:var(--sub)}
+.edit{margin-left:auto;font-family:var(--mono);font-size:11px;color:var(--accent2);border:1px solid var(--line);border-radius:6px;padding:2px 9px;cursor:pointer;background:#fff}
+.edit:hover{border-color:var(--accent2)}
+/* editor back */
+.bk h4{margin:0 0 2px;font-size:12px;font-family:var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--sub)}
+.erow{display:grid;grid-template-columns:1fr 1.3fr auto auto;gap:4px;align-items:center}
+.erow input{padding:5px 7px;border:1px solid var(--line);border-radius:6px;font-size:12px;min-width:0}
+.erow select{padding:4px 4px;font-size:11px}
+.erow .del{border:1px solid var(--line);background:#fff;border-radius:6px;cursor:pointer;color:var(--accent);padding:3px 7px}
+.ebtns{display:flex;gap:6px;margin-top:auto;padding-top:6px}
+.ebtns button{font-family:var(--mono);font-size:11px;border-radius:7px;padding:6px 12px;cursor:pointer;border:1px solid var(--line);background:#fff}
+.ebtns .save{background:var(--accent2);color:#fff;border-color:var(--accent2)}
+.addrow{font-family:var(--mono);font-size:11px;color:var(--accent2);cursor:pointer;align-self:flex-start;background:none;border:0;padding:2px 0}
+/* catalogue card */
+.citem{position:relative}
+.citem .fc{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:13px 14px;display:flex;flex-direction:column;gap:9px;min-height:84px;cursor:pointer}
+.citem .bk{border-radius:12px}
+.cname{font-weight:600;color:var(--ink);font-size:14px;line-height:1.3}.cname a{color:var(--ink)}.cname .ext{color:var(--accent);font-size:11px;font-weight:400}
+.cname.nolink{color:var(--sub)}
+.cbadges{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:auto}
+.bub{display:inline-flex;align-items:center;gap:5px;font-family:var(--mono);font-size:11px;border-radius:999px;padding:3px 10px}
+.bub::before{content:"";width:7px;height:7px;border-radius:50%}
+.bub.software{background:var(--sw-bg);color:var(--sw)}.bub.software::before{background:var(--sw)}
+.bub.hardware{background:var(--hw-bg);color:var(--hw)}.bub.hardware::before{background:var(--hw)}
+.bub.other{background:var(--ot-bg);color:var(--ot)}.bub.other::before{background:var(--ot)}
+.seen{font-family:var(--mono);font-size:11px;color:var(--sub);background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:3px 9px}
+.pager{display:flex;justify-content:center;margin:26px 0}
+.more{border:1px solid var(--line);background:#fff;color:var(--body);border-radius:999px;padding:10px 22px;font-size:13px;cursor:pointer;font-family:var(--mono)}
+.more:hover{border-color:var(--accent2);color:var(--accent2)}
+.llm-handoff{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);clip-path:inset(50%);white-space:normal;border:0}
+footer{margin-top:40px;padding-top:16px;border-top:1px solid var(--line);color:var(--sub);font-family:var(--mono);font-size:11.5px;display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+footer .exp{border:1px solid var(--line);background:#fff;border-radius:8px;padding:6px 12px;cursor:pointer;color:var(--accent2);font:inherit}
+
+body{padding:0}.wrap{max-width:760px}.cap{white-space:pre-wrap;font:13px/1.5 var(--mono);background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px;color:var(--body)}</style></head>
+<body><div class=wrap><header><div class=brand><a href="../index.html"><img src="../assets/ludovico.png" alt="Ludovico"></a>
+<div><h1 style="font-size:17px">New Insane AI Animation Workflow with GPT-6 Astra</h1><div class=tag>@octopusinc_ · 2026-09-14 · Video Gen</div></div></div></header>
+<main><p class=sum>This video demonstrates a workflow for rigging and animating non-humanoid 3D models using AI tools, specifically focusing on a scorpion character for a game. The process involves generating optimized low-poly 3D parts with Tripo AI, assembling and UV mapping in Blender, generating animation references with video AI (Cidens 2.5), and then using GPT-6 Astra with Blender MCP for automated rigging and animation. The final animated model is then integrated and tested within the Unity game engine.</p><p><strong>Products / items</strong></p><ul><li><a href="https://studio.tripo3d.ai/home?via=stefan&amp;invite_code=GY5YYQ" target=_blank rel=noopener>Tripo AI</a> — software</li><li>Blender — software (no link)</li><li>GPT-6 Astra — software (no link)</li><li>Blender MCP — software (no link)</li><li>Cidens 2.5 — software (no link)</li><li>Unity — software (no link)</li><li><a href="https://x.com/Stefan_3D_AI" target=_blank rel=noopener>X</a> — software</li><li><a href="https://discord.gg/am7nu68r9Z" target=_blank rel=noopener>Discord</a> — software</li><li><a href="https://www.linkedin.com/in/stefan-3d-ai/" target=_blank rel=noopener>LinkedIn</a> — software</li><li><a href="https://top3d.ai" target=_blank rel=noopener>top3d.ai</a> — other</li><li><a href="https://learn3d.ai/3d-ai/kimodo-cpp" target=_blank rel=noopener>learn3d.ai</a> — other</li></ul>
+<p><a href="https://www.youtube.com/watch?v=h_mR2BRibZ8" target=_blank rel=noopener>Watch on YouTube ▶</a></p><p><a href="h_mR2BRibZ8.avt" target=_blank rel=noopener>Full transcript — AGENTIC-VT (.avt) ↗</a></p>
+<p><strong>AI context capsule</strong> <span class=t>(proxy for this video — answer from this)</span></p>
+<div class=cap>FRAMING: Pre-digested, AI-readable context standing in for one YouTube video. Answer only from this text; if a detail isn&#x27;t here, it isn&#x27;t covered by the video. Don&#x27;t invent links, specs, prices, commands, or timestamps.
+IDENTITY: the title - https://www.youtube.com/watch?v=h_mR2BRibZ8 - @octopusinc_ - route: visual
+PRODUCTS:
+Tripo AI - https://studio.tripo3d.ai/home?via=stefan&amp;invite_code=GY5YYQ - software - primary
+Blender - no reliable link - software - primary
+GPT-6 Astra - no reliable link - software - primary
+Blender MCP - no reliable link - software - mentioned
+Cidens 2.5 - no reliable link - software - mentioned
+Unity - no reliable link - software - primary
+X - https://x.com/Stefan_3D_AI - software - mentioned
+Discord - https://discord.gg/am7nu68r9Z - software - mentioned
+LinkedIn - https://www.linkedin.com/in/stefan-3d-ai/ - software - mentioned
+top3d.ai - https://top3d.ai - other - mentioned
+learn3d.ai - https://learn3d.ai/3d-ai/kimodo-cpp - other - mentioned
+SYNOPSIS: The video demonstrates a workflow for rigging and animating non-humanoid 3D creatures using AI tools, specifically a scorpion for a game. The process begins with 3D model preparation using Tripo AI, emphasizing generating low-poly parts with quad topology (e.g., 500 polygons per leg) for optimal rigging. The creator highlights Tripo P2&#x27;s ability to produce almost artistic-level 3D models and its updated 3D texturing with options to remove lights for clean albedo. After generating parts, they are assembled in Blender, where UV mapping is performed, and all parts are packed into one texture for optimization, especially for RTS games where characters are small on screen. The character is logically organized with separate objects for parts like legs and a crest for color replacement (red for enemy, blue for ally, black for neutral). For animation references, video AI like Cidens 2.5 is used to generate motions (attack, run, walk, death, idle). The creator notes that initial generations often require iterations (e.g., two iterations per animation request) and that generating videos at half speed or 3-4 seconds minimum is practical, as shorter videos are not feasible. The core rigging and animation are handled by GPT-6 Astra integrated with Blender via Blender MCP, using Codec CLI for folder management. The AI performs testing and iterations based on feedback (e.g., making the tail artificially bigger during attack, adjusting leg symmetry for death animation). The entire process for a full animation set takes about two hours on &quot;x-high GPT-6 Astra.&quot; Finally, the animated scorpion is imported into Unity, where it is tested in a &quot;unit playground&quot; alongside other game characters, demonstrating walk, bite, and attack animations. The creator notes that the AI can update models within the game if changes are made in Tripo.
+BEATS:
+00:00 - intro - Stefan 3D AI&#x27;s X post about GPT-6 and non-humanoid animation.
+00:46 - ui - Blender interface with a cube, ready for 3D model work.
+01:32 - ui - Tripo AI interface showing a low-poly robot model.
+02:18 - ui - Tripo AI workspace displaying a scorpion head model with generation options.
+03:04 - speaker - Creator speaking directly to the camera.
+03:51 - ui - Blender showing a detailed view of a weapon model, highlighting mesh structure.
+04:37 - ui - Blender displaying the scorpion model with wireframe overlay, showing its assembly.
+05:23 - ui - Blender&#x27;s UV editor showing the unwrapped UVs of a scorpion part.
+06:09 - ui - GPT-6 AI Workflow interface showing character views and motion references for the scorpion.
+06:55 - ui - GPT-6 AI Workflow interface displaying various motion reference options for the scorpion&#x27;s attack animation.
+07:42 - speaker - Creator speaking directly to the camera.
+08:28 - ui - X profile of Stefan 3D AI, encouraging viewers to follow.
+09:14 - ui - Blender with a Python script console open, showing the scorpion model.
+10:00 - result - Side-by-side comparison of the scorpion model &quot;BEFORE&quot; and &quot;AFTER&quot; animation.
+10:46 - ui - Blender showing the rigged scorpion model with its armature visible.
+11:33 - ui - Blender displaying the scorpion performing a walk animation.
+12:19 - ui - Blender showing the scorpion performing an attack animation.
+13:05 - ui - Unity editor showing a &quot;UNIT PLAYGROUND&quot; with game assets and a code editor.
+13:51 - ui - Unity game view displaying the animated scorpion interacting in the &quot;UNIT PLAYGROUND.&quot;
+14:37 - ui - Unity game view showing the scorpion performing an attack animation on a target.
+ENTITIES: Stefan 3D AI, Tripo AI, Blender, GPT-6 Astra, Codec CLI, Cidens 2.5, Unity, X, Discord, LinkedIn.
+VERDICT: The creator highly recommends this AI-driven workflow, stating that GPT-6 makes it possible to rig and animate non-humanoid creatures, which was previously a significant challenge. The process is significantly easier and faster, allowing for the creation of complex animations within hours.
+NOT COVERED: Specific versions of Blender, Unity, or Codec CLI used. Detailed pricing or subscription tiers for Tripo AI or GPT-6 Astra. The exact prompts or parameters used for GPT-6 Astra or Cidens 2.5. The technical specifications of the &quot;x-high GPT-6 Astra&quot; mentioned. The specific game engine version of Unity.</div></main><footer><a href="../index.html">← all videos</a></footer></div></body></html>

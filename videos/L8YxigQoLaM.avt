@@ -1,0 +1,332 @@
+AGENTIC-VT 1.0
+
+[metadata]
+title: Image Decision Models for RPA: Forms, Scans and Screenshots
+channel: @octopusinc_
+duration: 16:22
+source: https://www.youtube.com/watch?v=L8YxigQoLaM
+upload_date: 20261002
+transcript_source: captions+frames
+route: visual
+
+---
+
+[00:00] [scene:talk]
+VISUAL: 
+AUDIO: 'So, if you draw any business process as a flowchart, you will get two main shapes. The rectangles are steps. These are actions like "copy this", "click that", " save this". And diamonds are the solution. Does'
+
+[00:12] [scene:talk]
+VISUAL: 
+AUDIO: 'this look right? Is this an invoice? Is this a payment? For years, RPA tools have automated rectangles. This is robotic process automation. Software bots that click on'
+
+[00:24] [scene:talk]
+VISUAL: 
+AUDIO: 'screens and copy data between systems, just like a human would. Usually following fixed rules. But diamonds still often require human intervention, because the rule can\'t look at a'
+
+[00:36] [scene:talk]
+VISUAL: 
+AUDIO: 'page and tell if there\'s a signature on it. People have now made significant progress in using deep learning for this, but the main problem remains that you have to'
+
+[00:49] [scene:talk]
+VISUAL: 
+AUDIO: 'develop your own models for each specific company and business case. But it turns out that this is another area where a very specific type of Jev model can have a huge impact. So in this video, I\'m going to show you how I created'
+
+[01:01] [scene:talk]
+VISUAL: 
+AUDIO: 'an inspector that checks forms, whether they\'re PDFs or images, and passes them through two small open models that make decisions directly based on the images. These are literally open'
+
+[01:13] [scene:talk]
+VISUAL: 
+AUDIO: 'Jev models. And both of these models rank quite high in the Jev benchmark for images. In fact, the one in first place here was created by one person in 15 days, spending only $1,200 on'
+
+[01:26] [scene:talk]
+VISUAL: 
+AUDIO: 'GPU rental. I know I\'ve made quite a few videos on the concepts of Jev\'s decision models, and I\'ve made videos showing how to use them for agents and text-based decision making. In this video, I want'
+
+[01:38] [scene:talk]
+VISUAL: 
+AUDIO: 'to focus purely on images and purely on Jev\'s decision-making models for images. Remember, at the time of recording this video, even the Jev model itself cannot work with images. So in'
+
+[01:50] [scene:talk]
+VISUAL: 
+AUDIO: 'this case, we only have open models to test these things. Okay, so what problem does this solve? If you\'ve automated anything in business, you\'ve encountered something similar. You have a bot'
+
+[02:02] [scene:talk]
+VISUAL: 
+AUDIO: 'that can fill out a web form, hit submit, but often you don\'t know if it worked until someone checks the actual screenshot. There are also examples where a customer uploads a photo to'
+
+[02:14] [scene:talk]
+VISUAL: 
+AUDIO: 'request a refund. Is this photo really what they claim? Well, someone has to look into this. If you are reviewing invoices, contracts or forms, do you often'
+
+[02:26] [scene:talk]
+VISUAL: 
+AUDIO: 'have to check if they were actually signed? And each of them is one of those diamonds on the flowchart. This is a yes or no decision that a human or deep learning model makes'
+
+[02:38] [scene:talk]
+VISUAL: 
+AUDIO: 'after reviewing a document. Now the automation of all these processes has become a huge industry. It has its own name—RPA, robotic process automation. If you look at the'
+
+[02:50] [scene:talk]
+VISUAL: 
+AUDIO: 'largest companies in this field, you can see players like UiPath. I first encountered UiPath in 2018. At the time, what they were doing looked really impressive. They certainly attracted'
+
+[03:02] [scene:talk]
+VISUAL: 
+AUDIO: 'a lot of investment. And indeed, by 2021 they became a public company with a valuation of around $30-40 billion . Since then, however, everything has virtually collapsed. If you look at'
+
+[03:14] [scene:talk]
+VISUAL: 
+AUDIO: 'their stock price, it has fallen from over $70 to around $13-14 per share now. Their market capitalization today is less than $6.5 billion . So the main question is: what went'
+
+[03:26] [scene:talk]
+VISUAL: 
+AUDIO: 'wrong? Talking to people who worked with UiPath, I realized that while the promise of full automation was great, the models often did n\'t work as promised. To be'
+
+[03:38] [scene:talk]
+VISUAL: 
+AUDIO: 'fair , I don\'t think UiPath created a bad product. It\'s just that the type of deep learning used for such models required significant'
+
+[03:50] [scene:talk]
+VISUAL: 
+AUDIO: 'tuning for specific tasks. They simply did not have universal classifiers capable of performing many of these tasks with a high level of accuracy. So when I'
+
+[04:02] [scene:talk]
+VISUAL: 
+AUDIO: 'started seeing people creating these Image Dev models, I wondered if this could be applied to RPA. I chose forms for the demonstration because'
+
+[04:14] [scene:talk]
+VISUAL: 
+AUDIO: 'almost every office has stacks of documents that are scanned or saved as PDFs, etc. I was curious to see if we could create a demo where you'
+
+[04:26] [scene:talk]
+VISUAL: 
+AUDIO: 'upload a PDF form , or even process them in batch? Can I download a PDF form and quickly get answers about its content?'
+
+[04:38] [scene:talk]
+VISUAL: 
+AUDIO: 'For example, did the person enter their date of birth correctly? Is this form signed? Does it include the person\'s address? Is this a tax form? Is'
+
+[04:50] [scene:talk]
+VISUAL: 
+AUDIO: 'this an invoice? All of these things are standard tasks for RPA, and I was curious to see if we could take a model that wasn\'t configured for this specific case and see how it would'
+
+[05:03] [scene:talk]
+VISUAL: 
+AUDIO: 'handle it. So, this is Image Bench, a new benchmark for image-based decision-making systems. At the very top we see Image Dev 4B. As you can see, he'
+
+[05:15] [scene:talk]
+VISUAL: 
+AUDIO: 'is showing really great results here. Below we have the Dev Omni, below that the Neo Horse, and a number of other models. Interestingly, the developer Image Dev wrote a post on Reddit not only about how'
+
+[05:27] [scene:talk]
+VISUAL: 
+AUDIO: 'they created it, but also why. He is a business process consultant who has worked with refunds, products, and customer support. His point was that in such process maps,'
+
+[05:39] [scene:talk]
+VISUAL: 
+AUDIO: 'almost every decision-making node ultimately depended on a human, since ambiguity is very difficult to handle with code alone. So I was interested in trying out his model and some other models for my demonstration. I'
+
+[05:51] [scene:talk]
+VISUAL: 
+AUDIO: 'decided to create a demo with two of the best models to see how it works in practice. I know I\'ve made quite a few videos about Jeff before, but they\'ve mostly been text-focused. Image Jeffs'
+
+[06:03] [scene:talk]
+VISUAL: 
+AUDIO: 'open up a whole range of new opportunities, because many business decisions are not contained in texts. They are in the screenshots. They are in the photos. They are in the scans. They are in PDF files. And that\'s exactly what I'
+
+[06:15] [scene:talk]
+VISUAL: 
+AUDIO: 'want to delve into in this video. The basic idea behind these models is that they essentially take evidence—a screenshot, a photo, or a page—and can simply review and answer a'
+
+[06:27] [scene:talk]
+VISUAL: 
+AUDIO: 'bunch of yes/no questions , using the image as context. In Jeff\'s usual model, we pass in text as state and then enter our questions. Here we pass'
+
+[06:39] [scene:talk]
+VISUAL: 
+AUDIO: 'the image as part of this state, but still enter the question as before. It\'s important to note that we\'re not using any OCR here, you know? I don\'t recognize the shape via OCR before'
+
+[06:51] [scene:talk]
+VISUAL: 
+AUDIO: 'passing it to the model. I just feed the raw image directly into the model. So, the model decides what is depicted and uses that to answer questions: for example, is there a handwritten'
+
+[07:03] [scene:talk]
+VISUAL: 
+AUDIO: 'signature? Is a certain field empty? Is there anything filled in there with a date or not? And the most interesting thing here is that it gives us the probability for each option. Image Jeff was also taught'
+
+[07:15] [scene:talk]
+VISUAL: 
+AUDIO: 'to give the probability of the value "unknown". So the advantage of this is that it helps the model take the guesswork out of it; She is either sure of the answer or answers "'
+
+[07:27] [scene:talk]
+VISUAL: 
+AUDIO: 'unknown". Now, with the answers we\'ve got, we still have the same smart "if" conditions as in text models . Only now can these clever "if" conditions be'
+
+[07:39] [scene:talk]
+VISUAL: 
+AUDIO: 'actually seen. One of the advantages of such conditions is the ability to set a confidence threshold: if the result is lower than it, we can say that the model should not be'
+
+[07:51] [scene:talk]
+VISUAL: 
+AUDIO: 'trusted. I can send this to another model to confirm the prediction or pass it on to a human for review. So, let\'s move on to the demo—this is the'
+
+[08:03] [scene:talk]
+VISUAL: 
+AUDIO: 'Solution Inspector for Forms. I\'ll quickly show you what he\'s capable of. We can just drag and drop a PDF file to see what it is. This is a US tax form with fairly'
+
+[08:18] [scene:talk]
+VISUAL: 
+AUDIO: 'small text, but at least the name and many other details are visible. In this case, you can notice that there is no signature here. There is a date of signing, there is a date of birth,'
+
+[08:30] [scene:talk]
+VISUAL: 
+AUDIO: 'but in this case there is no signature. Now let\'s move on to the questions themselves—you can see that there are quite a few of them. For example, is the date filled in next'
+
+[08:42] [scene:talk]
+VISUAL: 
+AUDIO: 'to the signature, right ? The mailing address is filled in, as is the date of birth. We also have fields for missing data and fields that define the type of this form. In addition, there are points'
+
+[08:56] [scene:talk]
+VISUAL: 
+AUDIO: 'regarding, for example, the legibility of the handwriting on this page. So I\'m starting this process. I can also change parameters such as DPI, i.e. the resolution of the images fed into the model'
+
+[09:08] [scene:talk]
+VISUAL: 
+AUDIO: '. I run two models at the same time. I use Image Jeff 4B and Jev Omni. Now I will show you some of the problems you may encounter. The process is running, and'
+
+[09:21] [scene:talk]
+VISUAL: 
+AUDIO: 'as you can see, the model did pretty well, right? She actually answered the question: "Is this signed?" No, that\'s not true, in this case it is not signed. Now here we can establish'
+
+[09:34] [scene:talk]
+VISUAL: 
+AUDIO: 'how confident the model needs to be before we accept the result or send it to a human? Yes. Since it was below the 90% I set, the system says it needs to be checked by a human because'
+
+[09:46] [scene:talk]
+VISUAL: 
+AUDIO: 'I set it that way. More importantly, it is wrong. So let me come back to that in a moment. Date, they both agree. They both got everything right here. The address looks'
+
+[09:58] [scene:talk]
+VISUAL: 
+AUDIO: 'correct. We see that one says that the date of birth is there, and the other says that in this case it is not. And we see that when we ask what\'s missing, the signature is missing here, right?'
+
+[10:11] [scene:talk]
+VISUAL: 
+AUDIO: 'Although above, when we asked if there was a signature, true or false, he said there was. This highlights a problem you\'ll encounter with different models at this point: they'
+
+[10:24] [scene:talk]
+VISUAL: 
+AUDIO: 'usually do better with different types of questions. So you can see here that this model, when we ask what\'s missing, says that nothing is missing, right? So, it\'s a matter of choice'
+
+[10:36] [scene:talk]
+VISUAL: 
+AUDIO: '. This is a question of classification. The actual question of " true or false" in this case is understood correctly. We see the answer it gave, and we can see the image if we want. In'
+
+[10:49] [scene:talk]
+VISUAL: 
+AUDIO: 'this case, it is wrong. This is where you need to be careful with your model choice, and it doesn\'t necessarily mean that one model is great and the other is bad. They are usually better at different things.'
+
+[11:01] [scene:talk]
+VISUAL: 
+AUDIO: 'So I\'ll quickly show you this with an example of the same shape. If we essentially turn the signature into a multiple-choice question, right? And I\'ll run this now, you\'ll see that'
+
+[11:13] [scene:talk]
+VISUAL: 
+AUDIO: 'this one now says, " Okay, this is just a printed name." " There is no handwritten signature." And this one also now says: "only a printed name, no signature." This shows that, especially'
+
+[11:26] [scene:talk]
+VISUAL: 
+AUDIO: 'for this model, it\'s probably better at classification than it is at true or false questions on this task, right? I won\'t say it\'s better for every task,'
+
+[11:39] [scene:talk]
+VISUAL: 
+AUDIO: 'but for this type of task I need to set it up in advance. And we see that both models handled the tax form correctly. Both said that everything was clear or understandable there. To some'
+
+[11:51] [scene:talk]
+VISUAL: 
+AUDIO: 'extent, it\'s probably clear and understandable, almost the same thing if you go through it. We can also set up automatic sending of follow-up emails. So, this is not the case where we send a request to'
+
+[12:03] [scene:talk]
+VISUAL: 
+AUDIO: 'LLM to write a letter . This is literally just conditional logic. If there is no signature, we simply say, " Thank you for sending yours" and indicate the tax form. Before we'
+
+[12:16] [scene:talk]
+VISUAL: 
+AUDIO: 'can process it, could you please sign the form in the signature field. So this doesn\'t use regular LLM in any way, but it\'s important to understand that there\'s no optical character recognition'
+
+[12:28] [scene:talk]
+VISUAL: 
+AUDIO: '(OCR) here. It\'s literally just transmitting an image and then processing it for such tasks. And the most interesting thing here is that we can test different questions for all these cases. So if I'
+
+[12:40] [scene:talk]
+VISUAL: 
+AUDIO: 'want to add something that\'s missing, like a birth date, I can just go in here, and you can see that each one of them is just a text box. And now I have a new class that it'
+
+[12:52] [scene:talk]
+VISUAL: 
+AUDIO: 'can also predict. I\'ll run it again. It is obvious that the date of birth was specified for this document. And you can see that this model was n\'t at all embarrassed by my adding that. But for this model it became a problem. Now we have a'
+
+[13:04] [scene:talk]
+VISUAL: 
+AUDIO: 'situation where he says that nothing is missing, and then: " maybe the date of birth is missing." So you should test them and find out: first, what types of questions work best for your purpose? And secondly, which model is best'
+
+[13:17] [scene:talk]
+VISUAL: 
+AUDIO: 'suited for such questions. Okay, if I give you a new form now, this form just doesn\'t have a date of birth, but as you can see, there is a signature. So let\'s try running'
+
+[13:29] [scene:talk]
+VISUAL: 
+AUDIO: 'this option and see what happens. And you see, they work very quickly. So now you see that we are getting confirmation of the handwritten signature. Both models agree, this is the key point. If we move on to'
+
+[13:42] [scene:talk]
+VISUAL: 
+AUDIO: 'the date of birth, we see that now both say that the date of birth is missing. This model is less confident about this than this one. And again , when we ask what is missing, this one now'
+
+[13:54] [scene:talk]
+VISUAL: 
+AUDIO: 'clearly sees that the date of birth is missing. And this model doesn\'t seem to handle these types of questions very well. So, I guess I\'ll think, should I rephrase that for this model? Am'
+
+[14:06] [scene:talk]
+VISUAL: 
+AUDIO: 'I going to use the results of this model only? But the main thing I want to show you here is that you have to take this into account, right? Don\'t just think, "Oh yeah, this model is the best, so it will'
+
+[14:18] [scene:talk]
+VISUAL: 
+AUDIO: 'handle all my tasks perfectly." So, it\'s just a pretty simple thing. You see again that we can force her to write a follow-up email using conditional logic. Here'
+
+[14:30] [scene:talk]
+VISUAL: 
+AUDIO: 'it just says to fill in the date of birth and it worked really well. And we can set it up to just use some confidence measure to decide whether to forward it to a human or not. And that\'s something'
+
+[14:42] [scene:talk]
+VISUAL: 
+AUDIO: 'we could adjust. Now, with a little bit of work, we could set a different confidence level for each of the questions we have here. We can add questions quite easily,'
+
+[14:54] [scene:talk]
+VISUAL: 
+AUDIO: 'right? You can create something where you can add a multiple choice question, a graded question, or a blank question. I hope you see that it\'s pretty easy to do with'
+
+[15:06] [scene:talk]
+VISUAL: 
+AUDIO: 'these models, right? You don\'t need to train a lot of models or do anything like that. With that in mind, if people are interested, maybe I\'ll make a video about retraining'
+
+[15:18] [scene:talk]
+VISUAL: 
+AUDIO: 'some Open Jaws models, because that\'s the next stage of working with them. If you have good quality data, you can take some of these models, whether it\'s an image model or a'
+
+[15:31] [scene:talk]
+VISUAL: 
+AUDIO: 'text model, and train it with a small LoRA adapter to make it suitable for your tasks. So, hopefully this'
+
+[15:44] [scene:talk]
+VISUAL: 
+AUDIO: 'shows how powerful these Jev models for images can be in areas like RPA, rapid image classification, and large-scale image processing. We can ask a bunch of'
+
+[15:57] [scene:talk]
+VISUAL: 
+AUDIO: 'different questions and essentially tailor the questions and model to our specific use case . So, write in the comments if you have any questions about this. Hopefully this shows you again a real-'
+
+[16:09] [scene:talk]
+VISUAL: 
+AUDIO: 'life example of how things like this can be used so that you have an understanding of what you can do with it. And as always, if you found the video useful, please like and subscribe, and I\'ll see you in the next video. See you later.'

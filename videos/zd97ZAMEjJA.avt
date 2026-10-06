@@ -1,0 +1,312 @@
+AGENTIC-VT 1.0
+
+[metadata]
+title: Stop Struggling With MiniMax H3 Prompts — Do This Instead! (COMFYUI)
+channel: @octopusinc_
+duration: 15:55
+source: https://www.youtube.com/watch?v=zd97ZAMEjJA
+upload_date: 20260930
+transcript_source: captions+frames
+route: visual
+
+---
+
+[00:07] [scene:talk]
+VISUAL: 
+AUDIO: 'If you constantly struggle with query selection for MiniMax, constantly copying, pasting, tweaking, and rewording them to get the desired result; or if , like me, you are a non-native English speaker and'
+
+[00:19] [scene:talk]
+VISUAL: 
+AUDIO: 'sometimes know exactly what you want but can\'t find the words to make MiniMax understand you—then this video is for you. Today we will set up a local LLM and a few'
+
+[00:31] [scene:talk]
+VISUAL: 
+AUDIO: 'custom ComfyUI nodes to automate MiniMax\'s standard query structure for all of its video modes. The idea is quite simple. We want to provide as little'
+
+[00:43] [scene:talk]
+VISUAL: 
+AUDIO: 'input as possible, transforming it into something that MiniMax can understand using its own query structure. So, why is this important? According to the model description, H3 is a three- part system, but'
+
+[00:55] [scene:talk]
+VISUAL: 
+AUDIO: 'only the middle part has been made publicly available . First, this is H3 context IR. This is a multimodal instruction preprocessor. It can take your texts, images, audio, and videos, figure out how they are related to each'
+
+[01:07] [scene:talk]
+VISUAL: 
+AUDIO: 'other, and then transform your query into a structured, semantically enriched representation. But this part is only available through the cloud API. They simply take your input and return an enriched query. It does not generate the video itself'
+
+[01:20] [scene:talk]
+VISUAL: 
+AUDIO: '. Next comes H3 base—a 33 billion parameter model that directly generates frames and sound . This is exactly the part we got with the open scales. And finally, there\'s H3 regenerate 2K, which takes the'
+
+[01:32] [scene:talk]
+VISUAL: 
+AUDIO: '768p output and scales it to 2K. Again, this is only available through the API, and these three parts have two important implications for how the entire workflow works . So what does this all'
+
+[01:44] [scene:talk]
+VISUAL: 
+AUDIO: 'mean in practice? Well, technically, we only got a generation model. We don\'t have the request processing layer , and we don\'t have the upscaling technology that MiniMax uses for the final generation step to 2K. Regarding'
+
+[01:56] [scene:talk]
+VISUAL: 
+AUDIO: 'scaling, honestly, we can just ignore it or use any available upscaler, but the query part is much easier to implement. It\'s lightweight, and once you understand what'
+
+[02:08] [scene:talk]
+VISUAL: 
+AUDIO: 'Context IR actually does, you\'ll see that it\'s not some impossible technology that needs to be built from scratch. So, we need our own lightweight version of the MiniMax context layer —something that can take our simple input and'
+
+[02:20] [scene:talk]
+VISUAL: 
+AUDIO: 'transform it into the structured query that MiniMax expects. In this video, I will be using the Open H3IR custom node for ComfyUI together with a local LLM application, such as LM Studio. The idea is that LLM takes care of'
+
+[02:32] [scene:talk]
+VISUAL: 
+AUDIO: 'interpreting and formatting the prompts, and the custom node embeds this into our H3 workflow. First, let\'s install a custom node. This can be done directly through the ComfyUI manager. Simply'
+
+[02:44] [scene:talk]
+VISUAL: 
+AUDIO: 'search for Open H3IR and install it, or if you prefer, copy the repository URL and clone it directly via the Windows terminal. Simply open a'
+
+[02:57] [scene:talk]
+VISUAL: 
+AUDIO: 'terminal in the ComfyUI custom nodes folder and clone the repository there. We also need to install LM Studio. As you can see, LM Studio has moved to a more agent-like setup, but we'
+
+[03:09] [scene:talk]
+VISUAL: 
+AUDIO: 'won\'t need that for what we\'re doing here . We just need a way to locally download and run LLM. So for this workflow I\'ll stick with the standard version of'
+
+[03:21] [scene:talk]
+VISUAL: 
+AUDIO: 'LM Studio. Once both components are installed, you can proceed to configuring LLM and the custom node. Launch LLM, and now let\'s discuss which model to use. This'
+
+[03:33] [scene:talk]
+VISUAL: 
+AUDIO: 'custom node requires an omni model, or essentially any VLM that works with images and analyzes audio and video. There are many open source models that can'
+
+[03:45] [scene:talk]
+VISUAL: 
+AUDIO: 'do this. Many will probably recommend you Ollama or the Qwen family, but different models have different difficulties, some of which I will talk about a little later. However, for this'
+
+[04:00] [scene:talk]
+VISUAL: 
+AUDIO: 'workflow, I don\'t want to run a huge model just to generate a prompt. A model with 8B or 12B parameters should be quite sufficient. I have'
+
+[04:12] [scene:talk]
+VISUAL: 
+AUDIO: 'only tested two models so far, Gemma and Qwen, and I found Gemma to be very easy to work with when it comes to input images. Qwen is somewhat less stable. Sometimes everything works perfectly,'
+
+[04:25] [scene:talk]
+VISUAL: 
+AUDIO: 'and sometimes you have to regenerate the response until it finally provides what the custom node accepts. But when it comes to video, a different problem arises. Gemma is rejected by a'
+
+[04:39] [scene:talk]
+VISUAL: 
+AUDIO: 'custom node due to the structure of the video analysis output. The node simply doesn\'t " understand" the response from Gemma when video is involved, so it constantly rejects the input. So for input'
+
+[04:52] [scene:talk]
+VISUAL: 
+AUDIO: 'images, I personally prefer Gemma. But as soon as I need to submit a video to the workflow, I have to switch to Qwen. Let \'s continue by loading the model . Once that\'s complete,'
+
+[05:04] [scene:talk]
+VISUAL: 
+AUDIO: 'you\'ll need to do some configuration before you can start using it. Go to the models tab in LM Studio, and then open the download tab here. By default, LM Studio sets the context length to approximately 8000 tokens.'
+
+[05:17] [scene:talk]
+VISUAL: 
+AUDIO: 'This is usually enough for simple communication with the model, but our special node can send much more information along with your request. So in this case, 8K may not be enough. I would recommend at least doubling the'
+
+[05:29] [scene:talk]
+VISUAL: 
+AUDIO: 'context length, or just setting it to the maximum if you plan to use this workflow frequently. As for other settings, LM Studio tries to balance performance and'
+
+[05:41] [scene:talk]
+VISUAL: 
+AUDIO: 'resource usage by default, so I\'ll leave everything else as is. What about the "spicy" things? Or very banal, obscene content? For this, you can use an " obliterated" model'
+
+[05:53] [scene:talk]
+VISUAL: 
+AUDIO: '. Such models are usually less constrained, so if you are using one of them, I also advise turning off the reasoning feature in the output tab. Then the assistant will not'
+
+[06:08] [scene:talk]
+VISUAL: 
+AUDIO: 'waste time on unnecessary thoughts or attempts to refuse you, but will simply do what you asked him to do. Okay, now let\'s go back to'
+
+[06:20] [scene:talk]
+VISUAL: 
+AUDIO: 'ComfyUI, load the workflow, and then go to LM Studio and copy the server address from there. Paste it into the address field and click the'
+
+[06:32] [scene:talk]
+VISUAL: 
+AUDIO: 'test button to make sure the connection to the local server is working. Once everything is working, click on the drop-down list where you can see your loaded'
+
+[06:44] [scene:talk]
+VISUAL: 
+AUDIO: 'model. If the model doesn\'t appear, you may need to manually enter the first word of its name. Then click test again, open the'
+
+[06:56] [scene:talk]
+VISUAL: 
+AUDIO: 'drop-down list again, and the model should appear in the list. This is certainly not the most user-friendly interface, but this is how this special node gets the list of models from LM Studio. This is the'
+
+[07:08] [scene:talk]
+VISUAL: 
+AUDIO: 'model loading section. As always, simply specify the appropriate Mini Max model for each mode: I2V model for I2V, R2V model for R2V, and so'
+
+[07:20] [scene:talk]
+VISUAL: 
+AUDIO: 'on. Now let\'s move on to the most important part of this special node—the media file uploader. Because this workflow uses a global media detection system, the video mode is determined by the label you assign to'
+
+[07:32] [scene:talk]
+VISUAL: 
+AUDIO: 'each media input. For example, if you want to create a video from text, you can simply leave the media input blank and describe exactly what should happen in the scene. This request is sent to the LLM, which interprets what you wrote and'
+
+[07:44] [scene:talk]
+VISUAL: 
+AUDIO: 'sends the result back to the special node. The node then automatically parses the response and converts it into a format that conforms to the standard Mini Max prompt structure. You can also'
+
+[07:56] [scene:talk]
+VISUAL: 
+AUDIO: 'see a report right here in this text box that shows exactly which mode the hint is trying to generate . For something simple like "image in video", you can set the'
+
+[08:08] [scene:talk]
+VISUAL: 
+AUDIO: 'media role to "first frame ". You can then add a more detailed description here for context, and after adding an image you can reference it in a query by clicking "at " and tagging that'
+
+[08:20] [scene:talk]
+VISUAL: 
+AUDIO: 'image. But look what happens when we mark the image as “first frame”: the node automatically interprets this as a request for “image in video”. After that,'
+
+[08:32] [scene:talk]
+VISUAL: 
+AUDIO: 'it expects the next image to be either another image that we want to use as the last frame, or a single image that defines the other end of the shot. If we don\'t provide another'
+
+[08:46] [scene:talk]
+VISUAL: 
+AUDIO: 'image or simply mark something in the frames, the node will throw an error and you can see the reason in the log. So, essentially, the tag itself tells the node which mode we are trying'
+
+[08:58] [scene:talk]
+VISUAL: 
+AUDIO: 'to use. If you mark the image as " first frame", it assumes that we are creating an "image in video" workflow, not a workflow using references. Yes, this format covers everything that Mini Max can do:'
+
+[09:10] [scene:talk]
+VISUAL: 
+AUDIO: 'copy, replace, edit, extend, first frame, last frame, or any other reference-based processes. The other settings are pretty simple. You have the duration, resolution,'
+
+[09:22] [scene:talk]
+VISUAL: 
+AUDIO: 'and shooting type. You can either specify the exact number of frames or let a special node calculate the number of frames for you. When you allow it to calculate automatically, it analyzes the logic of your query and determines how many frames are actually'
+
+[09:34] [scene:talk]
+VISUAL: 
+AUDIO: 'needed to cover all the events described within the available time. Next, we have the thinking mechanism. To do this, I simply set a maximum number of attempts and a chain of reasoning— everything along those lines. And if you'
+
+[09:46] [scene:talk]
+VISUAL: 
+AUDIO: 'are using multiple references of different sizes, make sure to set the global reference size to match all of them. This way, the resolution is correctly converted to the canvas workspace. For'
+
+[09:59] [scene:talk]
+VISUAL: 
+AUDIO: 'images, you can leave it at "max", but with video it will put a heavy load on RAM if you add a reference in 2K format. Let\'s start with the images. I will use the Gemma model for'
+
+[10:12] [scene:talk]
+VISUAL: 
+AUDIO: 'image references here. The idea is that I want to create a background timelapse where the background is constantly changing and moving forward, but the same ice cream van remains the same throughout the'
+
+[10:24] [scene:talk]
+VISUAL: 
+AUDIO: 'scene. I\'ll just type a very simple query here and let LLM handle the rest. Next, we\'ll generate this, take whatever query it gives us, copy and'
+
+[10:37] [scene:talk]
+VISUAL: 
+AUDIO: 'paste it directly into our Mini Max workflow, and see how it handles the task. This is still not quite what I'
+
+[11:04] [scene:talk]
+VISUAL: 
+AUDIO: 'wanted, but the good thing is that with a stable output format we can fix things very easily. Whenever I want to change something or edit a query, I can just communicate with LLM as usual. I can'
+
+[11:16] [scene:talk]
+VISUAL: 
+AUDIO: 'just say what I want to change, or ask it to look into something, and because the node sends that request back to LLM and then automatically processes the response into the same standardized'
+
+[11:28] [scene:talk]
+VISUAL: 
+AUDIO: 'format, any changes made are automatically integrated into the request. So, it makes the whole process much more dynamic. We are not limited to one generated query . We can just keep talking to LLM,'
+
+[11:40] [scene:talk]
+VISUAL: 
+AUDIO: 'refining the idea, and let the node handle the formatting each time. This is probably the closest to what I wanted, although it still doesn\'t quite capture the side view, and the motion capture is always from the front. I could continue to'
+
+[11:53] [scene:talk]
+VISUAL: 
+AUDIO: 'refine this, but I think it makes more sense to change the original image itself to a side view than to try to make the model understand it through a query. Because in the end, the model still has to first understand what this initial image should look like'
+
+[12:05] [scene:talk]
+VISUAL: 
+AUDIO: '. But you get the point. The important thing is that now I only need to correct a few words, instead of rewriting the entire query page every time. Now let\'s move on to the'
+
+[12:18] [scene:talk]
+VISUAL: 
+AUDIO: 'reference video. Instead, we\'ll switch to Quinn. I\'ll just use the AB parameter model here. That should be more than enough for what we\'re doing. Video editing is always quite difficult and can take a long'
+
+[12:30] [scene:talk]
+VISUAL: 
+AUDIO: 'time to generate, as the model actually has to render each frame of the video. We will use the image we want to insert and change its role to replace the existing clip. Then, for the'
+
+[12:42] [scene:talk]
+VISUAL: 
+AUDIO: 'video role, we\'ll change it to "edit", which essentially tells the system that we want to add this image and replace the character in the existing video with it. I\'ll rename the video to "Superman" and then refer to that name when'
+
+[12:54] [scene:talk]
+VISUAL: 
+AUDIO: 'describing the image replacement. This is really just syntax for readability. So, to make this a little faster, I\'m just going to change the character in the video for the next 5 seconds, instead of doing anything more complicated. And I\'ll also'
+
+[13:06] [scene:talk]
+VISUAL: 
+AUDIO: 'reduce the reference size to 768p to match our generation resolution. While this doesn\'t affect anything other than the query parsing time, the rest is just placeholders since we'
+
+[13:18] [scene:talk]
+VISUAL: 
+AUDIO: 'don\'t generate content through this workflow anyway. Now let\'s create a query and see what video result we get. Overall, the result is quite'
+
+[13:43] [scene:talk]
+VISUAL: 
+AUDIO: 'good, especially considering that the query is effectively empty. We simply add tags to the image and video and ask to replace the character. The first second is a bit'
+
+[13:56] [scene:talk]
+VISUAL: 
+AUDIO: 'strange because he should be flying forward, not towards the camera. We could fix this by specifying more precise camera movement settings. Or, even better, break'
+
+[14:09] [scene:talk]
+VISUAL: 
+AUDIO: 'the frame into smaller parts and match the sequence to the original video, depending on how many frames we need. Dialogues work in much the same way . Simply enter the desired'
+
+[14:22] [scene:talk]
+VISUAL: 
+AUDIO: 'text in the query, and the dialog will automatically be formatted into the correct structure. Audio tagging works the same way as video. Just add a tag, describe what you want, and the node will take care of the formatting.'
+
+[14:34] [scene:talk]
+VISUAL: 
+AUDIO: 'Since this node expects a fairly specific structure, if the response deviates too much from what is expected, it simply refuses to parse it and throws an error. So, if you keep'
+
+[14:46] [scene:talk]
+VISUAL: 
+AUDIO: 'getting these errors, don\'t assume that the workflow itself is broken. Try running it again , as sometimes the model produces a cleaner response on the next try. If this happens again,'
+
+[14:58] [scene:talk]
+VISUAL: 
+AUDIO: 'I advise you to try a different model. So, that\'s all. I must admit that this process is not entirely intuitive, especially in understanding how all these media roles work. But'
+
+[15:10] [scene:talk]
+VISUAL: 
+AUDIO: 'after a few generations, I think everything starts to fall into place. The main thing is to perceive this node as a compiler or center that streamlines'
+
+[15:22] [scene:talk]
+VISUAL: 
+AUDIO: 'and organizes the query. The query improvement is still due to the LLM itself, not this node. So you shouldn\'t think of it as a tool for'
+
+[15:34] [scene:talk]
+VISUAL: 
+AUDIO: 'improving queries. Think of it as a hub that brings everything together and converts the LLM output into the format that MiniMax expects. That\'s all for today . I wish you success in'
+
+[15:46] [scene:talk]
+VISUAL: 
+AUDIO: 'testing this custom node, I hope it will simplify your work with the MiniMax H3.'
