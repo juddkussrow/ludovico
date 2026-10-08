@@ -1,0 +1,208 @@
+AGENTIC-VT 1.0
+
+[metadata]
+title: Is This the Best Way to Keep AI Characters Consistent?
+channel: @octopusinc_
+duration: 09:47
+source: https://www.youtube.com/watch?v=dr1f4V3qKKk
+upload_date: 20261007
+transcript_source: captions+frames
+route: visual
+
+---
+
+[00:00] [scene:talk]
+VISUAL: 
+AUDIO: 'Hello everyone and welcome back to the channel. In my previous video tutorial, we explored different ways to create character sheets using Coin Image 2.1, Looks Great, and even the Minimax A3 model. The main advantage of using a'
+
+[00:12] [scene:talk]
+VISUAL: 
+AUDIO: 'character sheet is that it gives you multiple views and details of the same character, which helps achieve much better character consistency in AI-generated videos compared to using a single static'
+
+[00:24] [scene:talk]
+VISUAL: 
+AUDIO: 'image from just a few angles. And today we\'ll take it one step further by testing out a new custom Comfy UI workflow that uses a character sheet to replace a character in a video. The most interesting thing here is that we don\'t'
+
+[00:36] [scene:talk]
+VISUAL: 
+AUDIO: 'need to manually mask the target character thanks to Lora\'s special character replacement. The process becomes much simpler. All you need to do is download the character sheet, enter the correct prompt, upload the video, and'
+
+[00:48] [scene:talk]
+VISUAL: 
+AUDIO: 'press "run." We\'ll also look at how to scale the final results to produce higher resolution video while keeping the workflow optimized for graphics cards with relatively low amounts of video memory. So if you want to learn how'
+
+[01:00] [scene:talk]
+VISUAL: 
+AUDIO: 'to perform character replacement in videos using AI without complex masking , stay tuned as we\'re going to test this new workflow and see what results we can achieve. So , without further ado, let\'s begin. To perform a'
+
+[01:12] [scene:talk]
+VISUAL: 
+AUDIO: 'character replacement, the workflow is divided into two parts. The first will help us create an initial or low-resolution video , and the second is the scaling stage, where we'
+
+[01:24] [scene:talk]
+VISUAL: 
+AUDIO: 'will increase or double the resolution of our video using the Minimax A3 latent upscaler. So, first we\'ll start by adding your incoming media files.'
+
+[01:36] [scene:talk]
+VISUAL: 
+AUDIO: 'Starting with an image, make sure to use this character sheet with multiple angles to get the most consistency possible. So to get this result, you can check out my'
+
+[01:48] [scene:talk]
+VISUAL: 
+AUDIO: 'previous tutorial where I tried to generate this character sheet using different workflows. After that, make sure you upload your video, and before moving on to the'
+
+[02:00] [scene:talk]
+VISUAL: 
+AUDIO: 'next step, also change the “frame count” value to 121 to match the length of your video. After that, the resolution here is set to 0.5.'
+
+[02:12] [scene:talk]
+VISUAL: 
+AUDIO: 'Since I have 6GB of video memory, I was unable to increase this value to a higher number of megapixels. So be sure to stick to this value if you have the same video card as me. But if you have a'
+
+[02:24] [scene:talk]
+VISUAL: 
+AUDIO: 'more powerful graphics card , you can try increasing this value. The same goes for this resolution selector . It is designed to scale. Make sure it is double the size'
+
+[02:37] [scene:talk]
+VISUAL: 
+AUDIO: 'of those 0.5 megapixels. After that, our image will be reduced in size, as most character sheets are high resolution. So, I add this image scaling node to the'
+
+[02:49] [scene:talk]
+VISUAL: 
+AUDIO: 'total pixel count. I then remove the background using these nodes to use this image directly as a base reference. For videos, you will also need to'
+
+[03:01] [scene:talk]
+VISUAL: 
+AUDIO: 'resize them to fit the 0.5 megapixel resolution. So once resized, it will be used again as the reference video for this Minimax'
+
+[03:13] [scene:talk]
+VISUAL: 
+AUDIO: 'H3 reference. Next we have the models here. All of these models are designed for low VRAM, as we use an eight-step Minimax fuse delta . We also have a LoRA character here that you'
+
+[03:25] [scene:talk]
+VISUAL: 
+AUDIO: 'can download. And we also have a GTUF clip loader with an INT VAE converter. This combination is the best for getting good results without crashing your ComfyUI. And'
+
+[03:37] [scene:talk]
+VISUAL: 
+AUDIO: 'another important step here is the optimization node. As you can see, I added an optimization node to speed up the process and reduce peak load on VRAM during generation.'
+
+[03:49] [scene:talk]
+VISUAL: 
+AUDIO: 'When we have everything ready, the next step will be the prompt. As you can see, we have one prompt that is suitable for all videos except for gender. If you have'
+
+[04:01] [scene:talk]
+VISUAL: 
+AUDIO: 'a video with a man, be sure to change this to "man". Otherwise, leave "woman" to replace the character in the video. After that, we have the'
+
+[04:13] [scene:talk]
+VISUAL: 
+AUDIO: 'sampling steps. As you can see, I\'m using eight steps from res multi step as a sampler. So, this will give you good results in a short time. And I tried to compare the video generation here.'
+
+[04:25] [scene:talk]
+VISUAL: 
+AUDIO: 'As you can see, using 0.4 megapixels, the video was created in 16 minutes. As for 0.5, it took me about 21 minutes. And for zooming, as you can see, it also'
+
+[04:38] [scene:talk]
+VISUAL: 
+AUDIO: 'took me 21 minutes to get 1.2 megapixels. So, once everything is complete, the second stage begins using this latent H3 upscaler. It will take the raw data from'
+
+[04:52] [scene:talk]
+VISUAL: 
+AUDIO: 'the first sampler to split this latency into audio and video. The video will be used with this latent upscaler to be re-merged using concat AV latent.'
+
+[05:04] [scene:talk]
+VISUAL: 
+AUDIO: 'So once everything is set up, it will be scaled using this advanced custom sampler. And as you can see, we only use four steps because we don\'t need'
+
+[05:16] [scene:talk]
+VISUAL: 
+AUDIO: 'big changes, and the noise value is set to 0.2. I also have this Minimax H3 image-to-video conversion here to preserve as much integrity as possible, because this first frame here'
+
+[05:28] [scene:talk]
+VISUAL: 
+AUDIO: 'is our input image that we used originally. When everything is ready, it will be saved here. And all the other nodes are here only for comparing the reference video with'
+
+[05:40] [scene:talk]
+VISUAL: 
+AUDIO: 'the video where the replacement was made. Okay, now let\'s see what this workflow can do with another video and another character sheet that I used during testing. So the'
+
+[05:52] [scene:talk]
+VISUAL: 
+AUDIO: 'first one is a reference sheet of a man created using Minimax A3, and you can see that we\'ve managed to do a character swap here. But you can notice a'
+
+[06:04] [scene:talk]
+VISUAL: 
+AUDIO: 'small problem with the synchronization of movements . It doesn\'t match the original video perfectly, but that\'s not a big problem since we can fix that by changing the frame rate. In the following'
+
+[06:16] [scene:talk]
+VISUAL: 
+AUDIO: 'example, you can see that I used a different character sheet generated with Flux, and we were also able to perform the replacement without any problems. After that, I wanted to modify the original video'
+
+[06:29] [scene:talk]
+VISUAL: 
+AUDIO: 'to see if this LoRA model works well, and you can see here that the woman is easily playing basketball without any artifacts or poor quality throughout the video. And the best part is that this process works'
+
+[06:41] [scene:talk]
+VISUAL: 
+AUDIO: 'even for widescreen videos. To do this, all you need to do is change the settings to "widescreen video" if you have the appropriate reference , and don\'t forget to do the same here'
+
+[06:53] [scene:talk]
+VISUAL: 
+AUDIO: 'to match your video. As for the installation part, you can see that there are almost all the necessary links to the models and LoRA itself, you just need to click on this'
+
+[07:05] [scene:talk]
+VISUAL: 
+AUDIO: 'download button. The LoRA download will start automatically. As you can see, it weighs 115 megabytes and is not heavy, which is very good for using'
+
+[07:17] [scene:talk]
+VISUAL: 
+AUDIO: 'video memory resources. When the download is complete, go to the root folder of your ComfyUI, find the “models” folder, and inside it, the “loras” folder. After that, copy'
+
+[07:31] [scene:talk]
+VISUAL: 
+AUDIO: 'this Minimax LoRA here. As you can see, I have a subfolder for Minimax LoRA, and here is the new model we need for the face replacement. When everything is ready, don\'t forget to also update your ComfyUI'
+
+[07:43] [scene:talk]
+VISUAL: 
+AUDIO: 'using this update button. Then restart ComfyUI and everything should work. Another important point before the optimization node: if you can\'t find all'
+
+[07:55] [scene:talk]
+VISUAL: 
+AUDIO: 'these nodes, especially for SLA attention, you just need to go to the manager, click " install missing custom nodes" , and it will find what is missing. When the list appears,'
+
+[08:08] [scene:talk]
+VISUAL: 
+AUDIO: 'be sure to click " install" and it will automatically install everything. Okay, that\'s all for this video tutorial. As you can see , this Lora isn\'t very heavy, and it\'s quite effective compared to the character replacement disguise'
+
+[08:20] [scene:talk]
+VISUAL: 
+AUDIO: 'we looked at. It allows you to replace a character in any video without crashing your ComfyUI. The main advantage is that it gives very good'
+
+[08:33] [scene:talk]
+VISUAL: 
+AUDIO: 'character stability even when upscaling. However, the main drawback of this workflow is that I tried to increase the video length to 6 or even 7 seconds, but I couldn\'t do it'
+
+[08:45] [scene:talk]
+VISUAL: 
+AUDIO: 'with my RTX 3060 with 6 GB of video memory. Maybe this will work for users with more powerful GPUs. So, if you can run tests with longer video lengths, be sure to let me know in'
+
+[08:57] [scene:talk]
+VISUAL: 
+AUDIO: 'the comments below. Otherwise, I will try to create a new custom workflow for you to increase the video length, like we did with text-based video generation in my'
+
+[09:09] [scene:talk]
+VISUAL: 
+AUDIO: 'previous tutorial. Then we managed to achieve the generation of a 40- second video with good stability . So I will try to find a way and share it with you if I succeed. Okay, thanks for watching'
+
+[09:21] [scene:talk]
+VISUAL: 
+AUDIO: 'this tutorial. If you enjoyed this video, please hit the like button, subscribe to my channel, leave a comment below, and don\'t forget to become a patron on my Patreon page where you can get early access to my'
+
+[09:33] [scene:talk]
+VISUAL: 
+AUDIO: 'workflows. And if you don\'t have access to Patreon, become a YouTube Premium subscriber, where you\'ll also get access to my video tutorials and workflows. So , see you next time.'
+
+[09:45] [scene:talk]
+VISUAL: 
+AUDIO: 'Thank you.'
