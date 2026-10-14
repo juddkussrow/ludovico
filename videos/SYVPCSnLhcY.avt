@@ -1,0 +1,72 @@
+AGENTIC-VT 1.0
+
+[metadata]
+title: AI No Longer Needs Backpropagation #ai #machinelearning #datascience
+channel: @octopusinc_
+duration: 02:56
+source: https://www.youtube.com/watch?v=SYVPCSnLhcY
+upload_date: 20261010
+transcript_source: captions+frames
+route: visual
+
+---
+
+[00:00] [scene:intro]
+VISUAL: The video title "Backpropagation" with OpenAI, Google, and Databricks logos. A paper titled "Dust: Pretraining Transformers Without Backpropagation" by Q Labs Research.
+AUDIO: 'Every AI model you\'ve ever used was trained with the same algorithm called backpropagation, which was popularized all the way back in 1986. But a team at Q Labs just pre-trained a transformer without it, and in some of their tests, their method actually beat'
+
+[00:13] [scene:ui]
+VISUAL: An animation showing words "The cat sat on the" as input and "hat", "mat" as potential outputs.
+AUDIO: 'backpropagation. Let me explain how they did it. So, when you train a neural network, you run data forward through a model and measure how wrong the output is, which is called the loss. Then, you need to figure out which way to adjust each of the model\'s weights so the loss'
+
+[00:25] [scene:ui]
+VISUAL: The animation now includes "W1, W2, W3, W4" representing weights and a "loss" bar, with text "gradient = which way to nudge each W". The animation shows arrows indicating weight adjustments and text "chain rule ∂loss / ∂w".
+AUDIO: 'goes down, and that direction is called the gradient. Backpropagation finds the gradient by running a second pass backwards through every layer using the chain rule from calculus to work out exactly how much each weight contributed'
+
+[00:37] [scene:talk]
+VISUAL: 
+AUDIO: 'to the error. It\'s precise and efficient, but it comes with a big requirement. Every single piece of your model has to be differentiable, and that constraint has shaped pretty much every architecture, optimizer, and GPU we use today. The alternative has always been'
+
+[00:50] [scene:ui]
+VISUAL: An animation showing multiple sets of weights being adjusted. An animation showing "Evolution strategies" with different weight adjustments.
+AUDIO: 'search. Instead of calculating the gradient, you just guess. You nudge the weights randomly, run the model, and check whether the loss went up or down. If you do that across a big population of random nudges, the good directions start to add up. These are called'
+
+[01:03] [scene:ui]
+VISUAL: A text snippet from the paper explaining Dust perturbs activations.
+AUDIO: 'evolution strategies, and the problem is that they\'re painfully slow because every guess needs its own copy of the weights and its own forward pass. Q Labs\' method is called Dust, and it\'s a trick to stop nudging the weights and nudge the activations instead. It adds a'
+
+[01:16] [scene:ui]
+VISUAL: An animation showing noise being added to each layer's output per token.
+AUDIO: 'tiny bit of random noise to the output of each layer independently every single token and then checks how the loss changed at each token. So, one sequence of 2,048 tokens becomes 2,048 separate experiments running in parallel inside a'
+
+[01:29] [scene:ui]
+VISUAL: An animation showing noise applied to tokens and weight adjustments.
+AUDIO: 'single forward pass. The researchers called this a virtual population. The noise that lowered the loss gets rewarded, everything gets averaged out, and you end up with an estimate of the gradient at each layer. From there, the'
+
+[01:41] [scene:ui]
+VISUAL: A comparison chart: "Backprop" uses "calculus" and "the chain rule", "Dust" uses "trial and error" and "noise + loss checks", both leading to "same weight update".
+AUDIO: 'weight update is computed exactly the way backpropagation does it. The only difference is that the gradient comes from trial and error instead of from calculus. And the results are quite surprising. They tested it on small GPT-style models, and on the shorter'
+
+[01:53] [scene:ui]
+VISUAL: A graph showing "Short run 1M tokens" where Dust (blue line) achieves lower loss than backprop (dashed line) with more guesses per step. A display showing "Dust" with "64 guesses" and "loss 5.397".
+AUDIO: 'training runs, Dust actually ended up with a smarter model than backpropagation did. On the longer runs, it didn\'t quite catch up, but the more guesses they gave, the closer it got. They also compared it to the best'
+
+[02:05] [scene:ui]
+VISUAL: A bar chart comparing "2M params" (small bar) with "243M params" (large bar), showing "loss 5.171".
+AUDIO: 'existing guessing method called Egg Roll, and the difference was huge. Even when Egg Roll was allowed 256 times more guesses, it still couldn\'t match Dust. And bigger models actually got better at learning this way, which is the opposite of what everyone expected. Now, there is'
+
+[02:18] [scene:ui]
+VISUAL: A text snippet from the paper stating Dust needs more compute efficiency. An animation showing four blank rectangles.
+AUDIO: 'a big catch though. Dust needs a lot more compute than backpropagation, and the authors say outright that it has to get orders of magnitude more efficient before it\'s practical. The largest model they tested was only 243 million'
+
+[02:30] [scene:ui]
+VISUAL: An animation showing four blank rectangles.
+AUDIO: 'parameters, but the long-term idea is really interesting because if you don\'t need a backward pass, your model doesn\'t need to be differentiable at all. That opens the door to architectures that backpropagation struggle with, like models that call external programs'
+
+[02:42] [scene:outro]
+VISUAL: The presenter points to the side.
+AUDIO: 'mid-computation or loop over themselves many times. The code is already on GitHub if you want to dig deeper into it, and if you want to stay up-to-date with the latest in AI research, be sure to subscribe to the Better Stack'
+
+[02:54] [scene:talk]
+VISUAL: 
+AUDIO: 'channel.'

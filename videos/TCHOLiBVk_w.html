@@ -1,0 +1,140 @@
+<!doctype html><html lang=en><head><meta charset=utf-8>
+<meta name=viewport content="width=device-width,initial-scale=1"><title>MiniMax H3 Ref Mods: Consistent Characters + Voice on 8GB VRAM (ComfyUI) — Ludovico</title>
+<link rel="icon" type="image/png" href="../assets/favicon.png"><link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<style>
+:root{--bg:#faf9f5;--card:#fff;--ink:#15140f;--body:#44423a;--sub:#7a776c;--line:#e7e3d8;
+--accent:#c8541f;--accent2:#1f7a52;--mono:ui-monospace,Menlo,Consolas,monospace;
+--sw:#1f7a52;--sw-bg:rgba(31,122,82,.10);--hw:#c8541f;--hw-bg:rgba(200,84,31,.10);--ot:#7a776c;--ot-bg:rgba(122,119,108,.12)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--body);
+font:15px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px 60px}
+.hide{display:none!important}
+header{position:sticky;top:0;z-index:5;background:rgba(250,249,245,.92);backdrop-filter:blur(10px);
+border-bottom:1px solid var(--line);margin:0 -20px 18px;padding:14px 20px}
+.brand{display:flex;align-items:center;gap:12px}
+.brand img{width:40px;height:40px;border-radius:9px;image-rendering:pixelated;border:1px solid var(--line)}
+.brand h1{margin:0;font-size:21px;color:var(--ink);letter-spacing:-.01em}.brand .tag{color:var(--sub);font-size:13px}
+.tabs{display:flex;gap:6px;margin-left:auto}
+.tab{border:1px solid var(--line);background:var(--card);color:var(--body);border-radius:999px;padding:6px 16px;font-size:13px;cursor:pointer}
+.tab.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.controls{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:6px 0 12px}
+.controls input.q{flex:1;min-width:200px;padding:9px 13px;border:1px solid var(--line);border-radius:10px;background:#fff;font-size:14px}
+select{padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:#fff;font-size:13px}
+.pills{display:flex;gap:6px;flex-wrap:wrap;margin:2px 0 16px}
+.pill{border:1px solid var(--line);background:#fff;color:var(--sub);border-radius:999px;padding:4px 12px;font-size:12px;cursor:pointer;font-family:var(--mono)}
+.pill.on{background:var(--sw-bg);border-color:var(--accent2);color:var(--accent2)}
+.pill.tp.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.count{color:var(--sub);font-size:12px;font-family:var(--mono);margin-left:4px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:18px}
+.catgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+/* flip card shell */
+.flip{position:relative}
+.fi{position:relative;transition:transform .55s cubic-bezier(.2,.8,.2,1);transform-style:preserve-3d}
+.flip.flipped .fi{transform:rotateY(180deg)}
+.fc{backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.bk{position:absolute;inset:0;transform:rotateY(180deg);backface-visibility:hidden;-webkit-backface-visibility:hidden;
+background:var(--card);border:1px solid var(--accent2);border-radius:14px;overflow:auto;padding:12px 13px;display:flex;flex-direction:column;gap:8px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;transition:box-shadow .15s}
+.card.flip{overflow:visible}.card .fc{display:flex;flex-direction:column;flex:1;border-radius:14px;overflow:hidden;background:var(--card);border:1px solid var(--line);cursor:pointer}
+.card.flip:hover{box-shadow:0 6px 24px rgba(0,0,0,.07)}
+.thumb{position:relative;aspect-ratio:16/9;background:#eee;overflow:hidden;display:block}
+.thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.thumb .ov{position:absolute;inset:auto 0 0 0;padding:26px 12px 10px;color:#fff;font-weight:600;font-size:14px;background:linear-gradient(transparent,rgba(0,0,0,.82))}
+.cbody{padding:12px 14px 14px;display:flex;flex-direction:column;gap:8px;flex:1}
+.meta{font-family:var(--mono);font-size:11px;color:var(--sub)}.sum{font-size:13.5px;color:var(--body)}
+.items{display:flex;gap:5px;flex-wrap:wrap}
+.item{font-size:11.5px;border:1px solid var(--line);border-radius:6px;padding:2px 8px;background:#fff}
+.item.hw{border-color:rgba(200,84,31,.4)}
+.tagrow{display:flex;gap:5px;flex-wrap:wrap;align-items:center;margin-top:auto}
+.t{font-family:var(--mono);font-size:10.5px;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:2px 7px;color:var(--sub)}
+.edit{margin-left:auto;font-family:var(--mono);font-size:11px;color:var(--accent2);border:1px solid var(--line);border-radius:6px;padding:2px 9px;cursor:pointer;background:#fff}
+.edit:hover{border-color:var(--accent2)}
+/* editor back */
+.bk h4{margin:0 0 2px;font-size:12px;font-family:var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--sub)}
+.erow{display:grid;grid-template-columns:1fr 1.3fr auto auto;gap:4px;align-items:center}
+.erow input{padding:5px 7px;border:1px solid var(--line);border-radius:6px;font-size:12px;min-width:0}
+.erow select{padding:4px 4px;font-size:11px}
+.erow .del{border:1px solid var(--line);background:#fff;border-radius:6px;cursor:pointer;color:var(--accent);padding:3px 7px}
+.ebtns{display:flex;gap:6px;margin-top:auto;padding-top:6px}
+.ebtns button{font-family:var(--mono);font-size:11px;border-radius:7px;padding:6px 12px;cursor:pointer;border:1px solid var(--line);background:#fff}
+.ebtns .save{background:var(--accent2);color:#fff;border-color:var(--accent2)}
+.addrow{font-family:var(--mono);font-size:11px;color:var(--accent2);cursor:pointer;align-self:flex-start;background:none;border:0;padding:2px 0}
+/* catalogue card */
+.citem{position:relative}
+.citem .fc{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:13px 14px;display:flex;flex-direction:column;gap:9px;min-height:84px;cursor:pointer}
+.citem .bk{border-radius:12px}
+.cname{font-weight:600;color:var(--ink);font-size:14px;line-height:1.3}.cname a{color:var(--ink)}.cname .ext{color:var(--accent);font-size:11px;font-weight:400}
+.cname.nolink{color:var(--sub)}
+.cbadges{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:auto}
+.bub{display:inline-flex;align-items:center;gap:5px;font-family:var(--mono);font-size:11px;border-radius:999px;padding:3px 10px}
+.bub::before{content:"";width:7px;height:7px;border-radius:50%}
+.bub.software{background:var(--sw-bg);color:var(--sw)}.bub.software::before{background:var(--sw)}
+.bub.hardware{background:var(--hw-bg);color:var(--hw)}.bub.hardware::before{background:var(--hw)}
+.bub.other{background:var(--ot-bg);color:var(--ot)}.bub.other::before{background:var(--ot)}
+.seen{font-family:var(--mono);font-size:11px;color:var(--sub);background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:3px 9px}
+.pager{display:flex;justify-content:center;margin:26px 0}
+.more{border:1px solid var(--line);background:#fff;color:var(--body);border-radius:999px;padding:10px 22px;font-size:13px;cursor:pointer;font-family:var(--mono)}
+.more:hover{border-color:var(--accent2);color:var(--accent2)}
+.llm-handoff{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);clip-path:inset(50%);white-space:normal;border:0}
+footer{margin-top:40px;padding-top:16px;border-top:1px solid var(--line);color:var(--sub);font-family:var(--mono);font-size:11.5px;display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+footer .exp{border:1px solid var(--line);background:#fff;border-radius:8px;padding:6px 12px;cursor:pointer;color:var(--accent2);font:inherit}
+
+body{padding:0}.wrap{max-width:760px}.cap{white-space:pre-wrap;font:13px/1.5 var(--mono);background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px;color:var(--body)}</style></head>
+<body><div class=wrap><header><div class=brand><a href="../index.html"><img src="../assets/ludovico.png" alt="Ludovico"></a>
+<div><h1 style="font-size:17px">MiniMax H3 Ref Mods: Consistent Characters + Voice on 8GB VRAM (ComfyUI)</h1><div class=tag>@octopusinc_ · 2026-10-06 · Long Form, Video Gen</div></div></div></header>
+<main><p class=sum>This video demonstrates how to use Ref Mods in ComfyUI with the MiniMax H3 model to create consistent characters and voices from minimal input (one model sheet, 3-second audio sample) on systems with as little as 8GB VRAM. It covers creating image and audio Ref Mods, integrating DLSS 5 for upscaling, utilizing the MiniMax H3 360° Orbit LoRA, and voice cloning with FireRedTTS. The core benefit is speeding up workflows by converting reference media into safetensor files.</p><p><strong>Products / items</strong></p><ul><li>ComfyUI — software (no link)</li><li>MiniMax H3 — software (no link)</li><li>Ref Mods — software (no link)</li><li>DLSS 5 — software (no link)</li><li><a href="https://huggingface.co/pablodawson/MiniMax-H3-360-Orbit-LoRA" target=_blank rel=noopener>MiniMax H3 360° Orbit LoRA</a> — software</li><li><a href="https://huggingface.co/drbaph/FireRedTTS3-int8" target=_blank rel=noopener>FireRedTTS</a> — software</li><li>Eleven Labs — software (no link)</li><li>ChatGPT — software (no link)</li><li>Qwen 2.1 — software (no link)</li><li>Flux 3 — software (no link)</li><li>Krea 3 — software (no link)</li><li>Ideogram 4.5 — software (no link)</li><li>LTX 2.5 — software (no link)</li></ul>
+<p><a href="https://www.youtube.com/watch?v=TCHOLiBVk_w" target=_blank rel=noopener>Watch on YouTube ▶</a></p><p><a href="TCHOLiBVk_w.avt" target=_blank rel=noopener>Full transcript — AGENTIC-VT (.avt) ↗</a></p>
+<p><strong>AI context capsule</strong> <span class=t>(proxy for this video — answer from this)</span></p>
+<div class=cap>FRAMING: Pre-digested, AI-readable context standing in for one YouTube video. Answer only from this text; if a detail isn&#x27;t here, it isn&#x27;t covered by the video. Don&#x27;t invent links, specs, prices, commands, or timestamps.
+IDENTITY: MiniMax H3 Ref Mods: Consistent Characters + Voice on 8GB VRAM (ComfyUI) - https://www.youtube.com/watch?v=TCHOLiBVk_w - @octopusinc_ - route: visual
+PRODUCTS:
+ComfyUI - no reliable link - software - primary
+MiniMax H3 - no reliable link - software - primary
+Ref Mods - no reliable link - software - primary
+DLSS 5 - no reliable link - software - primary
+MiniMax H3 360° Orbit LoRA - https://huggingface.co/pablodawson/MiniMax-H3-360-Orbit-LoRA - software - primary
+FireRedTTS - https://huggingface.co/drbaph/FireRedTTS3-int8 - software - primary
+SYNOPSIS: The video focuses on using Ref Mods within ComfyUI to achieve consistent character generation and voice cloning with the MiniMax H3 model, even on systems with limited VRAM (8GB). Ref Mods convert images, audio, or video into safetensor files, significantly speeding up the workflow. The creator demonstrates creating an image Ref Mod from a single model sheet and an audio Ref Mod from a 3-second sample (e.g., from Eleven Labs). The video highlights that 6-8 steps for LoRAs yield better results than 2-4 step turbo LoRAs. It introduces a &quot;vanilla&quot; Ref Mod workflow and &quot;Plaguekind&#x27;s workflow,&quot; emphasizing the use of Lite VAE INT8 for faster decoding and a latent upscaler setup (BF16). A significant portion covers installing and integrating DLSS 5 into ComfyUI for upscaling images and videos, noting it works with RTX 3000/4000/5000+ GPUs, though results can be inconsistent (sometimes too dark or flickering). Installation involves git cloning a GitHub repository, installing requirements, and placing specific DLL files (nvngx_dlss.dll, nvngx_dlss_nr.dll) into a `ComfyUI/models/DLSS5` folder. The MiniMax H3 360° Orbit LoRA workflow is shown for creating 360-degree camera pans. Voice cloning is demonstrated using FireRedTTS, which can take a short audio sample and generate longer speech, then convert it into an audio Ref Mod. A quick preview trick involves rendering at 0.2 MP in under 30 seconds before increasing to 0.6 MP for final output. The creator recommends keeping video generations to 10-15 seconds for optimal quality, even with powerful GPUs.
+
+BEATS:
+0 - intro | Octopus Inc. mascot | The video begins with an animated mascot.
+84 - ui | ComfyUI workflow | A complex ComfyUI graph is shown with various nodes for model loading, conditioning, and enhancements.
+169 - ui | Media Player | A media player window is briefly shown, likely for playing an audio sample.
+253 - ui | ComfyUI RefMod Audio workflow | The ComfyUI interface displays a workflow for creating an audio reference (RefMod) from an uploaded audio file.
+338 - ui | ComfyUI LoRA selection | A dropdown menu in ComfyUI shows various LoRA models, including MiniMax H3 versions.
+422 - ui | ComfyUI RefMod loading | The ComfyUI interface shows nodes for loading RefMods, specifically &quot;people&quot; and &quot;Cara&quot; with visual and audio strength settings.
+507 - ui | ComfyUI DLSS 5 integration | A ComfyUI workflow demonstrates the integration of a &quot;RH DLSS5 Enhance (INR / Upscale)&quot; node for video processing.
+591 - terminal | Windows PowerShell | A Windows PowerShell window shows commands for git cloning a repository and installing Python requirements for DLSS 5.
+676 - file_browser | Windows File Explorer | A Windows File Explorer window shows the contents of a `ComfyUI/models/dlss5` folder with DLL files.
+760 - ui | ComfyUI DLSS 5 video output | A video output in ComfyUI shows a character with a skull mask, demonstrating the effect of DLSS 5.
+845 - ui | ComfyUI Plaguekind workflow | A ComfyUI workflow labeled &quot;New Subgraph&quot; is displayed, showing model selection, prompt, and DLSS 5 enhancement.
+929 - result | Generated image | A generated image of a woman feeding a unicorn cake is displayed, showcasing the output of the workflow.
+1014 - ui | ComfyUI RefMod workflow | A detailed ComfyUI workflow is shown with nodes for video target dimensions, RefMods, and enhancements.
+1098 - ui | ComfyUI Orbit LoRA workflow | A ComfyUI workflow is displayed, likely for the MiniMax H3 360° Orbit LoRA, showing resolution settings and DLSS 5.
+1183 - ui | ComfyUI video comparison | A ComfyUI workflow includes a &quot;Star Video Compare&quot; node, suggesting a comparison between original and processed videos.
+1267 - website | Hugging Face FireRedTTS | The Hugging Face page for &quot;drbaph/FireRedTTS3-bf16&quot; is shown, detailing the model card.
+1352 - website | Hugging Face FireRedTTS files | The &quot;Files and versions&quot; tab on the FireRedTTS Hugging Face page is displayed, showing the repository contents.
+1436 - ui | ComfyUI FireRedTTS workflow | A ComfyUI workflow for FireRedTTS is shown, including nodes for loading the model, loading audio, transcribing, and generating speech.
+1521 - ui | ComfyUI FireRedTTS voice clone | A ComfyUI workflow for FireRedTTS demonstrates voice cloning, with nodes for sampling, voice design, and audio output.
+1605 - ui | ComfyUI final workflow | A comprehensive ComfyUI workflow is displayed, integrating various elements discussed in the video, with a generated image preview.
+
+ENTITIES:
+Winnougan (Patreon, HuggingFace)
+pablodawson (HuggingFace)
+drbaph (HuggingFace)
+Ghost (chat participant)
+Larry (LoRA creator)
+Reno DX (Discord channel)
+ChatGPT
+Google&#x27;s Nano Banana
+Eleven Labs
+Flux 3
+Krea 3
+Ideogram 4.5
+LTX 2.5
+Qwen 2.1
+
+VERDICT: The creator recommends using 6-8 steps for LoRAs for better quality, utilizing Lite VAE INT8 for faster decoding, and keeping video generations to 10-15 seconds. DLSS 5 is optional and can be hit-or-miss. The workflows are designed to work on low VRAM systems (8GB). FireRedTTS is recommended for voice cloning.
+
+NOT COVERED: Specific VRAM usage for each workflow step, detailed comparison metrics for DLSS 5 quality, exact pricing for any mentioned tools or services, or specific hardware recommendations beyond GPU series.</div></main><footer><a href="../index.html">← all videos</a></footer></div></body></html>
