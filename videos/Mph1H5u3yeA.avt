@@ -1,0 +1,132 @@
+AGENTIC-VT 1.0
+
+[metadata]
+title: Why I’m Switching From Python to Docker Agent for AI Agents
+channel: @octopusinc_
+duration: 06:24
+source: https://www.youtube.com/watch?v=Mph1H5u3yeA
+upload_date: 20261010
+transcript_source: captions+frames
+route: visual
+
+---
+
+[00:00] [scene:talk]
+VISUAL: 
+AUDIO: 'This is GPT-6 Luna and Claude Haiku 5.5 playing Battleship and Haiku just won the battle by a single ship. Each model runs as its own AI agent in its own process and they talk to each other over'
+
+[00:12] [scene:talk]
+VISUAL: 
+AUDIO: 'a protocol called A2A. I didn\'t write any framework code to set this up. These are just YAML files and a new tool from Docker called Docker Agent. In this video, I\'ll explain what Docker Agent'
+
+[00:24] [scene:talk]
+VISUAL: 
+AUDIO: 'is, how it works, and why it\'s worth exploring. And then I\'ll launch an agent from scratch, connect two agents for a real debugging task, and then finish up with a full Battleship match. It\'s going'
+
+[00:36] [scene:talk]
+VISUAL: 
+AUDIO: 'to be a lot of fun, so let\'s dive into it. So, Docker Agent is an open-source tool from Docker for building and running AI'
+
+[00:48] [scene:talk]
+VISUAL: 
+AUDIO: 'agents. Docker describes it as being to AI agent what Docker run is for containers. You describe an agent in a YAML file with the model it uses, its instructions, and the tools it\'s allowed'
+
+[01:01] [scene:talk]
+VISUAL: 
+AUDIO: 'to use. And then you run it with one command. And Docker Agent handles the agent loop for you. It calls the model, runs the tools, feeds the results back, and repeats until the job is done. So,'
+
+[01:13] [scene:talk]
+VISUAL: 
+AUDIO: 'this is an example of a complete agent. The model line can point at OpenAI, Anthropic, Gemini, Open Router, or a local model through a Docker model runner. You can also give it some tools,'
+
+[01:25] [scene:talk]
+VISUAL: 
+AUDIO: 'which come from the tool sets section, which covers built-in like file access and shell commands, and any MCP server you want to hook up. And an agent can also have sub-agents, so one coordinator'
+
+[01:37] [scene:talk]
+VISUAL: 
+AUDIO: 'can hand work off to specialists. Docker\'s own docs actually have a good comparison here. On the left is the Python code you\'d normally write to make a model call tools in a loop, and on the'
+
+[01:49] [scene:talk]
+VISUAL: 
+AUDIO: 'right is the same agent written for Docker Agent. And look how much cleaner it is on the right side. And there are also three big things that are really cool about Docker agent. The first is'
+
+[02:01] [scene:talk]
+VISUAL: 
+AUDIO: 'that agents become configuration. You can version them, review them in pull requests, and swap the model by just changing one line. The second is distribution. You can push an agent to Docker Hub or any other OCI registry,'
+
+[02:15] [scene:talk]
+VISUAL: 
+AUDIO: 'and anyone can run it with Docker agent run and the image name, the same way you share a container. And third is that agents can run as services. With one command, an agent becomes an HTTP API,'
+
+[02:28] [scene:talk]
+VISUAL: 
+AUDIO: 'an MCP server, or an A2A server that other agents can call. That third one we\'re actually going to see in action later in this video. And if you\'re on Docker Desktop 4.63 or newer, Docker'
+
+[02:40] [scene:talk]
+VISUAL: 
+AUDIO: 'agent is already installed by default. But otherwise, you can install it with Homebrew and symlink it into Docker CLI plugins folder, so it runs as Docker'
+
+[02:52] [scene:talk]
+VISUAL: 
+AUDIO: 'agent. And here\'s the smallest agent you can write with a model, a description, and an instruction. And I just have to run Docker agent run agent.yaml, and I get a terminal UI where I can talk to'
+
+[03:04] [scene:talk]
+VISUAL: 
+AUDIO: 'it. And here\'s a more realistic example. So, imagine checkout is down and you\'re on call. I have two agents in this file, and the first one is a log analyst, and it\'s the only agent that can read the'
+
+[03:18] [scene:talk]
+VISUAL: 
+AUDIO: 'logs, and it has a read-only file tool locked to the logs folder. And the second one is an on-call assistant, and it has no file access at all. The only thing it knows is the analyst\'s URL. In'
+
+[03:30] [scene:talk]
+VISUAL: 
+AUDIO: 'a real company, the platform team would own the log analyst and run it next to logs. Any other team\'s agent could ask it questions without ever getting access to the logs themselves. So, in the first'
+
+[03:43] [scene:talk]
+VISUAL: 
+AUDIO: 'terminal, I run Docker agent serve A2A, pick the log analyst with the agent flag, and put it on port 8080. In the second terminal, I run the on-call assistant and ask why checkout has been'
+
+[03:56] [scene:talk]
+VISUAL: 
+AUDIO: 'throwing 500 since around 2:00 p.m. And you can see that the question arrive at the analyst. It goes through the app logs and the deploy history and then sends back its findings and the on-call'
+
+[04:08] [scene:talk]
+VISUAL: 
+AUDIO: 'agent turns them into an incident summary. Now, let\'s do something more fun with the same pattern. For Battleship, I have three agents. The two players, blue and red, and each served'
+
+[04:20] [scene:talk]
+VISUAL: 
+AUDIO: 'over A2A on their own port. And the third agent is a referee that runs the match and I used Kimik3 for it, so neither players\' model is judging its own game. The board runs on a local server. The players listen to ports 8080'
+
+[04:33] [scene:talk]
+VISUAL: 
+AUDIO: 'and 8081. And then I start the referee. And every turn, a player gets its view of the enemy waters, picks a square, and just for fun adds a line of trash talk.'
+
+[04:45] [scene:talk]
+VISUAL: 
+AUDIO: 'And as you can see here, Haiku gets off on a strong start. It finds the carrier early and works straight down the line until it sinks it. But Luna comes back hard and by the end game, both players'
+
+[04:57] [scene:talk]
+VISUAL: 
+AUDIO: 'are down to their last ship. But in the end, Haiku finds the last submarine in row H and wins in 34 shots with 50% accuracy. Luna had sunk all but one of Haiku\'s ships at that point, so it was'
+
+[05:11] [scene:talk]
+VISUAL: 
+AUDIO: 'very, very close. But this is just a simple game, so I wouldn\'t call it a benchmark. But both models clearly played better than random and Haiku just happened to come out as the winner in the end. So there you have it, folks.'
+
+[05:23] [scene:talk]
+VISUAL: 
+AUDIO: 'That is Docker agent in a nutshell. So you can write agents in YAML, run them with one command, share them through a registry, and connect them over A2A with nothing more than a URL. I usually see'
+
+[05:35] [scene:talk]
+VISUAL: 
+AUDIO: 'these code examples on Hugging Face where you have to write so much Python boilerplate code. So I\'m super happy that Docker has made this tool that really simplifies the whole process. So, I\'m probably going to be using this very'
+
+[05:48] [scene:talk]
+VISUAL: 
+AUDIO: 'often in the future. But, what do you guys think? Have you tried Docker Agent? And what has been your experience? Let us know in the comments section down below. And folks, if you like these types of technical breakdowns, please'
+
+[06:00] [scene:talk]
+VISUAL: 
+AUDIO: 'let me know by smashing that like button underneath the video. And also, don\'t forget to subscribe to our channel. This has been Andrus from Better Stack, and I will see you in the next videos.'
