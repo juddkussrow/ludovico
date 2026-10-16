@@ -1,0 +1,236 @@
+AGENTIC-VT 1.0
+
+[metadata]
+title: Building a Brain Computer Interface From Scratch
+channel: @octopusinc_
+duration: 11:37
+source: https://www.youtube.com/watch?v=vKFUjyqtP54
+upload_date: 20260924
+transcript_source: captions+frames
+route: visual
+
+---
+
+[00:00] [scene:talk]
+VISUAL: 
+AUDIO: 'I wanted to know if I could build an EEG headset completely from scratch. Not by one, not just a development board. I mean, the PCB, the electronics, firmware, signal processing, machine learning, everything. And somehow I wanted to do it for less'
+
+[00:12] [scene:talk]
+VISUAL: 
+AUDIO: 'than 300 euros, when the commercial alternatives can cost thousands. There\'s one small problem though. I\'ve never done anything remotely similar. So, how hard could it be? Well, apparently quite hard, because we need to measure'
+
+[00:25] [scene:talk]
+VISUAL: 
+AUDIO: 'electrical signals from the brain that are really tens of microvolts at the scalp. And it has to be done for less than 300 euros. I want to acquire the EEG, process it, and run on device machine learning. And as it turns out, physics and some'
+
+[00:37] [scene:talk]
+VISUAL: 
+AUDIO: 'basic physiology are not nearly so challenging. At the high level though, it\'s actually pretty simple. Place some electrodes, then feed the data to an analog to digital converter, and finally use a microcontroller to process it.'
+
+[00:49] [scene:talk]
+VISUAL: 
+AUDIO: 'Pretty simple, right? At least that\'s what I thought when I started this. The funny part is that I was in the middle of my first year of biomedical engineering when I started this. So, I didn\'t exactly have much experience designing biomedical devices. To'
+
+[01:01] [scene:talk]
+VISUAL: 
+AUDIO: 'understand the challenges, probably easiest to start with something you probably already have at home. A multimeter. A multimeter just measures the potential difference between two points. Our EEG headset does something really similar, except we\'re trying to measure tiny differences in potential'
+
+[01:14] [scene:talk]
+VISUAL: 
+AUDIO: 'produced by neural populations after they have propagated to the brain, skull, and scalp. And those differences are tiny. Scalp EEG signals are typically on the order of tens of microvolts. So, we\'re trying to measure something that\'s tens or thousands of'
+
+[01:27] [scene:talk]
+VISUAL: 
+AUDIO: 'times smaller than the battery your multimeter was made to measure. And suddenly our multimeter analogy starts to fall apart, because the problem isn\'t having enough numerical resolution. It\'s having a system that can detect these'
+
+[01:39] [scene:talk]
+VISUAL: 
+AUDIO: 'tiny signals without adding more noise than the signals themselves. And that\'s where the ADAS1299 comes in. It\'s an eight-channel 24-bit biopotential analog-to-digital converter designed specifically for applications like EEG.'
+
+[01:51] [scene:talk]
+VISUAL: 
+AUDIO: 'But there\'s an important distinction where the 24-bits doesn\'t automatically mean 24-bits of useful EEG information. What actually matters is the input referred noise of the measurement chain. Because if our system generates more noise than the signal we\'re trying to'
+
+[02:03] [scene:talk]
+VISUAL: 
+AUDIO: 'measure, those extra bits won\'t save us. The world\'s electrically noisy. The light above your desk, your laptop charger, the mains wiring in your walls, even your own muscles. Imagine trying to hear a whisper in a packed stadium while'
+
+[02:16] [scene:talk]
+VISUAL: 
+AUDIO: 'jet engines are taking off overhead. That\'s roughly the signal-to-noise ratio problem we\'re dealing with. Clinical EEG systems solve this with heavy shielding and copper lined rooms. Since we don\'t have that budget, let\'s'
+
+[02:28] [scene:talk]
+VISUAL: 
+AUDIO: 'look at two solutions. The first line of defense is differential measurement. Instead of asking, "What is the voltage at this electrode?" we ask, "What\'s the difference between these two electrodes?" The idea here is that noise hits both electrodes in the same way.'
+
+[02:40] [scene:talk]
+VISUAL: 
+AUDIO: 'So, the differential measurement can reject much of it as common mode interference. But, we can go one step further. If we\'re measuring the common mode voltage of the body anyway, why not actively reduce it? Think about the active noise canceling in your'
+
+[02:52] [scene:talk]
+VISUAL: 
+AUDIO: 'headphones. That\'s the idea behind the ADS1299 by Texas Instruments. For both the common reference and the bias drive, we place an ear clip on each earlobe. We do this as they are electrically quiet relative to the skull. But, there\'s a second problem we can\'t forget when'
+
+[03:05] [scene:talk]
+VISUAL: 
+AUDIO: 'we\'re putting all of these electronics on someone\'s head. Safety. We don\'t want to fry someone wearing it. The headset itself is powered from a LiPo battery, rather than directly from mains power. And whenever it\'s connected to my PC during development, there\'s a dedicated'
+
+[03:17] [scene:talk]
+VISUAL: 
+AUDIO: 'galvanic isolator so that the computer isn\'t providing a conductive path back to my body. Now, we know what the electrodes have to accomplish. Time to actually build them. Whenever you start designing something, you always start in the same way.'
+
+[03:29] [scene:talk]
+VISUAL: 
+AUDIO: 'Reading data sheets. And I mean it, many data sheets. For each part, you have to choose between many different chips that barely differ from each other. And once you\'ve made your mind up, guess what? More reading. But, this time you scrutinize the data'
+
+[03:42] [scene:talk]
+VISUAL: 
+AUDIO: 'sheet of the component you\'ve chosen to actually learn how to use it. How to connect it, what other components it needs, supply high the list goes on. And that takes us to the next step, making the schematic. &gt;&gt; Here you have to draw a diagram that'
+
+[03:55] [scene:talk]
+VISUAL: 
+AUDIO: 'represents the connections between the different pins from each of your components. And once you\'re happy with your schematic and have not messed up, which spoiler alert, I did, you can finally move to the last step, the layout. And if you enjoy solving jigsaw'
+
+[04:07] [scene:talk]
+VISUAL: 
+AUDIO: 'puzzles, you\'re going to love this. You have to take these messy flatlines into a nice looking PCB like the ones you\'re used to seeing. &gt;&gt; Unfortunately, it\'s not as simple as joining the lines wherever you see fit. &gt;&gt; The first problem is that we\'re trying'
+
+[04:19] [scene:talk]
+VISUAL: 
+AUDIO: 'to measure signals in the microvolt range while placing a Wi-Fi enabled microcontroller in the same board. A tiny amount of coupling from the digital to the analog could potentially become larger than the signal we\'re trying to measure. So, we want to keep those'
+
+[04:32] [scene:talk]
+VISUAL: 
+AUDIO: 'sections as far apart from each other as possible. Moreover, having four layers is extremely handy here, as we can dedicate one layer to a single ground plane. This provides a nice low impedance path for the return currents, reducing the loop area, and in turn'
+
+[04:44] [scene:talk]
+VISUAL: 
+AUDIO: 'reducing the amount of coupling. And after weeks of schematic routing and fighting with traces, the boards were ordered. And honestly, this was one of the best moments of the project. This thing had gone from an idea in my CAD'
+
+[04:56] [scene:talk]
+VISUAL: 
+AUDIO: 'software to an actual piece of hardware I could hold. We now have a PCB that can supply all our components, take the electrode inputs, and output the measured voltage, as well as actively driving the body to remove any noise, and track the head movements. More on'
+
+[05:09] [scene:talk]
+VISUAL: 
+AUDIO: 'that later. After ensuring the board was properly manufactured with some continuity tests, the moment of truth came. Power. Everything looked good. Plus and minus 2.5 volts for the analog side, and 3.3 volts for the digital.'
+
+[05:22] [scene:talk]
+VISUAL: 
+AUDIO: 'Then, I connected the USB cable to my PC. And watch this 3.3 volt line spike. That was not supposed to happen. Instead of powering the ESP 3.3 volt pin, for'
+
+[05:35] [scene:talk]
+VISUAL: 
+AUDIO: 'some reason I decided to power 3.5 volt pin, which on its own is fine. When it\'s connected to the computer, however, my 3.3 volt line became 5 volts. and suddenly my nice 3.3 volt rail wasn\'t so nice anymore. So, rather'
+
+[05:49] [scene:talk]
+VISUAL: 
+AUDIO: 'than throwing away the board and waiting a couple of weeks for a redesign, a workaround was needed. An inline USB power blocker that cuts the USB 5-volt supply while leaving the communication lines available for debugging. Not'
+
+[06:01] [scene:talk]
+VISUAL: 
+AUDIO: 'exactly the elegant solution I had imagined, but the board was alive. An EEG can have the best electronics in the world, but if the electrodes aren\'t making reliable contact, the headset is next to useless. And humans make this'
+
+[06:13] [scene:talk]
+VISUAL: 
+AUDIO: 'surprisingly difficult. We\'ve got different skull shapes, different amounts of hair, and unfortunately for my signal quality, we move. Hair is particularly annoying because it gets between the electrode and the skin. And even small changes in electrode'
+
+[06:26] [scene:talk]
+VISUAL: 
+AUDIO: 'contact can change the electrical impedance of the measurement. We want the electrode impedance to be as low and stable as possible. To achieve this, many headsets require wet electrodes that require the user to apply gel at the tip. I wasn\'t super excited about'
+
+[06:38] [scene:talk]
+VISUAL: 
+AUDIO: 'messing up my hair, however, so that leaves two options: active electrodes and dry electrodes. Active electrodes place a voltage follower directly in the electrode, typically achieving an output impedance below 1 ohm. Dry electrodes, on the other hand, present conduct'
+
+[06:51] [scene:talk]
+VISUAL: 
+AUDIO: 'impedances in the hundreds of thousands of ohms. They were chosen for this first version to minimize complexity. As in the worst case, we can just apply some gel to get it down to around 10,000 ohms. That said, I\'ve started designing active electrodes for a future version,'
+
+[07:03] [scene:talk]
+VISUAL: 
+AUDIO: 'too, that will also include the much-needed actively shielded cables. The cleaner among you might also have noticed these weird headers coming out of the PCB. They\'re there for a future shield that will add another eight channels. So, we need a headset that can maintain consistent contact without'
+
+[07:16] [scene:talk]
+VISUAL: 
+AUDIO: 'requiring me to glue a bunch of electrodes to my head. Rather than completely reinventing the wheel, I took some extremely heavy inspiration from OpenBCI\'s open-source smartphone headset. Good artists copy, great artists steal, right? The frame is based on the'
+
+[07:29] [scene:talk]
+VISUAL: 
+AUDIO: 'international 10-20 electrode placement system, so each electrode can be positioned according to the region of the brain we\'re trying to measure. But the interesting part is the electrode mechanism. Each electrode is spring-loaded. Instead of the entire frame having to press against my head,'
+
+[07:42] [scene:talk]
+VISUAL: 
+AUDIO: 'each electrode can move independently and maintain contact with the skull. And that solves one problem, but it doesn\'t solve movement. Because even if the electrode stays physically attached to my head, moving it side to side changes the contact it makes. The result, motion'
+
+[07:54] [scene:talk]
+VISUAL: 
+AUDIO: 'artifacts. And how do we know when the electrodes are making good contact? The ADS has a pretty clever way of doing this. It\'s got built-in lead-off detection, which by injecting a tiny current lets it determine when an electrode is making good contact.'
+
+[08:06] [scene:talk]
+VISUAL: 
+AUDIO: 'Furthermore, I added a six-axis IMU to the headset. Now the headset doesn\'t just know what the EEG is doing, but it also knows when the headset itself is moving. The IMU chip itself can run a lightweight decision tree model to'
+
+[08:18] [scene:talk]
+VISUAL: 
+AUDIO: 'identify movement signatures. When motion artifacts are detected, it fires a hardware interrupt to flag contaminated data buffers. There was, however, yet another problem. The cables themselves can generate noise when they move. Specifically on the connector'
+
+[08:31] [scene:talk]
+VISUAL: 
+AUDIO: 'interface. So I didn\'t want to use a generic connector hanging off the side of the headset. Instead, touch-proof connectors were chosen as they\'re commonly used for medical electrodes. They\'re much easier to connect and disconnect than the tiny JST connectors'
+
+[08:43] [scene:talk]
+VISUAL: 
+AUDIO: 'on the main PCB. The other end uses snap connectors to connect electrodes. The problem was that that PCB wasn\'t designed for them. So I made a small breakout board that converts the touch-proof connectors into the JST connections used by the main EEG board.'
+
+[08:55] [scene:talk]
+VISUAL: 
+AUDIO: 'An enclosure was then designed to hold all of the electronics in place and provide a slot to place a switch, access the battery to charge it, and expose the USB ports. &gt;&gt; [music] &gt;&gt; And then I had to figure out how to'
+
+[09:07] [scene:talk]
+VISUAL: 
+AUDIO: 'connect the other end to the electrode. I soldered a short wire between the electrode and snap connector. Then designed these little printed studs, which I melted with a soldering iron to securely hold the terminal against the electrode. So now the signal'
+
+[09:19] [scene:talk]
+VISUAL: 
+AUDIO: 'has a proper path from the skull &gt;&gt; [music] &gt;&gt; through the electrode and snap connector, down the cable, through the breakout board, and finally into the ADS1299. There was just one thing missing. The software needed to talk to it. The'
+
+[09:31] [scene:talk]
+VISUAL: 
+AUDIO: 'ADS is a fairly specialized chip. And unfortunately, there simply wasn\'t any ESPIDF driver that could be used. So before the ESP32 could actually do anything useful with those eight channels, I had to build the software'
+
+[09:43] [scene:talk]
+VISUAL: 
+AUDIO: 'layer that would let it communicate with the chip. That became a project in its own right, writing custom firmware to handle register configuration, double buffering, and direct memory access over SPI so the CPU isn\'t bogged down in transferring raw samples. I\'m saving the'
+
+[09:57] [scene:talk]
+VISUAL: 
+AUDIO: 'full driver deep dive for another video. For now, we just need the hardware to produce data. So we\'ve got a board, we\'ve got a driver, we\'ve got a headset. Now there\'s only one question left. Does any of this actually work? Because if the electronics are already generating'
+
+[10:10] [scene:talk]
+VISUAL: 
+AUDIO: 'too much noise, there\'s no much point putting a brain in the equation. All that\'s left now is to determine the baseline noise. For this, we short the inputs of the ADCs together and measure the signal. Ideally, it should be as close as you as possible. And according to the data sheet, it should be around 1'
+
+[10:23] [scene:talk]
+VISUAL: 
+AUDIO: 'microvolt. And when we run our benchmark, the baseline noise floor drops straight down to sub-microvolt levels, right in line with what we need for scope EEG and exactly what the data sheet stated. This is absolutely massive. It confirms our'
+
+[10:36] [scene:talk]
+VISUAL: 
+AUDIO: 'hardware\'s working as expected and exactly what all of my rant at the start of the video was for. I\'m sorry for boring you with all of that, but we actually needed to make it work. And if we try with actual bio signals, different then shows what it can really'
+
+[10:49] [scene:talk]
+VISUAL: 
+AUDIO: 'do. This is an ECG, EMG, and of course, this incredibly clean EEG. So after months of designing,'
+
+[11:01] [scene:talk]
+VISUAL: 
+AUDIO: 'developing, and debugging, we\'ve got a complete EEG system working for less than 300 euros. Yet we\'re still far from being done. Now that the hardware\'s verified and'
+
+[11:13] [scene:talk]
+VISUAL: 
+AUDIO: 'working, we can shift focus to the software layer. In the next videos, we\'ll look at the custom drivers, data signal processing, and training custom machine learning models. So subscribe if you want to see this thing actually classify brain signals in'
+
+[11:25] [scene:talk]
+VISUAL: 
+AUDIO: 'real time, and like if you enjoyed the video. Everything\'s open source, so if you want to into the project, the link below. Until then, see you in episode two.'
