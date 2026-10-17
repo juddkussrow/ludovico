@@ -1,0 +1,121 @@
+<!doctype html><html lang=en><head><meta charset=utf-8>
+<meta name=viewport content="width=device-width,initial-scale=1"><title>Alexandrie: Free Open Source Markdown Notes App (Notion &amp; Obsidian Alternative) — Ludovico</title>
+<link rel="icon" type="image/png" href="../assets/favicon.png"><link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<style>
+:root{--bg:#faf9f5;--card:#fff;--ink:#15140f;--body:#44423a;--sub:#7a776c;--line:#e7e3d8;
+--accent:#c8541f;--accent2:#1f7a52;--mono:ui-monospace,Menlo,Consolas,monospace;
+--sw:#1f7a52;--sw-bg:rgba(31,122,82,.10);--hw:#c8541f;--hw-bg:rgba(200,84,31,.10);--ot:#7a776c;--ot-bg:rgba(122,119,108,.12)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--body);
+font:15px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px 60px}
+.hide{display:none!important}
+header{position:sticky;top:0;z-index:5;background:rgba(250,249,245,.92);backdrop-filter:blur(10px);
+border-bottom:1px solid var(--line);margin:0 -20px 18px;padding:14px 20px}
+.brand{display:flex;align-items:center;gap:12px}
+.brand img{width:40px;height:40px;border-radius:9px;image-rendering:pixelated;border:1px solid var(--line)}
+.brand h1{margin:0;font-size:21px;color:var(--ink);letter-spacing:-.01em}.brand .tag{color:var(--sub);font-size:13px}
+.tabs{display:flex;gap:6px;margin-left:auto}
+.tab{border:1px solid var(--line);background:var(--card);color:var(--body);border-radius:999px;padding:6px 16px;font-size:13px;cursor:pointer}
+.tab.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.controls{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:6px 0 12px}
+.controls input.q{flex:1;min-width:200px;padding:9px 13px;border:1px solid var(--line);border-radius:10px;background:#fff;font-size:14px}
+select{padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:#fff;font-size:13px}
+.pills{display:flex;gap:6px;flex-wrap:wrap;margin:2px 0 16px}
+.pill{border:1px solid var(--line);background:#fff;color:var(--sub);border-radius:999px;padding:4px 12px;font-size:12px;cursor:pointer;font-family:var(--mono)}
+.pill.on{background:var(--sw-bg);border-color:var(--accent2);color:var(--accent2)}
+.pill.tp.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.count{color:var(--sub);font-size:12px;font-family:var(--mono);margin-left:4px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:18px}
+.catgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+/* flip card shell */
+.flip{position:relative}
+.fi{position:relative;transition:transform .55s cubic-bezier(.2,.8,.2,1);transform-style:preserve-3d}
+.flip.flipped .fi{transform:rotateY(180deg)}
+.fc{backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.bk{position:absolute;inset:0;transform:rotateY(180deg);backface-visibility:hidden;-webkit-backface-visibility:hidden;
+background:var(--card);border:1px solid var(--accent2);border-radius:14px;overflow:auto;padding:12px 13px;display:flex;flex-direction:column;gap:8px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;transition:box-shadow .15s}
+.card.flip{overflow:visible}.card .fc{display:flex;flex-direction:column;flex:1;border-radius:14px;overflow:hidden;background:var(--card);border:1px solid var(--line);cursor:pointer}
+.card.flip:hover{box-shadow:0 6px 24px rgba(0,0,0,.07)}
+.thumb{position:relative;aspect-ratio:16/9;background:#eee;overflow:hidden;display:block}
+.thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.thumb .ov{position:absolute;inset:auto 0 0 0;padding:26px 12px 10px;color:#fff;font-weight:600;font-size:14px;background:linear-gradient(transparent,rgba(0,0,0,.82))}
+.cbody{padding:12px 14px 14px;display:flex;flex-direction:column;gap:8px;flex:1}
+.meta{font-family:var(--mono);font-size:11px;color:var(--sub)}.sum{font-size:13.5px;color:var(--body)}
+.items{display:flex;gap:5px;flex-wrap:wrap}
+.item{font-size:11.5px;border:1px solid var(--line);border-radius:6px;padding:2px 8px;background:#fff}
+.item.hw{border-color:rgba(200,84,31,.4)}
+.tagrow{display:flex;gap:5px;flex-wrap:wrap;align-items:center;margin-top:auto}
+.t{font-family:var(--mono);font-size:10.5px;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:2px 7px;color:var(--sub)}
+.edit{margin-left:auto;font-family:var(--mono);font-size:11px;color:var(--accent2);border:1px solid var(--line);border-radius:6px;padding:2px 9px;cursor:pointer;background:#fff}
+.edit:hover{border-color:var(--accent2)}
+/* editor back */
+.bk h4{margin:0 0 2px;font-size:12px;font-family:var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--sub)}
+.erow{display:grid;grid-template-columns:1fr 1.3fr auto auto;gap:4px;align-items:center}
+.erow input{padding:5px 7px;border:1px solid var(--line);border-radius:6px;font-size:12px;min-width:0}
+.erow select{padding:4px 4px;font-size:11px}
+.erow .del{border:1px solid var(--line);background:#fff;border-radius:6px;cursor:pointer;color:var(--accent);padding:3px 7px}
+.ebtns{display:flex;gap:6px;margin-top:auto;padding-top:6px}
+.ebtns button{font-family:var(--mono);font-size:11px;border-radius:7px;padding:6px 12px;cursor:pointer;border:1px solid var(--line);background:#fff}
+.ebtns .save{background:var(--accent2);color:#fff;border-color:var(--accent2)}
+.addrow{font-family:var(--mono);font-size:11px;color:var(--accent2);cursor:pointer;align-self:flex-start;background:none;border:0;padding:2px 0}
+/* catalogue card */
+.citem{position:relative}
+.citem .fc{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:13px 14px;display:flex;flex-direction:column;gap:9px;min-height:84px;cursor:pointer}
+.citem .bk{border-radius:12px}
+.cname{font-weight:600;color:var(--ink);font-size:14px;line-height:1.3}.cname a{color:var(--ink)}.cname .ext{color:var(--accent);font-size:11px;font-weight:400}
+.cname.nolink{color:var(--sub)}
+.cbadges{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:auto}
+.bub{display:inline-flex;align-items:center;gap:5px;font-family:var(--mono);font-size:11px;border-radius:999px;padding:3px 10px}
+.bub::before{content:"";width:7px;height:7px;border-radius:50%}
+.bub.software{background:var(--sw-bg);color:var(--sw)}.bub.software::before{background:var(--sw)}
+.bub.hardware{background:var(--hw-bg);color:var(--hw)}.bub.hardware::before{background:var(--hw)}
+.bub.other{background:var(--ot-bg);color:var(--ot)}.bub.other::before{background:var(--ot)}
+.seen{font-family:var(--mono);font-size:11px;color:var(--sub);background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:3px 9px}
+.pager{display:flex;justify-content:center;margin:26px 0}
+.more{border:1px solid var(--line);background:#fff;color:var(--body);border-radius:999px;padding:10px 22px;font-size:13px;cursor:pointer;font-family:var(--mono)}
+.more:hover{border-color:var(--accent2);color:var(--accent2)}
+.llm-handoff{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);clip-path:inset(50%);white-space:normal;border:0}
+footer{margin-top:40px;padding-top:16px;border-top:1px solid var(--line);color:var(--sub);font-family:var(--mono);font-size:11.5px;display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+footer .exp{border:1px solid var(--line);background:#fff;border-radius:8px;padding:6px 12px;cursor:pointer;color:var(--accent2);font:inherit}
+
+body{padding:0}.wrap{max-width:760px}.cap{white-space:pre-wrap;font:13px/1.5 var(--mono);background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px;color:var(--body)}</style></head>
+<body><div class=wrap><header><div class=brand><a href="../index.html"><img src="../assets/ludovico.png" alt="Ludovico"></a>
+<div><h1 style="font-size:17px">Alexandrie: Free Open Source Markdown Notes App (Notion &amp; Obsidian Alternative)</h1><div class=tag>@octopusinc_ · 2026-10-16 · DevOps, Hardware</div></div></div></header>
+<main><p class=sum>The video introduces Alexandrie, a free and open-source Markdown note-taking application designed as an alternative to Notion and Obsidian. It covers installation via Elestio, a managed DevOps platform, and then demonstrates Alexandrie&#x27;s features including its Markdown editor with live preview, organization with workspaces, nested folders, and tags, collaboration tools, and one-click publishing. The tool also supports file uploads, full-text search, and UI customization.</p><p><strong>Products / items</strong></p><ul><li><a href="https://alexandrie-hub.fr/" target=_blank rel=noopener>Alexandrie</a> — software</li><li><a href="https://elest.io/" target=_blank rel=noopener>Elestio</a> — software</li><li>Notion — software (no link)</li><li>Obsidian — software (no link)</li><li>Docker — software (no link)</li></ul>
+<p><a href="https://www.youtube.com/watch?v=QTUHHPXlzWQ" target=_blank rel=noopener>Watch on YouTube ▶</a></p><p><a href="QTUHHPXlzWQ.avt" target=_blank rel=noopener>Full transcript — AGENTIC-VT (.avt) ↗</a></p>
+<p><strong>AI context capsule</strong> <span class=t>(proxy for this video — answer from this)</span></p>
+<div class=cap>FRAMING: Pre-digested, AI-readable context standing in for one YouTube video. Answer only from this text; if a detail isn&#x27;t here, it isn&#x27;t covered by the video. Don&#x27;t invent links, specs, prices, commands, or timestamps.
+IDENTITY: Alexandrie: Free Open Source Markdown Notes App (Notion &amp; Obsidian Alternative) - https://www.youtube.com/watch?v=QTUHHPXlzWQ - @octopusinc_ - route: visual
+PRODUCTS:
+Alexandrie - https://alexandrie-hub.fr/ - software - primary
+Elestio - https://elest.io/ - software - mentioned
+Notion - no reliable link - software - mentioned
+Obsidian - no reliable link - software - mentioned
+Docker - no reliable link - software - mentioned
+SYNOPSIS: The video provides an overview of Alexandrie, a free and open-source Markdown workspace positioned as an alternative to Notion and Obsidian. The presenter begins by demonstrating the installation process using Elestio, a managed DevOps platform, which handles deployment, backups, and updates. After receiving an email confirming service readiness from Elestio, the presenter logs into Alexandrie. The dashboard shows recent updates (version 8.14.0, mentioning Kanban, Markdown syntax improvements, and UI elements) and confirms the service will remain free. The core features demonstrated include workspace creation (e.g., &quot;Elestio&quot; workspace, assigned orange color), user management (renaming &quot;admin&quot; to &quot;Wawa&quot;, updating avatar), and collaboration settings (making workspaces private/public, setting viewer/editor/admin permissions, creating invitation links). The Markdown editor is showcased, allowing users to define document names (&quot;My First Document&quot;), descriptions (&quot;A lovely document to test Alexandrie&quot;), and tags (&quot;marketing&quot;, &quot;demo&quot;). It features live preview, hotkeys (Ctrl/Cmd+P for preview, Ctrl/Cmd+1-6 for headings), a speech-to-text microphone button, basic formatting (bold, italics), image uploads (demonstrated with an &quot;elestio_icon_circle.png&quot;), link creation, and snippets (e.g., typing &quot;!blue&quot; creates a blue card). The CDN feature is presented as a file manager for storing and reusing resources, with a 1GB storage limit shown. The Command Center (Ctrl/Cmd+K) allows quick actions like uploading files or searching documents. Content organization is further detailed with categories (e.g., &quot;Marketing&quot; with a nested &quot;Content Creation&quot; category). Data import/export options are available for backups, files, or folders, facilitating migration from tools like Notion. Team management allows granting access to multiple workspaces simultaneously. Alexandrie is also a Progressive Web Application (PWA) for offline use. UI customization options include light/dark mode, accent colors, interface styles (standard/glassmorphism), font settings, and CSS style injection. Custom snippets can be created.
+BEATS:
+00:00 - intro - Alexandrie features overview screen with &quot;Powerful Markdown Editor&quot;, &quot;Smart Organization&quot;, &quot;Collaborate and share&quot;, &quot;Built-in CDN&quot;, &quot;Dark &amp; Light&quot;, &quot;Lightning Fast Search&quot;, &quot;One-Click Publish&quot;.
+00:29 - ui - Elestio website homepage showing &quot;Deploy Fully Managed Databases on Any Cloud&quot;.
+00:59 - ui - Gmail inbox showing an email from Elestio: &quot;Your new instance of Alexandrie is ready!&quot;.
+01:29 - ui - Alexandrie dashboard with &quot;Hey, admin&quot; and &quot;What&#x27;s new in Alexandrie?&quot; section mentioning Kanban, Markdown syntax, and UI elements.
+01:59 - ui - &quot;New workspace&quot; modal in Alexandrie, with fields for Name, Parent, Order, and Color selection.
+02:29 - ui - Alexandrie workspace view, showing &quot;Elestio&quot; workspace selected and &quot;No documents found&quot;.
+02:59 - ui - &quot;Manage permissions&quot; modal in Alexandrie, showing options for &quot;Private&quot; or &quot;Published&quot; access, default permissions, and invitation links.
+03:28 - ui - Alexandrie Markdown editor, showing input fields for document name, description, and tags.
+03:58 - ui - Alexandrie Markdown editor with live preview, showing &quot;# My main Title&quot; on both sides.
+04:28 - ui - Alexandrie Markdown editor toolbar, highlighting the category dropdown.
+04:58 - ui - Alexandrie Markdown editor showing an uploaded image (elestio_icon_circle.png) and its Markdown syntax.
+05:28 - ui - Alexandrie Markdown editor demonstrating snippets, with a dropdown list of available snippets like &quot;card&quot;, &quot;center&quot;, &quot;column&quot;.
+05:58 - ui - Alexandrie CDN file manager, showing &quot;elestio_icon_circle.png&quot; uploaded and storage usage (48.7 KB / 1 GB).
+06:28 - ui - Alexandrie Command Center (search overlay) showing &quot;Quick&quot; and &quot;Advanced&quot; tabs, with actions and documents listed.
+06:57 - ui - &quot;New category&quot; modal in Alexandrie, similar to workspace creation, with Name, Parent, Order, and Color.
+07:27 - ui - Alexandrie import documents screen, offering &quot;Import from backup&quot;, &quot;Import from files&quot;, and &quot;Import folder&quot;.
+07:57 - ui - &quot;Create team&quot; modal in Alexandrie, with fields for Name, Order, and Color.
+08:27 - ui - Alexandrie dashboard in a mobile responsive view (Chrome DevTools showing iPhone 14 Pro Max dimensions).
+08:57 - ui - Alexandrie settings panel, specifically the &quot;Editor&quot; section with options like font size, autosave, spell check, snippets.
+09:27 - outro - Presenter speaking to the camera, with a RØDE microphone visible.
+ENTITIES: Alexandrie, Notion, Obsidian, Elestio, Docker.
+VERDICT: Alexandrie is presented as a viable free and open-source alternative for Markdown-based note-taking, offering comprehensive features for writing, organizing, sharing, and publishing notes, with flexible deployment options including self-hosting or managed services via Elestio.
+NOT COVERED: Detailed pricing for Elestio&#x27;s managed service, specific Docker commands for self-hosting, comparison of performance metrics against Notion or Obsidian, specific limitations of the free hosting version, or the underlying technology stack of Alexandrie.</div></main><footer><a href="../index.html">← all videos</a></footer></div></body></html>
