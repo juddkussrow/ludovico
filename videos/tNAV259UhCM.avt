@@ -1,0 +1,328 @@
+AGENTIC-VT 1.0
+
+[metadata]
+title: From 15% to 90% GPU Utilization: Fix the Data Pipeline, Not the Model
+channel: @octopusinc_
+duration: 17:01
+source: https://www.youtube.com/watch?v=tNAV259UhCM
+upload_date: 20261010
+transcript_source: captions+frames
+route: visual
+
+---
+
+[00:13] [scene:talk]
+VISUAL: 
+AUDIO: 'Hello everyone. Thank you for joining me. Um, yes, today I\'m going to talk about Ray- actors, visual tokens, and GIL. Um, developing a multimodal'
+
+[00:25] [scene:talk]
+VISUAL: 
+AUDIO: 'SFT data pipeline that keeps GPUs busy. So, there\'s a lot of talk about , you know, how to optimize learning paradigms. But I want to provide a'
+
+[00:38] [scene:talk]
+VISUAL: 
+AUDIO: 'different perspective on the entire ecosystem of what it takes to train a model. And so the question I\'m asking here is: is your learning cycle really GPU-dependent right now? Is it GPU-locked?'
+
+[00:51] [scene:talk]
+VISUAL: 
+AUDIO: 'I think we\'ll learn and see in this experiment that the hardest part of optimizing multimodal learning throughput isn\'t necessarily optimizing the kernels. This is to ensure that'
+
+[01:04] [scene:talk]
+VISUAL: 
+AUDIO: 'the GPUs are constantly receiving data. So , let\'s take a look at an overview of this topic, what this report will be about. We will create a basic multimodal learning pipeline. Um,'
+
+[01:16] [scene:talk]
+VISUAL: 
+AUDIO: 'and then we\'ll run into bottlenecks and tackle them one by one. So, conditionally it is: one is parallelism. How quickly can you process a single image before feeding'
+
+[01:28] [scene:talk]
+VISUAL: 
+AUDIO: 'it to the model? Two— preload. How do we make sure we have the data we are requesting? Three—how to minimize data copying between different processes? And four—other'
+
+[01:41] [scene:talk]
+VISUAL: 
+AUDIO: 'additional framework optimizations. Um, just setting up all the little things. Um, yeah , let\'s define our source data. We all know that GPUs are'
+
+[01:54] [scene:talk]
+VISUAL: 
+AUDIO: 'expensive, and we usually want to maximize their use while we have them . Multimodal processing differs from text processing because there are'
+
+[02:06] [scene:talk]
+VISUAL: 
+AUDIO: 'many CPU-intensive operations that must occur before the data is fed into the model. This could be, you know, loading, resizing, or normalizing'
+
+[02:19] [scene:talk]
+VISUAL: 
+AUDIO: 'images using libraries like PIL. For audio, you do a lot of downloading and trimming. You can use NumPy arrays. And video is a combination of both. Um, and it\'s also true that there are'
+
+[02:32] [scene:talk]
+VISUAL: 
+AUDIO: 'usually many more CPUs than GPUs in your training clusters. However, the GPU is what is starving in this pipeline. So today we\'re going to introduce an equation called the'
+
+[02:45] [scene:talk]
+VISUAL: 
+AUDIO: 'latency factor, which I generally phrase as the time it takes to prepare the data and transfer it to the GPU. Um, and then we divide all of that by the time it takes for both of those operations, plus the training itself. So,'
+
+[02:57] [scene:talk]
+VISUAL: 
+AUDIO: 'essentially, the denominator is your full pipeline . So, we\'ll see that during our launch, we\'ll go from 15% load to'
+
+[03:09] [scene:talk]
+VISUAL: 
+AUDIO: '90% load. So, our baseline spends about 85% of its time retrieving data, while after optimization it spends less than'
+
+[03:21] [scene:talk]
+VISUAL: 
+AUDIO: '10%. So within the scope of this report, graphics processing units ( GPUs) are not the main focus. The goal is to ensure that data never becomes a “'
+
+[03:33] [scene:talk]
+VISUAL: 
+AUDIO: 'bottleneck.” Here\'s a little information about what our stack will look like. We take the base Qwen-3-VL model and try to train it on the ChatVQA'
+
+[03:46] [scene:talk]
+VISUAL: 
+AUDIO: 'and multi-pass VLM dialogue paradigms. So, to summarize: before the GPUs start computing, we'
+
+[03:58] [scene:talk]
+VISUAL: 
+AUDIO: 'need to load the data, transform it, and then pass it to the GPU . Okay, that\'s an overview of what our data actually looks like.'
+
+[04:10] [scene:talk]
+VISUAL: 
+AUDIO: 'We will use JSONL files, and the images are linked relative to the location of the example. Let\'s assume our data is simply'
+
+[04:22] [scene:talk]
+VISUAL: 
+AUDIO: 'stored in S3. For example, the image 33471.jpeg appears to be a photo of a blue bus. Yes , this is a layout of our'
+
+[04:36] [scene:talk]
+VISUAL: 
+AUDIO: 'system. On the left we have the data generator, which is responsible for loading, converting, and transmitting them. This is denoted as fan out to Megatron data parallelism ranks.'
+
+[04:50] [scene:talk]
+VISUAL: 
+AUDIO: 'Parallel ranks receive parts of the data determined by the coordinator. The data is compared, after which a forward and reverse pass is performed. Megatron'
+
+[05:02] [scene:talk]
+VISUAL: 
+AUDIO: 'takes care of optimizing the model weights between DP ranks, and we will assume that it works as a “black box”. So, let\'s start with a naive'
+
+[05:16] [scene:talk]
+VISUAL: 
+AUDIO: 'basic path. For each example, we retrieve an image from the object store. We tokenize them, resize them, normalize them, and then feed them into the model.'
+
+[05:28] [scene:talk]
+VISUAL: 
+AUDIO: 'When we do this, we see the sequential operations marked in red: retrieving all the images one by one and processing them in turn'
+
+[05:41] [scene:talk]
+VISUAL: 
+AUDIO: '. So if your training process requests a batch size of 256, you will have to process all those images sequentially. And then we see that our'
+
+[05:54] [scene:talk]
+VISUAL: 
+AUDIO: 'learning time is between 15 and 20 seconds. However, the time spent directly on data acquisition exceeds 100 seconds. Therefore, we only get 15% utilization of'
+
+[06:06] [scene:talk]
+VISUAL: 
+AUDIO: 'our GPUs. You can also see in the profiling graph that we spend most of our time downloading from S3. And at the end, you can see a small " tail" associated with loading the'
+
+[06:18] [scene:talk]
+VISUAL: 
+AUDIO: 'images themselves through the PIL library. So, okay. Solution one: let\'s try to add parallelism here. Instead of these sequential processes , let\'s try to parallelize the work'
+
+[06:30] [scene:talk]
+VISUAL: 
+AUDIO: 'using a worker pool. So when you request 256 examples, it might be worth processing them all at once. Ahem. Yes. For example, we have two'
+
+[06:44] [scene:talk]
+VISUAL: 
+AUDIO: 'types of expenses. The first is obtaining images, the second is processing them. These are decoding, image preprocessing, and text tokenization. The samples are completely'
+
+[06:56] [scene:talk]
+VISUAL: 
+AUDIO: 'independent. This means that they are very easy to parallelize. So yes. Here you have to make design decisions. What forms of parallelism do you want to use? There is'
+
+[07:08] [scene:talk]
+VISUAL: 
+AUDIO: 'asynchronous programming, which is suitable for input- output operations, such as SQL queries or network requests. There are threads that can be used for CPU-intensive tasks and'
+
+[07:22] [scene:talk]
+VISUAL: 
+AUDIO: 'free up the Python GIL, i.e. the global interpreter lock. It is not always obvious which operations release the lock. So you\'ll have to do a little more research. But'
+
+[07:34] [scene:talk]
+VISUAL: 
+AUDIO: 'usually it\'s using Hugging Face Transformers tokenizers, PIL transformation APIs, or some pandas operations. Processes are more resource-intensive, but provide complete'
+
+[07:46] [scene:talk]
+VISUAL: 
+AUDIO: 'isolation between workers. You can use multiple cores on your machine to get the job done. An in-depth analysis of the right solution deserves a separate report, but there are many online resources to'
+
+[07:58] [scene:talk]
+VISUAL: 
+AUDIO: 'help you decide on the choice for your case. What is important for our solution is the elimination of the “ bottleneck”. And not just using a tool that worked for us before. So, we will choose asynchronous I/'
+
+[08:11] [scene:talk]
+VISUAL: 
+AUDIO: 'O for image retrieval, and use Ray actors for multiprocessing. Ray actors are essentially the same as regular processes, but they provide an API for'
+
+[08:24] [scene:talk]
+VISUAL: 
+AUDIO: 'interaction between workers, so we don\'t have to reinvent the wheel . So yes, your process is only as fast as its slowest link. We can see that our wait time has decreased in the second example, which is'
+
+[08:37] [scene:talk]
+VISUAL: 
+AUDIO: 'highlighted in pink. You can see that the time to receive data for the packet has decreased to, well , about 40 seconds. So, this gives us a 25% speedup.'
+
+[08:50] [scene:talk]
+VISUAL: 
+AUDIO: 'However, as you can see, there is a significant gap, especially when we go through many steps. So can we somehow limit the'
+
+[09:03] [scene:talk]
+VISUAL: 
+AUDIO: 'bottleneck associated with waiting for a request from the trainer before launching the worker pool to retrieve data? Maybe we should just get the data in advance? We'
+
+[09:15] [scene:talk]
+VISUAL: 
+AUDIO: 'proposed a second solution: the background thread pre- populates the queue and always stays ahead of the consumer. This means that your producer'
+
+[09:30] [scene:talk]
+VISUAL: 
+AUDIO: 'creates examples faster than the consumer, so the trainer never waits for a data request. When I need data, it is available upon request.'
+
+[09:42] [scene:talk]
+VISUAL: 
+AUDIO: 'There is one caveat to prior receipt. This makes it somewhat more difficult to create checkpoints and resume the model and data loader, and can also cause a "cold start" while the queue'
+
+[09:54] [scene:talk]
+VISUAL: 
+AUDIO: 'fills up for training. But considering these details, I think pre-ordering is a great idea. I think if your'
+
+[10:09] [scene:talk]
+VISUAL: 
+AUDIO: 'producer is always ahead of the consumer, it will pay you big dividends. It\'s no surprise that we achieved almost 0 seconds to receive and process data for each packet, as we had already'
+
+[10:21] [scene:talk]
+VISUAL: 
+AUDIO: 'received and processed it long before the trainer needed it. Thus, we have effectively eliminated bottlenecks in both data loading and data transformation. So after these two steps, we decided we were'
+
+[10:33] [scene:talk]
+VISUAL: 
+AUDIO: 'done. Bandwidth has increased, GPUs are loaded. However, we noticed that data transfer costs still exist. In fact, they even grew. Each sample passes a'
+
+[10:45] [scene:talk]
+VISUAL: 
+AUDIO: 'large number of image arrays across process boundaries multiple times. Each sample is pickled on the worker, copied to the coordinator, and then pickled again for the trainer. For each sample, at each'
+
+[10:57] [scene:talk]
+VISUAL: 
+AUDIO: 'step, a memory copy occurs that no one really needed. This causes your data generator to frequently throw an out of memory (OOM) error. Multimodal'
+
+[11:09] [scene:talk]
+VISUAL: 
+AUDIO: 'tensors are huge. They take up megabytes per sample. By default, each sample is returned by value, which means that these heavy arrays are copied between processes. So,'
+
+[11:21] [scene:talk]
+VISUAL: 
+AUDIO: 'object storage could be the solution for this . This is a convenient method that Ray provides you with . Each sample contains a reference to an object, which is simply a'
+
+[11:33] [scene:talk]
+VISUAL: 
+AUDIO: 'pointer to data. The driver simply stores this pointer. The tensor never returns to the master node. Megatron\'s data parallelism ranks can directly access Ray storage to'
+
+[11:45] [scene:talk]
+VISUAL: 
+AUDIO: 'retrieve the required data. So, whenever choosing a solution for parallelism and concurrency, you should always consider the additional communication costs. So plan it wisely'
+
+[11:58] [scene:talk]
+VISUAL: 
+AUDIO: '. OK. Yes, we were able to eliminate the redundant " put object" calls that were in our prefetch solution by'
+
+[12:10] [scene:talk]
+VISUAL: 
+AUDIO: 'using Ray storage. We see that our communication costs have decreased and the proportion of waiting time has also decreased. So, to summarize: we took a'
+
+[12:22] [scene:talk]
+VISUAL: 
+AUDIO: 'sequential framework, added parallelism for loading and processing data, added prefetching to get ahead of training requests, and added Ray storage to minimize data transfer. We have reduced the base'
+
+[12:34] [scene:talk]
+VISUAL: 
+AUDIO: 'expectation ratio from 85% to 20%. You can see that the sawtooth graph above has largely flattened out, which means that our GPU usage'
+
+[12:46] [scene:talk]
+VISUAL: 
+AUDIO: 'has increased. So as we scale, now that we have an efficient multimodal learning pipeline, let\'s try to scale it to a production run. During'
+
+[12:58] [scene:talk]
+VISUAL: 
+AUDIO: 'this, we noticed that the wait time fraction for the same pipeline increased, even though we just changed some numbers. We quadrupled the ranks of data parallelism, added about 200 data streams, and'
+
+[13:11] [scene:talk]
+VISUAL: 
+AUDIO: 'quadrupled the batch size . It turns out that because the data generator and the worker pool are located together for fast data transfer, a bottleneck occurs on the network'
+
+[13:27] [scene:talk]
+VISUAL: 
+AUDIO: 'map of this node. This means that when we concentrate all this work and processing on certain nodes, their network bandwidth cannot keep up with the needs of the'
+
+[13:39] [scene:talk]
+VISUAL: 
+AUDIO: 'learning pipeline. At this point, we dug deeper into the frameworks we were using and saw that by'
+
+[13:51] [scene:talk]
+VISUAL: 
+AUDIO: 'default Ray schedules workers mostly on the same nodes, which leads to easy bottlenecks on one machine before moving to another. So, we looked at'
+
+[14:08] [scene:talk]
+VISUAL: 
+AUDIO: 'the possibility of disaggregating this entire process, where worker nodes are distributed across multiple servers so that they can independently process and store images, which are then retrieved and used by'
+
+[14:20] [scene:talk]
+VISUAL: 
+AUDIO: 'our DPU rings in a timely manner. So yes, these are two parameters, two checkboxes that we actually set. The first is'
+
+[14:32] [scene:talk]
+VISUAL: 
+AUDIO: 'zero- copy data retrieval, and the second is a distributed scheduling mechanism. None of them helped in a small-scale experiment, but together they produced a synergistic effect in a large-scale'
+
+[14:44] [scene:talk]
+VISUAL: 
+AUDIO: 'experiment. A configuration that proves ineffective on a small scale may work very well on a large scale. Therefore, it is always worth thinking about how to conduct ablation'
+
+[14:57] [scene:talk]
+VISUAL: 
+AUDIO: 'studies at different levels of scale. It was these two flags that ultimately significantly affected the speed of our data processing pipeline. This is the final version of'
+
+[15:09] [scene:talk]
+VISUAL: 
+AUDIO: 'the pipeline that we have reached. An up-to-date, operational system that takes into account data access patterns, distributes training between workloads, and keeps the GPU active, ensuring'
+
+[15:21] [scene:talk]
+VISUAL: 
+AUDIO: 'smooth and stable training. Overall, we got 50% more bandwidth at scale just from these two flags. This is the same lever, but with the opposite'
+
+[15:33] [scene:talk]
+VISUAL: 
+AUDIO: 'result, defined by the bottleneck. Here are the main conclusions that can be drawn from this report. GPUs are expensive, but sometimes the most important battles take place outside of the GPU. So to'
+
+[15:45] [scene:talk]
+VISUAL: 
+AUDIO: 'start, ask yourself: what is the bottleneck—CPU or GPU? Are you limited by I/O or computing power? Moreover, solving one bottleneck often opens up another. First for us it was'
+
+[15:57] [scene:talk]
+VISUAL: 
+AUDIO: 'bandwidth, then latency, then memory, and then the cost of getting the data. Classical approaches are not everything; Parallelism and preloading are important , and many have'
+
+[16:09] [scene:talk]
+VISUAL: 
+AUDIO: 'already talked about this, but it is equally important to consider the semantics of the frameworks and the constraints you are working with. Scale always changes the answer. Setting parameters such as'
+
+[16:21] [scene:talk]
+VISUAL: 
+AUDIO: 'zero-copy, wait, and worker node distribution only become important at large scales and may not yield noticeable improvements at lower levels. Overall,'
+
+[16:33] [scene:talk]
+VISUAL: 
+AUDIO: 'baseline profiling helps achieve shifts. Thank you all for attending this talk. If you have any questions, I will be happy to answer them. Thank you.'
