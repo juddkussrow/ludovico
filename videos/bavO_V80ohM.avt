@@ -1,0 +1,248 @@
+AGENTIC-VT 1.0
+
+[metadata]
+title: Speech Recognition Without the Internet Now Fits on a $10 Chip (Whistle)
+channel: @octopusinc_
+duration: 12:34
+source: https://www.youtube.com/watch?v=bavO_V80ohM
+upload_date: 20261019
+transcript_source: captions+frames
+route: visual
+
+---
+
+[00:00] [scene:intro]
+VISUAL: A person holds an ESP32-S3 microcontroller connected to a power bank and a microphone.
+AUDIO: 'Okay, folks, check this out. This is an ESP32S3 microcontroller. And this is a tiny microphone soldered onto it. And this is a little button soldered onto a Perf board that activates the microphone. And'
+
+[00:12] [scene:talk]
+VISUAL: 
+AUDIO: 'the board itself is attached to a power bank. So, it\'s running completely offline with no Wi-Fi and no Bluetooth connected. Now, check this out. Flash the light purple for 5 seconds.'
+
+[00:24] [scene:talk]
+VISUAL: 
+AUDIO: 'Look at that. How cool is that? Now, let\'s try a different language. red light. How cool is that? So, the'
+
+[00:47] [scene:talk]
+VISUAL: 
+AUDIO: 'model doing all this is called Whistle, and it\'s the brand new speechtoext model from Cactus Compute, the same company that released Needle, which I\'ve already covered twice on this channel. So, in'
+
+[01:00] [scene:talk]
+VISUAL: 
+AUDIO: 'this video, we\'re going to take a look at Whistle, and I\'ll show you how I squeezed it into a tiny chip that is technically too small for it, and then I\'ll show you some pretty weird things I discovered along the way. It\'s going to'
+
+[01:12] [scene:demo]
+VISUAL: An animation shows a voice command "Flash the light blue" being processed by the Whistle model on an ESP32-S3 board.
+AUDIO: 'be a lot of fun, so let\'s dive into it. So, a quick bit of context here. In my previous Needle 2 video, I wrote my own inference engine to get Needle running'
+
+[01:25] [scene:talk]
+VISUAL: 
+AUDIO: 'on this exact board, and it responded to my commands that I had to type out by hand. But Whistle now gives us the opportunity to deploy a fully local speechtoext model on a microcontroller. So, Cactus released Whistle on October'
+
+[01:39] [scene:talk]
+VISUAL: 
+AUDIO: '2nd, and the whole model is just a single file of 16.9 megabytes. It transcribes English, German, French, Spanish, Italian, Dutch, and Polish, and it figures out which language you\'re'
+
+[01:52] [scene:ui]
+VISUAL: A bar chart compares Whistle, Whisper Base, and Moonshine tiny v2 on word error rate, size, time to first token, and decode time.
+AUDIO: 'speaking on its own. It can also give you a timestamp for every word, and it can turn a clip into an embedding without writing out a transcript at all. For comparison, OpenAI\'s Whisper Bass model is 145 megabytes. So, Whistle is'
+
+[02:05] [scene:talk]
+VISUAL: 
+AUDIO: 'almost nine times smaller. And according to Cactus\'s own benchmarks, it still beats Whisper Base on Libri Speech, which is the standard test set of people reading audiobooks out loud. On a'
+
+[02:19] [scene:ui]
+VISUAL: A grid displays various platforms and architectures supported by Cactus's engine, including macOS, Linux, Windows, Android, iOS, tvOS, watchOS, Browser (wasm), and WASI.
+AUDIO: 'MacBook M4 Pro laptop, it gets its first word out in about 11 milliseconds, which is blazingly fast. And the part that makes it interesting for us is that Whistle runs on the same engine as'
+
+[02:31] [scene:talk]
+VISUAL: 
+AUDIO: 'Needle. And Cactus designed the two to be loaded side by side. So, in their setup, you can feed an audio clip straight in and get a tool call straight out, which is basically a voice'
+
+[02:43] [scene:talk]
+VISUAL: 
+AUDIO: 'assistant for tiny devices. Now, Cactus ships pre-built versions of its engine for 17 platforms, including phones, laptops, and a browser, but there\'s no build for the ESP32 chip I\'m using here. So, just like with Needle 2, if I wanted'
+
+[02:57] [scene:talk]
+VISUAL: 
+AUDIO: 'something on this board, I had to build it myself. So, here\'s how I did it. So, the first problem is simple. The board has 16 megabytes of flash storage and Whistle is 16.9 megabytes. So, the full'
+
+[03:09] [scene:talk]
+VISUAL: 
+AUDIO: 'model is literally bigger than the chip itself. And that\'s before we even count the firmware. But this is where the intelligence ladder comes in, which some of you will remember I covered in the'
+
+[03:21] [scene:talk]
+VISUAL: 
+AUDIO: 'Needle 3 video. So, Whistle has two halves. There\'s an encoder which listens to the audio and there\'s a decoder which writes out the text. The decoder has eight layers and cactus trained it so'
+
+[03:34] [scene:talk]
+VISUAL: 
+AUDIO: 'that you can cut it off after two, three, four or more layers and every one of those cut down versions still works as a model on its own. But the encoder always runs with all eight of its'
+
+[03:46] [scene:ui]
+VISUAL: Terminal output shows `wh_run whistle.cact tts_0.wav --depth 4` and `wh_run whistle_d4.cact tts_0.wav` commands with identical token outputs, confirming the trimmed model's output.
+AUDIO: 'layers. So we cannot trim that part down. So I wrote a small tool that takes the full model file and writes out a new one that only contains the layers you actually want to keep. And I checked'
+
+[03:58] [scene:talk]
+VISUAL: 
+AUDIO: 'that the strip file gives exactly the same output as the full model running at the same depth. And I made sure that Cactus\'s own engine loads without any complaints. And when I printed out where all the megabytes actually go, the'
+
+[04:10] [scene:talk]
+VISUAL: 
+AUDIO: 'biggest chunk was actually the engram memory. And those are the big lookup tables I talked to about in the other Needle videos, which take up about 5.3 megabytes. So that\'s almost a third of the whole file. One decoder layer by'
+
+[04:24] [scene:talk]
+VISUAL: 
+AUDIO: 'comparison is only about half a megabyte. So I went with the four layer version which fits quite nicely once I stretch the model partition all the way to the end of the flash chip. And that leaves me with a grand total of 98'
+
+[04:37] [scene:talk]
+VISUAL: 
+AUDIO: 'kilobytes to spare. And it also makes noticeably fewer mistakes than the two layer version. So those extra layers are definitely worth packing into it. The only catch is that Needle and Whistle'
+
+[04:49] [scene:talk]
+VISUAL: 
+AUDIO: 'can\'t share the same board because together that would need about 24 megabytes. So Whistle is running on its own and instead of Needle, I wrote a small parser that reads the transcript'
+
+[05:01] [scene:ui]
+VISUAL: An animated visualization of audio being converted into a MEL spectrogram, showing "flash the light blue" and "4,763 samples per second."
+AUDIO: 'and pulls out the color and how the light should blink. So let\'s quickly walk through what actually happens between me speaking and the text coming out because it helps explain where all the latency goes. First, the raw audio'
+
+[05:13] [scene:talk]
+VISUAL: 
+AUDIO: 'gets turned into something called a MEL spectrogram. The microphone records 16,000 samples per second, and the model chops that into tiny 10 millisecond slices, and then it measures how much'
+
+[05:26] [scene:talk]
+VISUAL: 
+AUDIO: 'energy there is at each pitch. So, you end up with something that looks like a heat map of your voice over time. And then a small stack of convolution layers squeezes that heat map down so that every slice now covers 80 milliseconds'
+
+[05:39] [scene:ui]
+VISUAL: An animation illustrating the encoder process, showing "Encoder 3.2 s" and 8 layers.
+AUDIO: 'of audio instead of 10. And that\'s important because from this point on every part of the model works on those 80 millisecond frames. So a two-cond command becomes just 25 frames. And next'
+
+[05:51] [scene:talk]
+VISUAL: 
+AUDIO: 'comes the encoder. It has eight layers. And the interesting thing here is that every frame gets to look at every other frame in the clip at the same time. So a sound at the start of your sentence can'
+
+[06:04] [scene:talk]
+VISUAL: 
+AUDIO: 'be understood in the context of what you said at the end. And finally, the decoder writes out the transcript one piece at a time, kind of like a regular language model. The very first thing it'
+
+[06:16] [scene:ui]
+VISUAL: An animation illustrating the decoder process, showing "Decoder 2.2 s" and the output "flash the light blue" with cross-attention.
+AUDIO: 'writes is a language token. So, it literally decides whether you\'re speaking English or French before it writes a single word. And every time it writes a piece of text, it looks back at the encoder\'s output through something'
+
+[06:28] [scene:talk]
+VISUAL: 
+AUDIO: 'called cross attention, which is basically the decoder checking back with what it heard before it decides on the next word. The decoder also has those engram lookup tables from Needle. So,'
+
+[06:40] [scene:talk]
+VISUAL: 
+AUDIO: 'some of its knowledge comes from looking things up instead of calculating them. So, now let\'s look at the hardware. It\'s the same kind of ESP32S3 board I used in my Needle 2 video with 16 MGB of flash and 8 MGB of memory'
+
+[06:53] [scene:hardware]
+VISUAL: Close-up of the ESP32-S3 board, an INMP441 microphone, a perf board, and a push button.
+AUDIO: 'running at 240 MHz. On top of that, I soldered on an INMP441, which is a tiny digital microphone that costs a couple of dollars. And I also'
+
+[07:06] [scene:talk]
+VISUAL: 
+AUDIO: 'soldered together a little Perf board with a regular push button, which lets me speak into the microphone when the button is pushed. And in total, that comes down to eight wires I had to attach to the board. And the light I\'m'
+
+[07:19] [scene:talk]
+VISUAL: 
+AUDIO: 'controlling is the RGB LED that\'s already built on the board. And just like last time, I\'ll leave the link to the GitHub repo in the description. below if you want to build this gadget yourself and flash it with this exact'
+
+[07:31] [scene:ui]
+VISUAL: A terminal application showing "LED" status (blue, flash 3.0s) and "stats" including speech (2.9s), total (8.8s), mel (157ms), stem (1.3s), encoder (5.0s), cross_kv (191ms), and decoder (2.1s).
+AUDIO: 'project. So, the way it works is that you hold the button while you speak and the LED turns white so you know it\'s recording. When you let go, it pulses dimly while it\'s thinking and then it does whatever you ask for. And if you'
+
+[07:44] [scene:talk]
+VISUAL: 
+AUDIO: 'connect the board to a laptop, I have this terminal app that shows the transcript, what the LED is doing, and how long each step takes. The laptop is only showing the output here, but all the actual work happens on the board. So'
+
+[07:56] [scene:talk]
+VISUAL: 
+AUDIO: 'I have my board connected here. And now if I press the button, we should see something on the 2E application. So let\'s start talking. Flash the light blue.'
+
+[08:10] [scene:demo]
+VISUAL: The creator demonstrates the ESP32-S3 board connected to a laptop running a terminal app, showing the transcribed command "Flash, the light blue." and the total processing time of 8.8 seconds.
+AUDIO: 'So now it\'s transcribing and you can see flash the light blue as well as you can see it on the board and you can see it took it a total of 8.8'
+
+[08:23] [scene:talk]
+VISUAL: 
+AUDIO: 'seconds to process this command. Let\'s try something in French. Finlet and it\'s transcribing.'
+
+[08:35] [scene:talk]
+VISUAL: 
+AUDIO: 'And as you can see, we get a purple light here and also on the app. And it took us 11.7 seconds. So, as you can see, it does'
+
+[08:47] [scene:ui]
+VISUAL: A comparison chart showing processing times: Needle 2 (~40s), Whistle "flash the light blue" (8.8s), Whistle "the French command" (11.7s).
+AUDIO: 'vary. Some commands take a longer time to respond, some are shorter. So, it does depend on the prompt, the language, everything combined. And if you remember in my Needle 2 video, a single command'
+
+[09:00] [scene:talk]
+VISUAL: 
+AUDIO: 'took around 40 seconds. So, this is already a lot snappier. One tip, if you build this yourself, say a short phrase like make it red instead of just saying the word red. Because in my tests, short'
+
+[09:12] [scene:talk]
+VISUAL: 
+AUDIO: 'phrases were recognized correctly 82 to 93% of the time, while a single color word on its own only worked 44% of the time. And this might sound counterintuitive because you\'d think one'
+
+[09:25] [scene:talk]
+VISUAL: 
+AUDIO: 'clear word would be the easiest to recognize, but actually it\'s the other way around because a speech model like this learned from people talking in full sentences. So a single word on its own gives it very little sound and almost no'
+
+[09:38] [scene:talk]
+VISUAL: 
+AUDIO: 'context to work with. Now, to get a board like this to respond in such a quick manner took some work because the very first version took almost 24 seconds for a 2-cond command. And most'
+
+[09:50] [scene:talk]
+VISUAL: 
+AUDIO: 'of the processing time in a model like this goes into the matrix math, which is basically doing millions of multiplications between the audio and the model\'s weights. So, I optimized that part so that it processes several'
+
+[10:03] [scene:talk]
+VISUAL: 
+AUDIO: 'audio frames in one pass and splits the work across both of the chips cores. And then I moved the heavy math to 8bit integers on the chips vector unit, which is a small piece of hardware inside the'
+
+[10:15] [scene:talk]
+VISUAL: 
+AUDIO: 'ESP32S3 that can do several multiplications at the same time. And with all of that, I got the four layer model to respond in about 10 seconds on average. So I think that\'s a pretty nice result for this'
+
+[10:28] [scene:talk]
+VISUAL: 
+AUDIO: 'experiment. Now, let\'s talk about transcription accuracy. And I want to be upfront that these numbers come from synthetic test voices and not from real people. So take them as a rough guide. But in my tests for English color'
+
+[10:42] [scene:talk]
+VISUAL: 
+AUDIO: 'commands, the board gets the command right about 78% of the time. And that barely changes when I mix in real noise from my microphone. And the funny thing is that on this color command test, my'
+
+[10:54] [scene:talk]
+VISUAL: 
+AUDIO: 'cutdown version on the chip actually beats Cactus\'s own full-size model in every language. The small model itself isn\'t any smarter. And that difference comes from two tricks that I added on'
+
+[11:06] [scene:talk]
+VISUAL: 
+AUDIO: 'top. The first is keyword biasing where I give the model a list of color words and it gets a little nudge towards them whenever it\'s unsure. And the second is the retry rule. So if the first attempt doesn\'t find the color, the board tries'
+
+[11:19] [scene:talk]
+VISUAL: 
+AUDIO: 'again with a different language and only accepts that answer if it\'s almost as confident as the first one. So there you have it folks. That is Whistle in a nutshell. It\'s a 16.9 megabyte speechtoext model that understands seven'
+
+[11:33] [scene:talk]
+VISUAL: 
+AUDIO: 'languages. And with a bit of trimming and a lot of optimization, I got it running completely offline on a $10 chip. Full credit to Cactus Compute. They are the real magicians who created'
+
+[11:45] [scene:talk]
+VISUAL: 
+AUDIO: 'this awesome speechtoext model. So, a big shout out to them. And Whistle is released under the Apache 2.0 license and it\'s available to download on HuggingFace. So you can start tinkering with it on your own as well. So what do'
+
+[11:59] [scene:talk]
+VISUAL: 
+AUDIO: 'you folks think about Whistle? Have you tried it? Will you use it? What kind of projects would you build with it? I would love to know your thoughts in the comment section down below. And folks, if you like these types of technical'
+
+[12:11] [scene:talk]
+VISUAL: 
+AUDIO: 'breakdowns, please let me know by smashing that like button underneath the video. And also don\'t forget to subscribe to our channel. This has been Andress from Better Stack and I will see you in the next videos. [music]'
+
+[12:25] [scene:talk]
+VISUAL: 
+AUDIO: '&gt;&gt; [music]'
