@@ -1,0 +1,132 @@
+<!doctype html><html lang=en><head><meta charset=utf-8>
+<meta name=viewport content="width=device-width,initial-scale=1"><title>Make AI copy emotions from any scene (open source workflow) — Ludovico</title>
+<link rel="icon" type="image/png" href="../assets/favicon.png"><link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<style>
+:root{--bg:#faf9f5;--card:#fff;--ink:#15140f;--body:#44423a;--sub:#7a776c;--line:#e7e3d8;
+--accent:#c8541f;--accent2:#1f7a52;--mono:ui-monospace,Menlo,Consolas,monospace;
+--sw:#1f7a52;--sw-bg:rgba(31,122,82,.10);--hw:#c8541f;--hw-bg:rgba(200,84,31,.10);--ot:#7a776c;--ot-bg:rgba(122,119,108,.12)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--body);
+font:15px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px 60px}
+.hide{display:none!important}
+header{position:sticky;top:0;z-index:5;background:rgba(250,249,245,.92);backdrop-filter:blur(10px);
+border-bottom:1px solid var(--line);margin:0 -20px 18px;padding:14px 20px}
+.brand{display:flex;align-items:center;gap:12px}
+.brand img{width:40px;height:40px;border-radius:9px;image-rendering:pixelated;border:1px solid var(--line)}
+.brand h1{margin:0;font-size:21px;color:var(--ink);letter-spacing:-.01em}.brand .tag{color:var(--sub);font-size:13px}
+.tabs{display:flex;gap:6px;margin-left:auto}
+.tab{border:1px solid var(--line);background:var(--card);color:var(--body);border-radius:999px;padding:6px 16px;font-size:13px;cursor:pointer}
+.tab.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.controls{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:6px 0 12px}
+.controls input.q{flex:1;min-width:200px;padding:9px 13px;border:1px solid var(--line);border-radius:10px;background:#fff;font-size:14px}
+select{padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:#fff;font-size:13px}
+.pills{display:flex;gap:6px;flex-wrap:wrap;margin:2px 0 16px}
+.pill{border:1px solid var(--line);background:#fff;color:var(--sub);border-radius:999px;padding:4px 12px;font-size:12px;cursor:pointer;font-family:var(--mono)}
+.pill.on{background:var(--sw-bg);border-color:var(--accent2);color:var(--accent2)}
+.pill.tp.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.count{color:var(--sub);font-size:12px;font-family:var(--mono);margin-left:4px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:18px}
+.catgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+/* flip card shell */
+.flip{position:relative}
+.fi{position:relative;transition:transform .55s cubic-bezier(.2,.8,.2,1);transform-style:preserve-3d}
+.flip.flipped .fi{transform:rotateY(180deg)}
+.fc{backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.bk{position:absolute;inset:0;transform:rotateY(180deg);backface-visibility:hidden;-webkit-backface-visibility:hidden;
+background:var(--card);border:1px solid var(--accent2);border-radius:14px;overflow:auto;padding:12px 13px;display:flex;flex-direction:column;gap:8px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;transition:box-shadow .15s}
+.card.flip{overflow:visible}.card .fc{display:flex;flex-direction:column;flex:1;border-radius:14px;overflow:hidden;background:var(--card);border:1px solid var(--line);cursor:pointer}
+.card.flip:hover{box-shadow:0 6px 24px rgba(0,0,0,.07)}
+.thumb{position:relative;aspect-ratio:16/9;background:#eee;overflow:hidden;display:block}
+.thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.thumb .ov{position:absolute;inset:auto 0 0 0;padding:26px 12px 10px;color:#fff;font-weight:600;font-size:14px;background:linear-gradient(transparent,rgba(0,0,0,.82))}
+.cbody{padding:12px 14px 14px;display:flex;flex-direction:column;gap:8px;flex:1}
+.meta{font-family:var(--mono);font-size:11px;color:var(--sub)}.sum{font-size:13.5px;color:var(--body)}
+.items{display:flex;gap:5px;flex-wrap:wrap}
+.item{font-size:11.5px;border:1px solid var(--line);border-radius:6px;padding:2px 8px;background:#fff}
+.item.hw{border-color:rgba(200,84,31,.4)}
+.tagrow{display:flex;gap:5px;flex-wrap:wrap;align-items:center;margin-top:auto}
+.t{font-family:var(--mono);font-size:10.5px;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:2px 7px;color:var(--sub)}
+.edit{margin-left:auto;font-family:var(--mono);font-size:11px;color:var(--accent2);border:1px solid var(--line);border-radius:6px;padding:2px 9px;cursor:pointer;background:#fff}
+.edit:hover{border-color:var(--accent2)}
+/* editor back */
+.bk h4{margin:0 0 2px;font-size:12px;font-family:var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--sub)}
+.erow{display:grid;grid-template-columns:1fr 1.3fr auto auto;gap:4px;align-items:center}
+.erow input{padding:5px 7px;border:1px solid var(--line);border-radius:6px;font-size:12px;min-width:0}
+.erow select{padding:4px 4px;font-size:11px}
+.erow .del{border:1px solid var(--line);background:#fff;border-radius:6px;cursor:pointer;color:var(--accent);padding:3px 7px}
+.ebtns{display:flex;gap:6px;margin-top:auto;padding-top:6px}
+.ebtns button{font-family:var(--mono);font-size:11px;border-radius:7px;padding:6px 12px;cursor:pointer;border:1px solid var(--line);background:#fff}
+.ebtns .save{background:var(--accent2);color:#fff;border-color:var(--accent2)}
+.addrow{font-family:var(--mono);font-size:11px;color:var(--accent2);cursor:pointer;align-self:flex-start;background:none;border:0;padding:2px 0}
+/* catalogue card */
+.citem{position:relative}
+.citem .fc{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:13px 14px;display:flex;flex-direction:column;gap:9px;min-height:84px;cursor:pointer}
+.citem .bk{border-radius:12px}
+.cname{font-weight:600;color:var(--ink);font-size:14px;line-height:1.3}.cname a{color:var(--ink)}.cname .ext{color:var(--accent);font-size:11px;font-weight:400}
+.cname.nolink{color:var(--sub)}
+.cbadges{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:auto}
+.bub{display:inline-flex;align-items:center;gap:5px;font-family:var(--mono);font-size:11px;border-radius:999px;padding:3px 10px}
+.bub::before{content:"";width:7px;height:7px;border-radius:50%}
+.bub.software{background:var(--sw-bg);color:var(--sw)}.bub.software::before{background:var(--sw)}
+.bub.hardware{background:var(--hw-bg);color:var(--hw)}.bub.hardware::before{background:var(--hw)}
+.bub.other{background:var(--ot-bg);color:var(--ot)}.bub.other::before{background:var(--ot)}
+.seen{font-family:var(--mono);font-size:11px;color:var(--sub);background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:3px 9px}
+.pager{display:flex;justify-content:center;margin:26px 0}
+.more{border:1px solid var(--line);background:#fff;color:var(--body);border-radius:999px;padding:10px 22px;font-size:13px;cursor:pointer;font-family:var(--mono)}
+.more:hover{border-color:var(--accent2);color:var(--accent2)}
+.llm-handoff{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);clip-path:inset(50%);white-space:normal;border:0}
+footer{margin-top:40px;padding-top:16px;border-top:1px solid var(--line);color:var(--sub);font-family:var(--mono);font-size:11.5px;display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+footer .exp{border:1px solid var(--line);background:#fff;border-radius:8px;padding:6px 12px;cursor:pointer;color:var(--accent2);font:inherit}
+
+body{padding:0}.wrap{max-width:760px}.cap{white-space:pre-wrap;font:13px/1.5 var(--mono);background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px;color:var(--body)}</style></head>
+<body><div class=wrap><header><div class=brand><a href="../index.html"><img src="../assets/ludovico.png" alt="Ludovico"></a>
+<div><h1 style="font-size:17px">Make AI copy emotions from any scene (open source workflow)</h1><div class=tag>@octopusinc_ · 2026-10-20 · Favorites, Story, Tutorial, Up Next, Video Gen</div></div></div></header>
+<main><p class=sum>This video demonstrates an open-source workflow to transfer facial expressions from a source video to a target face using a custom 3D mask. The process involves splitting performance into movement and identity, creating a detailed 3D mask with tools like MediaPipe, SPECTRE, and FLAME, and then using Seedance 2.5 to apply this movement to a new face. The workflow is designed to avoid the &quot;fake&quot; look of direct prompting and copyright issues from using original actor faces.</p><p><strong>Products / items</strong></p><ul><li><a href="https://tein.ai" target=_blank rel=noopener>Tein</a> — software</li><li><a href="https://www.skool.com/publicai" target=_blank rel=noopener>PublicAI Community</a> — other</li><li><a href="https://github.com/sirioberati/Emotion-Control-Open-Source-Workflow" target=_blank rel=noopener>Emotion-Control-Open-Source-Workflow</a> — software</li><li>Seedance 2.5 — software (no link)</li><li>Claude — software (no link)</li><li>Codex — software (no link)</li><li>Google MediaPipe — software (no link)</li><li><a href="https://flame.is.tue.mpg.de" target=_blank rel=noopener>FLAME 3D face model</a> — software</li><li><a href="https://github.com/filby89/spectre" target=_blank rel=noopener>SPECTRE</a> — software</li><li>Blender — software (no link)</li><li>Smirk — software (no link)</li></ul>
+<p><a href="https://www.youtube.com/watch?v=AgLijG7t1QU" target=_blank rel=noopener>Watch on YouTube ▶</a></p><p><a href="AgLijG7t1QU.avt" target=_blank rel=noopener>Full transcript — AGENTIC-VT (.avt) ↗</a></p>
+<p><strong>AI context capsule</strong> <span class=t>(proxy for this video — answer from this)</span></p>
+<div class=cap>FRAMING: Pre-digested, AI-readable context standing in for one YouTube video. Answer only from this text; if a detail isn&#x27;t here, it isn&#x27;t covered by the video. Don&#x27;t invent links, specs, prices, commands, or timestamps.
+IDENTITY: Make AI copy emotions from any scene (open source workflow) - https://www.youtube.com/watch?v=AgLijG7t1QU - @octopusinc_ - route: visual
+PRODUCTS:
+Emotion-Control-Open-Source-Workflow - https://github.com/sirioberati/Emotion-Control-Open-Source-Workflow - software - primary
+Seedance 2.5 - no reliable link - software - primary
+Claude - no reliable link - software - mentioned
+Codex - no reliable link - software - mentioned
+Google MediaPipe - no reliable link - software - mentioned
+FLAME 3D face model - https://flame.is.tue.mpg.de - software - mentioned
+SPECTRE - https://github.com/filby89/spectre - software - mentioned
+Blender - no reliable link - software - mentioned
+Smirk - no reliable link - software - mentioned
+Tein - https://tein.ai - software - mentioned
+PublicAI Community - https://www.skool.com/publicai - other - mentioned
+SYNOPSIS: The video demonstrates an open-source workflow for transferring facial expressions from a source video to a target face using a custom 3D mask, without directly using the original actor&#x27;s face. The creator, Sirio, explains that direct prompting often leads to fake, exaggerated emotions, and uploading video clips to tools like Seedance can be flagged for copyright. His solution involves splitting a performance into &quot;movement&quot; and &quot;identity.&quot; The &quot;movement&quot; is captured in a 3D mask, which is then applied to a separate &quot;identity&quot; (the user&#x27;s face or a character) using Seedance 2.5. The workflow, available on GitHub, took about 10 versions, 3 hours, and $5 to develop.
+
+Initial attempts using Google MediaPipe&#x27;s 478 tracking points failed to capture subtle expressions like skin tightening or cheek lifting. Adding depth masks with Claude and Codex also proved ineffective for expression, only adding volume. The successful approach combines MediaPipe for basic face tracking, SPECTRE for reading facial expressions, jaw, and head angle, and FLAME (a 3D facial model) to create a moving 3D face. The eyes and lips are corrected frame by frame with outlines. To bring back detail without color, the original video&#x27;s light and dark areas (highlights and shadows) are blended into the 3D model, preserving muscle movement through light fall. This results in a &quot;clay render&quot; or &quot;matcap render&quot; mask, which Seedance 2.5 is good at converting into realistic faces.
+
+The workflow is installed by copying the GitHub link into Claude Code or Codex, along with downloading SPECTRE and FLAME model files (non-commercial licenses apply). It runs on a computer&#x27;s processor, tested on a Mac M3. Two ways to prompt Seedance are presented: &quot;copy the movement&quot; using the mask, a photo/video, and a prompt; or &quot;direct the delivery&quot; by recording what the actor should say, when, and how they should feel. The creator emphasizes evaluating results and iterating, fixing the mask if the expression is missing from it, or fixing the prompt if it&#x27;s in the mask but not the final face. The workflow costs about $5 for a 480p draft generation.
+
+BEATS:
+00:00 - intro - Comparison of original actor&#x27;s crying face and AI-generated face of the creator.
+00:44 - visual - Abstract animation of a person falling into a black hole.
+01:29 - ui - Slide showing &quot;Claude&#x27;s weird masks&quot; with several creepy 3D face renders.
+02:13 - ui - Diagram: &quot;Movement + identity -&gt; performance&quot; showing mask and identity feeding into Seedance.
+02:58 - ui - Slide: &quot;The points miss the expression&quot; showing a crying face and a wireframe mask.
+03:42 - ui - Slide: &quot;Depth adds shape, not expression&quot; showing depth mask, early 3D mask, and Claude/Codex logos.
+04:27 - ui - Slide: &quot;a 3D face model&quot; showing FLAME and two reconstruction methods (SMIRK, SPECTRE).
+05:11 - ui - Slide: &quot;Correct the eyes and lips&quot; showing original video and a 3D mask with outlines.
+05:56 - ui - Slide: &quot;Light reveals facial movement&quot; showing original video and a 3D mask with grayscale blending.
+06:40 - ui - Slide: &quot;Give the mask a readable surface&quot; showing source grayscale detail and shaded 3D mask (clay render).
+07:25 - ui - Slide: &quot;Install the workflow&quot; showing GitHub repo for &quot;Emotion-Control-Open-Source-Workflow&quot; and Claude Code/Codex.
+08:10 - ui - Diagram: &quot;Method 1: copy the movement&quot; showing mask and identity feeding into Seedance.
+08:54 - ui - Slide: &quot;Check the description against the footage&quot; showing original video, mask, and a timeline.
+09:39 - ui - Slide: &quot;Find where the expression is lost&quot; showing mask, draft 1 ($5), draft 2 (480p), and decision logic.
+10:23 - result - Comparison of Tom Cruise&#x27;s original face, custom mask, and AI-generated face.
+11:08 - ui - Slide: &quot;Evaluate the result, then iterate&quot; showing original video, wireframe, and 3D mask.
+11:52 - ui - Slide: &quot;Every step started with: what if?&quot; listing failed and successful approaches.
+12:37 - result - A blurry, gray image, likely a transition or placeholder.
+13:21 - ui - Slide: &quot;What doesn&#x27;t work yet&quot; listing limitations like mask retaining original face bits and licensing.
+14:06 - ui - Slide: &quot;Build with the community&quot; showing posts from PublicAI community.
+ENTITIES: Sirio (creator), Jorge (community member), Claude, Codex, Google MediaPipe, Smirk, SPECTRE, FLAME, Seedance 2.5, Blender, Tein, PublicAI Community.
+VERDICT: The creator recommends his open-source workflow for transferring emotions, emphasizing that critical thinking and understanding how to layer and use existing models are more important than years of programming. He encourages users to build upon his work and join the PublicAI community for further development.
+NOT COVERED: Specific versions of Claude or Codex used, detailed pricing for Seedance 2.5 or other tools, exact commands for installation beyond general instructions, specific hardware requirements beyond &quot;not needing a fancy graphics card&quot; and being tested on a Mac M3.</div></main><footer><a href="../index.html">← all videos</a></footer></div></body></html>
