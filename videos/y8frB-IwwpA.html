@@ -1,0 +1,116 @@
+<!doctype html><html lang=en><head><meta charset=utf-8>
+<meta name=viewport content="width=device-width,initial-scale=1"><title>Create Custom AI Voices Without Paying for a Service! (Full Install Guide) — Ludovico</title>
+<link rel="icon" type="image/png" href="../assets/favicon.png"><link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<style>
+:root{--bg:#faf9f5;--card:#fff;--ink:#15140f;--body:#44423a;--sub:#7a776c;--line:#e7e3d8;
+--accent:#c8541f;--accent2:#1f7a52;--mono:ui-monospace,Menlo,Consolas,monospace;
+--sw:#1f7a52;--sw-bg:rgba(31,122,82,.10);--hw:#c8541f;--hw-bg:rgba(200,84,31,.10);--ot:#7a776c;--ot-bg:rgba(122,119,108,.12)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--body);
+font:15px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px 60px}
+.hide{display:none!important}
+header{position:sticky;top:0;z-index:5;background:rgba(250,249,245,.92);backdrop-filter:blur(10px);
+border-bottom:1px solid var(--line);margin:0 -20px 18px;padding:14px 20px}
+.brand{display:flex;align-items:center;gap:12px}
+.brand img{width:40px;height:40px;border-radius:9px;image-rendering:pixelated;border:1px solid var(--line)}
+.brand h1{margin:0;font-size:21px;color:var(--ink);letter-spacing:-.01em}.brand .tag{color:var(--sub);font-size:13px}
+.tabs{display:flex;gap:6px;margin-left:auto}
+.tab{border:1px solid var(--line);background:var(--card);color:var(--body);border-radius:999px;padding:6px 16px;font-size:13px;cursor:pointer}
+.tab.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.controls{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:6px 0 12px}
+.controls input.q{flex:1;min-width:200px;padding:9px 13px;border:1px solid var(--line);border-radius:10px;background:#fff;font-size:14px}
+select{padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:#fff;font-size:13px}
+.pills{display:flex;gap:6px;flex-wrap:wrap;margin:2px 0 16px}
+.pill{border:1px solid var(--line);background:#fff;color:var(--sub);border-radius:999px;padding:4px 12px;font-size:12px;cursor:pointer;font-family:var(--mono)}
+.pill.on{background:var(--sw-bg);border-color:var(--accent2);color:var(--accent2)}
+.pill.tp.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.count{color:var(--sub);font-size:12px;font-family:var(--mono);margin-left:4px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:18px}
+.catgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+/* flip card shell */
+.flip{position:relative}
+.fi{position:relative;transition:transform .55s cubic-bezier(.2,.8,.2,1);transform-style:preserve-3d}
+.flip.flipped .fi{transform:rotateY(180deg)}
+.fc{backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.bk{position:absolute;inset:0;transform:rotateY(180deg);backface-visibility:hidden;-webkit-backface-visibility:hidden;
+background:var(--card);border:1px solid var(--accent2);border-radius:14px;overflow:auto;padding:12px 13px;display:flex;flex-direction:column;gap:8px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;transition:box-shadow .15s}
+.card.flip{overflow:visible}.card .fc{display:flex;flex-direction:column;flex:1;border-radius:14px;overflow:hidden;background:var(--card);border:1px solid var(--line);cursor:pointer}
+.card.flip:hover{box-shadow:0 6px 24px rgba(0,0,0,.07)}
+.thumb{position:relative;aspect-ratio:16/9;background:#eee;overflow:hidden;display:block}
+.thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.thumb .ov{position:absolute;inset:auto 0 0 0;padding:26px 12px 10px;color:#fff;font-weight:600;font-size:14px;background:linear-gradient(transparent,rgba(0,0,0,.82))}
+.cbody{padding:12px 14px 14px;display:flex;flex-direction:column;gap:8px;flex:1}
+.meta{font-family:var(--mono);font-size:11px;color:var(--sub)}.sum{font-size:13.5px;color:var(--body)}
+.items{display:flex;gap:5px;flex-wrap:wrap}
+.item{font-size:11.5px;border:1px solid var(--line);border-radius:6px;padding:2px 8px;background:#fff}
+.item.hw{border-color:rgba(200,84,31,.4)}
+.tagrow{display:flex;gap:5px;flex-wrap:wrap;align-items:center;margin-top:auto}
+.t{font-family:var(--mono);font-size:10.5px;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:2px 7px;color:var(--sub)}
+.edit{margin-left:auto;font-family:var(--mono);font-size:11px;color:var(--accent2);border:1px solid var(--line);border-radius:6px;padding:2px 9px;cursor:pointer;background:#fff}
+.edit:hover{border-color:var(--accent2)}
+/* editor back */
+.bk h4{margin:0 0 2px;font-size:12px;font-family:var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--sub)}
+.erow{display:grid;grid-template-columns:1fr 1.3fr auto auto;gap:4px;align-items:center}
+.erow input{padding:5px 7px;border:1px solid var(--line);border-radius:6px;font-size:12px;min-width:0}
+.erow select{padding:4px 4px;font-size:11px}
+.erow .del{border:1px solid var(--line);background:#fff;border-radius:6px;cursor:pointer;color:var(--accent);padding:3px 7px}
+.ebtns{display:flex;gap:6px;margin-top:auto;padding-top:6px}
+.ebtns button{font-family:var(--mono);font-size:11px;border-radius:7px;padding:6px 12px;cursor:pointer;border:1px solid var(--line);background:#fff}
+.ebtns .save{background:var(--accent2);color:#fff;border-color:var(--accent2)}
+.addrow{font-family:var(--mono);font-size:11px;color:var(--accent2);cursor:pointer;align-self:flex-start;background:none;border:0;padding:2px 0}
+/* catalogue card */
+.citem{position:relative}
+.citem .fc{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:13px 14px;display:flex;flex-direction:column;gap:9px;min-height:84px;cursor:pointer}
+.citem .bk{border-radius:12px}
+.cname{font-weight:600;color:var(--ink);font-size:14px;line-height:1.3}.cname a{color:var(--ink)}.cname .ext{color:var(--accent);font-size:11px;font-weight:400}
+.cname.nolink{color:var(--sub)}
+.cbadges{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:auto}
+.bub{display:inline-flex;align-items:center;gap:5px;font-family:var(--mono);font-size:11px;border-radius:999px;padding:3px 10px}
+.bub::before{content:"";width:7px;height:7px;border-radius:50%}
+.bub.software{background:var(--sw-bg);color:var(--sw)}.bub.software::before{background:var(--sw)}
+.bub.hardware{background:var(--hw-bg);color:var(--hw)}.bub.hardware::before{background:var(--hw)}
+.bub.other{background:var(--ot-bg);color:var(--ot)}.bub.other::before{background:var(--ot)}
+.seen{font-family:var(--mono);font-size:11px;color:var(--sub);background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:3px 9px}
+.pager{display:flex;justify-content:center;margin:26px 0}
+.more{border:1px solid var(--line);background:#fff;color:var(--body);border-radius:999px;padding:10px 22px;font-size:13px;cursor:pointer;font-family:var(--mono)}
+.more:hover{border-color:var(--accent2);color:var(--accent2)}
+.llm-handoff{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);clip-path:inset(50%);white-space:normal;border:0}
+footer{margin-top:40px;padding-top:16px;border-top:1px solid var(--line);color:var(--sub);font-family:var(--mono);font-size:11.5px;display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+footer .exp{border:1px solid var(--line);background:#fff;border-radius:8px;padding:6px 12px;cursor:pointer;color:var(--accent2);font:inherit}
+
+body{padding:0}.wrap{max-width:760px}.cap{white-space:pre-wrap;font:13px/1.5 var(--mono);background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px;color:var(--body)}</style></head>
+<body><div class=wrap><header><div class=brand><a href="../index.html"><img src="../assets/ludovico.png" alt="Ludovico"></a>
+<div><h1 style="font-size:17px">Create Custom AI Voices Without Paying for a Service! (Full Install Guide)</h1><div class=tag>@octopusinc_ · 2026-10-19 · Voice Gen</div></div></div></header>
+<main><p class=sum>This video provides a detailed guide on installing and running Zonos 2, a text-to-speech AI tool, as a standalone Windows application using NVIDIA CUDA. It covers the manual installation process, including setting up Python with UV, installing the CUDA Windows engine, and downloading GGUF models from Hugging Face. The tool allows users to generate speech, use voice presets, and control emotions, with a &quot;cloning&quot; feature that creates similar-sounding voices rather than exact replicas.</p><p><strong>Products / items</strong></p><ul><li><a href="https://codeberg.org/Cognibuild/GGF-Zonos2" target=_blank rel=noopener>Zonos 2</a> — software</li><li><a href="https://getgoingfast.pro" target=_blank rel=noopener>Get Going Fast</a> — software</li><li>UV — software (no link)</li><li>Hugging Face — software (no link)</li><li>Git — software (no link)</li><li>Python — software (no link)</li><li>NVIDIA CUDA — hardware (no link)</li><li>Vulcan — other (no link)</li><li><a href="https://www.cognibuild.ai" target=_blank rel=noopener>Cognibuild</a> — other</li><li><a href="https://codeberg.org/Cognibuild/GGF-Zonos2" target=_blank rel=noopener>GGF Zonos2</a> — software</li></ul>
+<p><a href="https://www.youtube.com/watch?v=y8frB-IwwpA" target=_blank rel=noopener>Watch on YouTube ▶</a></p><p><a href="y8frB-IwwpA.avt" target=_blank rel=noopener>Full transcript — AGENTIC-VT (.avt) ↗</a></p>
+<p><strong>AI context capsule</strong> <span class=t>(proxy for this video — answer from this)</span></p>
+<div class=cap>FRAMING: Pre-digested, AI-readable context standing in for one YouTube video. Answer only from this text; if a detail isn&#x27;t here, it isn&#x27;t covered by the video. Don&#x27;t invent links, specs, prices, commands, or timestamps.
+IDENTITY: Create Custom AI Voices Without Paying for a Service! (Full Install Guide) - https://www.youtube.com/watch?v=y8frB-IwwpA - @octopusinc_ - route: visual
+PRODUCTS:
+Zonos 2 - https://codeberg.org/Cognibuild/GGF-Zonos2 - software - primary
+Get Going Fast - https://getgoingfast.pro - software - mentioned
+SYNOPSIS: The video demonstrates a manual installation of Zonos 2, a text-to-speech AI tool, on Windows for local use with NVIDIA CUDA. The creator, Gary from Get Going Fast, explains that Zonos 2 is available as a standalone Windows application, unlike previous Linux or ComfyUI versions. The installation is described as moderately difficult. The process involves cloning the GGF-Zonos2 repository from Codeberg, setting up a Python 3.11 virtual environment using UV (an improved pip alternative), installing dependencies from `requirements.txt`, and downloading the native Windows engine release. A crucial step is downloading GGUF models (GigaGaf, DAC, language encoder) from Hugging Face, specifically from the Zyphra Zonos2-GGUF repository, and placing them in a newly created &#x27;models&#x27; folder within the Zonos 2 directory. The video emphasizes using CUDA for acceleration, as the original repository&#x27;s Vulcan implementation caused unstable audio. The tool&#x27;s UI, accessible via a local web server (http://127.0.0.1:7865), allows users to input text, select voice presets (American man, American woman, British woman), upload reference audio for &quot;cloning&quot; (which is described as creating a similar voice rather than an exact clone), and adjust emotion sliders (joyful, sad, surprised, angry). The creator notes that true voice cloning for local AI is challenging, and his method involves combining and experimenting with different voices to achieve a desired sound. He also mentions using Zonos 2 to clone the voice of his avatar, Liz, created with LTX 2.5. For an easier setup, Get Going Fast offers automated installers for members.
+BEATS:
+00:00 - intro - Creator introduces Zonos 2 for Windows, a standalone application for voice creation and cloning.
+01:20 - ui - The creator navigates the Codeberg repository for GGF-Zonos2, showing the commit history and README.
+02:41 - demo - Demonstration of the Zonos 2 UI, showing text input, voice presets, reference audio upload, and expression controls.
+04:01 - intro - Creator explains his method for creating custom AI voices by experimenting and combining different voice elements.
+05:22 - ui - The Get Going Fast website is shown, highlighting Zonos 2 and its features, including help menus and an avatar named Liz.
+06:43 - setup - The manual installation instructions on Codeberg are displayed, detailing steps for git clone, Python environment, and dependencies.
+08:03 - terminal - Command line interface (CMD) is shown, preparing for directory creation.
+09:24 - terminal - `git clone https://codeberg.org/Cognibuild/GGF-Zonos2.git` command is executed in CMD.
+10:45 - terminal - `uv venv --managed-python --python 3.11 .venv` command is executed to create a virtual environment.
+13:26 - setup - The Codeberg instructions are shown again, specifically the `uv pip install` command for dependencies.
+14:47 - terminal - Output of `uv pip install` command, showing installed Python packages.
+17:28 - file_explorer - Windows File Explorer showing the downloaded `GGF-Zonos2-native-v0.5.2-windows-x64.zip` file.
+18:49 - terminal - `certutil -hashfile &quot;GGF-Zonos2-native-v0.5.2-windows-x64.zip&quot; SHA256` command is executed to verify the file hash.
+20:09 - file_explorer - Windows File Explorer showing the extracted `GGF-Zonos2` folder contents.
+21:30 - website - Hugging Face page for Zyphra Zonos2-GGUF models is displayed, showing various quantization options.
+22:51 - website - Hugging Face page for Zyphra Zonos2-GGUF models is displayed, with the creator explaining model quantization.
+24:11 - result - Zonos 2 UI after successful installation, demonstrating text-to-speech generation.
+25:32 - outro - Creator concludes the video, offering Get Going Fast membership for easier installation.
+ENTITIES: Gary (creator), Liz (avatar), Cognibuild (company), Get Going Fast (platform), Zonos 2 (software), UV (software), Git (software), Python (software), NVIDIA CUDA (hardware), Vulcan (software), Hugging Face (platform), LTX 2.5 (software).
+VERDICT: The creator recommends Zonos 2 for creating custom AI voices, emphasizing its utility for video production. He highlights the &quot;cloning&quot; feature for creating similar voices and the emotion controls. While the manual installation is complex, he offers an easier, automated installation through Get Going Fast membership.
+NOT COVERED: Specific pricing for Zonos 2 as a one-time purchase, detailed comparisons of Zonos 2&#x27;s voice quality against other text-to-speech tools, or the exact system requirements beyond NVIDIA CUDA and 12GB free space.</div></main><footer><a href="../index.html">← all videos</a></footer></div></body></html>
