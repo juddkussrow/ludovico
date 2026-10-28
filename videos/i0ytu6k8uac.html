@@ -1,0 +1,126 @@
+<!doctype html><html lang=en><head><meta charset=utf-8>
+<meta name=viewport content="width=device-width,initial-scale=1"><title>I Built My Own TV Operating System With Claude Code — Ludovico</title>
+<link rel="icon" type="image/png" href="../assets/favicon.png"><link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<style>
+:root{--bg:#faf9f5;--card:#fff;--ink:#15140f;--body:#44423a;--sub:#7a776c;--line:#e7e3d8;
+--accent:#c8541f;--accent2:#1f7a52;--mono:ui-monospace,Menlo,Consolas,monospace;
+--sw:#1f7a52;--sw-bg:rgba(31,122,82,.10);--hw:#c8541f;--hw-bg:rgba(200,84,31,.10);--ot:#7a776c;--ot-bg:rgba(122,119,108,.12)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--body);
+font:15px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px 60px}
+.hide{display:none!important}
+header{position:sticky;top:0;z-index:5;background:rgba(250,249,245,.92);backdrop-filter:blur(10px);
+border-bottom:1px solid var(--line);margin:0 -20px 18px;padding:14px 20px}
+.brand{display:flex;align-items:center;gap:12px}
+.brand img{width:40px;height:40px;border-radius:9px;image-rendering:pixelated;border:1px solid var(--line)}
+.brand h1{margin:0;font-size:21px;color:var(--ink);letter-spacing:-.01em}.brand .tag{color:var(--sub);font-size:13px}
+.tabs{display:flex;gap:6px;margin-left:auto}
+.tab{border:1px solid var(--line);background:var(--card);color:var(--body);border-radius:999px;padding:6px 16px;font-size:13px;cursor:pointer}
+.tab.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.controls{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:6px 0 12px}
+.controls input.q{flex:1;min-width:200px;padding:9px 13px;border:1px solid var(--line);border-radius:10px;background:#fff;font-size:14px}
+select{padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:#fff;font-size:13px}
+.pills{display:flex;gap:6px;flex-wrap:wrap;margin:2px 0 16px}
+.pill{border:1px solid var(--line);background:#fff;color:var(--sub);border-radius:999px;padding:4px 12px;font-size:12px;cursor:pointer;font-family:var(--mono)}
+.pill.on{background:var(--sw-bg);border-color:var(--accent2);color:var(--accent2)}
+.pill.tp.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.count{color:var(--sub);font-size:12px;font-family:var(--mono);margin-left:4px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:18px}
+.catgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+/* flip card shell */
+.flip{position:relative}
+.fi{position:relative;transition:transform .55s cubic-bezier(.2,.8,.2,1);transform-style:preserve-3d}
+.flip.flipped .fi{transform:rotateY(180deg)}
+.fc{backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.bk{position:absolute;inset:0;transform:rotateY(180deg);backface-visibility:hidden;-webkit-backface-visibility:hidden;
+background:var(--card);border:1px solid var(--accent2);border-radius:14px;overflow:auto;padding:12px 13px;display:flex;flex-direction:column;gap:8px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;transition:box-shadow .15s}
+.card.flip{overflow:visible}.card .fc{display:flex;flex-direction:column;flex:1;border-radius:14px;overflow:hidden;background:var(--card);border:1px solid var(--line);cursor:pointer}
+.card.flip:hover{box-shadow:0 6px 24px rgba(0,0,0,.07)}
+.thumb{position:relative;aspect-ratio:16/9;background:#eee;overflow:hidden;display:block}
+.thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.thumb .ov{position:absolute;inset:auto 0 0 0;padding:26px 12px 10px;color:#fff;font-weight:600;font-size:14px;background:linear-gradient(transparent,rgba(0,0,0,.82))}
+.cbody{padding:12px 14px 14px;display:flex;flex-direction:column;gap:8px;flex:1}
+.meta{font-family:var(--mono);font-size:11px;color:var(--sub)}.sum{font-size:13.5px;color:var(--body)}
+.items{display:flex;gap:5px;flex-wrap:wrap}
+.item{font-size:11.5px;border:1px solid var(--line);border-radius:6px;padding:2px 8px;background:#fff}
+.item.hw{border-color:rgba(200,84,31,.4)}
+.tagrow{display:flex;gap:5px;flex-wrap:wrap;align-items:center;margin-top:auto}
+.t{font-family:var(--mono);font-size:10.5px;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:2px 7px;color:var(--sub)}
+.edit{margin-left:auto;font-family:var(--mono);font-size:11px;color:var(--accent2);border:1px solid var(--line);border-radius:6px;padding:2px 9px;cursor:pointer;background:#fff}
+.edit:hover{border-color:var(--accent2)}
+/* editor back */
+.bk h4{margin:0 0 2px;font-size:12px;font-family:var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--sub)}
+.erow{display:grid;grid-template-columns:1fr 1.3fr auto auto;gap:4px;align-items:center}
+.erow input{padding:5px 7px;border:1px solid var(--line);border-radius:6px;font-size:12px;min-width:0}
+.erow select{padding:4px 4px;font-size:11px}
+.erow .del{border:1px solid var(--line);background:#fff;border-radius:6px;cursor:pointer;color:var(--accent);padding:3px 7px}
+.ebtns{display:flex;gap:6px;margin-top:auto;padding-top:6px}
+.ebtns button{font-family:var(--mono);font-size:11px;border-radius:7px;padding:6px 12px;cursor:pointer;border:1px solid var(--line);background:#fff}
+.ebtns .save{background:var(--accent2);color:#fff;border-color:var(--accent2)}
+.addrow{font-family:var(--mono);font-size:11px;color:var(--accent2);cursor:pointer;align-self:flex-start;background:none;border:0;padding:2px 0}
+/* catalogue card */
+.citem{position:relative}
+.citem .fc{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:13px 14px;display:flex;flex-direction:column;gap:9px;min-height:84px;cursor:pointer}
+.citem .bk{border-radius:12px}
+.cname{font-weight:600;color:var(--ink);font-size:14px;line-height:1.3}.cname a{color:var(--ink)}.cname .ext{color:var(--accent);font-size:11px;font-weight:400}
+.cname.nolink{color:var(--sub)}
+.cbadges{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:auto}
+.bub{display:inline-flex;align-items:center;gap:5px;font-family:var(--mono);font-size:11px;border-radius:999px;padding:3px 10px}
+.bub::before{content:"";width:7px;height:7px;border-radius:50%}
+.bub.software{background:var(--sw-bg);color:var(--sw)}.bub.software::before{background:var(--sw)}
+.bub.hardware{background:var(--hw-bg);color:var(--hw)}.bub.hardware::before{background:var(--hw)}
+.bub.other{background:var(--ot-bg);color:var(--ot)}.bub.other::before{background:var(--ot)}
+.seen{font-family:var(--mono);font-size:11px;color:var(--sub);background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:3px 9px}
+.pager{display:flex;justify-content:center;margin:26px 0}
+.more{border:1px solid var(--line);background:#fff;color:var(--body);border-radius:999px;padding:10px 22px;font-size:13px;cursor:pointer;font-family:var(--mono)}
+.more:hover{border-color:var(--accent2);color:var(--accent2)}
+.llm-handoff{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);clip-path:inset(50%);white-space:normal;border:0}
+footer{margin-top:40px;padding-top:16px;border-top:1px solid var(--line);color:var(--sub);font-family:var(--mono);font-size:11.5px;display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+footer .exp{border:1px solid var(--line);background:#fff;border-radius:8px;padding:6px 12px;cursor:pointer;color:var(--accent2);font:inherit}
+
+body{padding:0}.wrap{max-width:760px}.cap{white-space:pre-wrap;font:13px/1.5 var(--mono);background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px;color:var(--body)}</style></head>
+<body><div class=wrap><header><div class=brand><a href="../index.html"><img src="../assets/ludovico.png" alt="Ludovico"></a>
+<div><h1 style="font-size:17px">I Built My Own TV Operating System With Claude Code</h1><div class=tag>@octopusinc_ · 2026-10-21 · Hardware</div></div></div></header>
+<main><p class=sum>The video demonstrates how to use Claude Code to customize a TCL Google TV&#x27;s operating system, replacing the default home screen with a custom app. It covers connecting Claude Code to the TV via Wi-Fi, enabling USB debugging, and then using MagicPath and Mobbin to design new UI layouts. The process also integrates Rive CLI for dynamic interactions and allows for style replication from external articles.</p><p><strong>Products / items</strong></p><ul><li><a href="https://claude.com/claude-code" target=_blank rel=noopener>Claude Code</a> — software</li><li><a href="https://magicpath.ai" target=_blank rel=noopener>MagicPath</a> — software</li><li><a href="https://mobbin.com" target=_blank rel=noopener>Mobbin</a> — software</li><li><a href="https://rive.app/docs/cli/agents" target=_blank rel=noopener>Rive CLI</a> — software</li><li><a href="https://github.com/morluto/rea" target=_blank rel=noopener>REA (Reverse Engineer Anything)</a> — software</li><li>TCL Google TV — hardware (no link)</li><li><a href="https://typesafe.ai" target=_blank rel=noopener>TypeSafe AI</a> — software</li><li><a href="https://x.com" target=_blank rel=noopener>X (formerly Twitter)</a> — software</li><li><a href="https://www.youtube.com" target=_blank rel=noopener>YouTube</a> — software</li><li>Discord — software (no link)</li></ul>
+<p><a href="https://www.youtube.com/watch?v=i0ytu6k8uac" target=_blank rel=noopener>Watch on YouTube ▶</a></p><p><a href="i0ytu6k8uac.avt" target=_blank rel=noopener>Full transcript — AGENTIC-VT (.avt) ↗</a></p>
+<p><strong>AI context capsule</strong> <span class=t>(proxy for this video — answer from this)</span></p>
+<div class=cap>FRAMING: Pre-digested, AI-readable context standing in for one YouTube video. Answer only from this text; if a detail isn&#x27;t here, it isn&#x27;t covered by the video. Don&#x27;t invent links, specs, prices, commands, or timestamps.
+IDENTITY: I Built My Own TV Operating System With Claude Code - https://www.youtube.com/watch?v=i0ytu6k8uac - @octopusinc_ - route: visual
+PRODUCTS:
+Claude Code - https://claude.com/claude-code - software - primary
+MagicPath - https://magicpath.ai - software - primary
+Mobbin - https://mobbin.com - software - primary
+Rive CLI - https://rive.app/docs/cli/agents - software - primary
+REA (Reverse Engineer Anything) - https://github.com/morluto/rea - software - mentioned
+TCL Google TV - no reliable link - hardware - primary
+TypeSafe AI - https://typesafe.ai - software - mentioned
+X (formerly Twitter) - https://x.com - software - mentioned
+YouTube - https://www.youtube.com - software - mentioned
+Discord - no reliable link - software - mentioned
+SYNOPSIS: The video demonstrates how to use Claude Code to customize a TCL Google TV. The process begins by connecting the computer and TV to the same Wi-Fi network and then pasting a query and a photo of the TV (preferably showing OS information) into Claude Code. Claude Code identifies the TV as a TCL running Android TV OS 14 and provides instructions for enabling USB debugging and wireless debugging on the TV. After setup, Claude Code can generate a custom home screen app to replace the Google TV Home. The creator shows an initial &quot;clunky&quot; custom home screen and a &quot;chicken laying eggs&quot; themed one. The video then transitions to using MagicPath, a canvas mode for AI agents, to refine the UI. The original TV interface is imported into MagicPath. Mobbin, a database of app and website screens, is integrated via its MCP (Mobbin Content Platform) to allow Claude Code to find and suggest UI improvements. The creator prompts Claude Code to create two new variants of the Google TV home component based on Mobbin findings, showcasing different layouts with scrollable images and categorized content. For dynamic interactions, the Rive CLI is introduced, allowing for features like background switchers and subtle button toggles. The creator demonstrates implementing a glow effect and particle animations inspired by a post on X. Finally, the video shows how to copy a design style directly from an article by Nathan Clark into MagicPath, resulting in a clean, customizable home screen with various app icons, settings, and layout options. A &quot;Claude&quot; tab is added to the navigation bar, which opens a browser to log into Claude on the TV. The process concludes by showing how to revert the TV to its original state by disabling USB debugging and prompting Claude Code to restore the original home screen.
+BEATS:
+00:00 - intro - X post showing &quot;vibecoded&quot; TV with Claude, removing bloatware and ads, inspired by Apple TV.
+00:37 - intro - X post about &quot;Reverse Engineering: How to Get Anything for FREE With Most Dangerous Repo &amp; Opus 5.5 (Full Course)&quot; by Codila.
+01:15 - intro - X post showing various &quot;Craft&quot; apps (PhotoCraft, VectorCraft, FilmCraft) built with Claude Opus 5.5 based on reverse engineering.
+01:52 - intro - Creator speaking to camera, introducing the topic of reverse engineering smart TVs with AI.
+02:30 - ui - X post by Codila with a detailed prompt for setting up Claude Code to connect to a smart TV.
+03:07 - ui - Claude Code interface showing detection of &quot;TCL running Android TV OS 14&quot; and instructions for ADB setup.
+03:45 - ui - Claude Code output detailing steps to enable USB debugging and &quot;Always allow from this computer&quot; on the TV.
+04:22 - ui - TypeSafe AI website, showing its playground and quickstart guide, mentioned for speeding up decision-making paths.
+05:00 - ui - Screenshot of a custom TV home screen generated by Claude Code, showing app icons like Apple TV, Disney+, Netflix.
+05:37 - hardware - TCL Google TV displaying the Apple TV logo, demonstrating a custom app launch.
+06:15 - ui - Claude Code interface with MagicPath plugin installation steps, showing how to connect MagicPath to Claude Code.
+06:53 - ui - Mobbin website, displaying categories and examples of app screens for UI inspiration.
+07:30 - ui - MagicPath interface showing various streaming service layouts (HBO Max, Paramount+, Netflix) from Mobbin.
+08:08 - ui - MagicPath interface displaying two new custom Google TV home screen variants created with Mobbin findings.
+08:45 - ui - X post by Jerry showing a TV UI with dynamic interactions and background switching using Rive app.
+09:23 - ui - Claude Code interface with Rive CLI update and suggestions for improving interaction design in MagicPath.
+10:00 - ui - MagicPath interface showing a custom home screen with Rive-powered hover animations and transitions.
+10:38 - ui - X post by Nathan Clark titled &quot;I gave my Samsung Frame a new home screen,&quot; used as a style reference.
+11:15 - ui - MagicPath interface displaying a custom home screen variant based on Nathan Clark&#x27;s article, with various app icons and settings.
+11:53 - ui - Claude Code interface showing instructions for reverting the TV to its original state and disabling USB debugging.
+ENTITIES: Simba, Codila, Ryan Doyle, Jerry, Nathan Clark, Lukas Margerie, Google, Apple, Adobe, Mario, Call of Duty, Roblox, Minecraft, GTA, Stripe, Big Buck Bunny.
+VERDICT: The creator recommends using Claude Code with tools like MagicPath, Mobbin, and Rive CLI to build and customize a smart TV operating system, highlighting the ease of setup and the ability to revert changes.
+NOT COVERED: Specific pricing for any of the tools, detailed code examples, performance benchmarks beyond general statements, or long-term stability of the custom OS.</div></main><footer><a href="../index.html">← all videos</a></footer></div></body></html>
