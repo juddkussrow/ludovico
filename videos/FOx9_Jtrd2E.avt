@@ -1,0 +1,128 @@
+AGENTIC-VT 1.0
+
+[metadata]
+title: Give Hermes Agent Graph Memory in Two Commands
+channel: @octopusinc_
+duration: 05:55
+source: https://www.youtube.com/watch?v=FOx9_Jtrd2E
+upload_date: 20261019
+transcript_source: captions+frames
+route: visual
+
+---
+
+[00:00] [scene:intro]
+VISUAL: Brandon Minnick introduces the video, with "cognee" logo on screen.
+AUDIO: 'Today, I\'m going to equip a fully autonomous agent with the same great graph memory from Cogni that we know and love. Multi-pass playback, persistent knowledge graph, memory that persists even after the agent terminates. And here is every line of code for this'
+
+[00:13] [scene:ui]
+VISUAL: Hermes Agent v0.20.0 terminal interface showing available tools and skills.
+AUDIO: 'integration. My name is Brandon Minnick. Let\'s begin. Thank you to Cogni for sponsoring this video. This is an open source Hermes agent. It works on'
+
+[00:26] [scene:ui]
+VISUAL: Terminal showing `hermes memory status` with "Provider: (none - built-in only)" and a list of installed plugins.
+AUDIO: 'your computer, uses tools, and learns from its own experiences. But what it lacks is a memory that understands connections—one that answers the question, "Who owns this? And what would break if I changed it?" However, it'
+
+[00:39] [scene:talk]
+VISUAL: 
+AUDIO: 'provides a place for such memory. This is called a memory provider, and it is a plugin interface. In agents, memory becomes a capability you provide, not a project you build, so we don\'t have to write'
+
+[00:51] [scene:demo]
+VISUAL: Terminal showing `hermes plugins install topoteretes/cognee-integrations/integrations/hermes-agent` command being executed.
+AUDIO: 'any code. Today we are adding Cogni as a memory provider for our Hermes agent. And here is the entire installation process. Only one team. Hermes clones it directly into your plugins folder'
+
+[01:03] [scene:demo]
+VISUAL: Terminal showing `hermes memory setup` command, prompting for deployment mode, dataset, auto-recall, graph improvement, and LLM API key.
+AUDIO: '. And now there\'s only one command to activate it. Choose Cogni. Select local mode. Save the existing dataset. Automatically wrap playback. Update the graph after'
+
+[01:15] [scene:talk]
+VISUAL: 
+AUDIO: 'the session ends. Enter my OpenAI API key for LLM. Choose your model. That\'s all . He himself installed the Cogni engine in his own environment for me. No pip, no'
+
+[01:27] [scene:ui]
+VISUAL: Terminal showing `hermes memory status` with "Provider: cognee" and "cognee (API key / local) - active" listed under installed plugins.
+AUDIO: 'virtual environments, no need to maintain the correct version of Python. Now let\'s confirm that Cogni is our active memory provider. And look at this. With just two teams, we'
+
+[01:39] [scene:demo]
+VISUAL: Hermes Agent session, user inputs "On the Relay platform team, Marisol Vega owns the webhooks service and the signing-key rotation runbook."
+AUDIO: 'configured Cogni as an active memory provider for Hermes. Now let\'s teach him information about our platform team. On the Relay platform team, Marisol Vega is responsible for the'
+
+[01:51] [scene:talk]
+VISUAL: 
+AUDIO: 'webhooks service and the signing key update guide . And in fact, nothing special happened. He simply replied, "Understood." and repeated the information we had just given him. And that\'s actually the point. The installed plugin'
+
+[02:04] [scene:demo]
+VISUAL: Hermes confirms understanding of the input, showing `+memory` indicating information added.
+AUDIO: 'automatically displayed the information in the Cogni session cache without any effort on my part. Let\'s take one more step. Last quarter, an update to the HMAC signing key broke replays for clients that were still caching the'
+
+[02:16] [scene:demo]
+VISUAL: User asks "Who owns the Relay webhooks service?" and Hermes correctly answers "Marisol Vega owns the Relay webhooks service."
+AUDIO: 'old key. The solution was to close both keys for 24 hours. Now a quick question. Who is responsible for the Relay Webhook service? And look at this. Hermes correctly answered: "Marisol Vega is responsible for the'
+
+[02:28] [scene:demo]
+VISUAL: User asks "Who owns the Relay webhooks service?" and Hermes correctly answers "Marisol Vega owns the Relay webhooks service."
+AUDIO: 'Relay Webhook service." Let \'s be honest, this doesn\'t prove much. I said this 30 seconds ago and it\'s still in the context window. Any chatbot will pass this test. What is truly new is'
+
+[02:41] [scene:talk]
+VISUAL: 
+AUDIO: 'completely invisible. Both requests hit the Cogni session cache . And before each step, the plugin performs background reading and adds the found information to the agent context.'
+
+[02:53] [scene:demo]
+VISUAL: User asks "Who owns the Relay webhooks service?" and Hermes correctly answers "Marisol Vega owns the Relay webhooks service."
+AUDIO: 'When an agent needs more, he has his own tools. To remember, to remember and to forget. The same three teams that run Cogito. Only now they are called by the'
+
+[03:05] [scene:ui]
+VISUAL: Blank terminal.
+AUDIO: 'agent himself. The real test comes when the context window runs out. We are already close to this. Quick retreat. During the installation of the Cogito plugin, when I chose the local'
+
+[03:17] [scene:talk]
+VISUAL: 
+AUDIO: 'option, the plugin started the Cogito server on port 8011 and connected to it as a thin client. We can see this by calling the Cogito server health check API, which'
+
+[03:30] [scene:demo]
+VISUAL: Terminal showing `curl -s http://127.0.0.1:8011/health` returning `{"status":"ready", "health":"healthy", "version":"1.4.0"}` confirming local Cognee server.
+AUDIO: 'returns a status of " ready", a status of " healthy", and we are currently using Cogito version 1.4.0. Why a local server? Because Cogito local repositories only have one writer. If we allow a busy'
+
+[03:42] [scene:demo]
+VISUAL: Terminal showing `curl -s http://127.0.0.1:8011/health` returning `{"status":"ready", "health":"healthy", "version":"1.4.0"}` confirming local Cognee server.
+AUDIO: 'agent to access them from background threads , we are one step away from a database locking error. The server is the sole owner that orchestrates all requests. It also intentionally chooses port 8011 to avoid'
+
+[03:54] [scene:talk]
+VISUAL: 
+AUDIO: 'grabbing another cogni instance that may already be running on port 8000. If we want to host it in the cogni cloud, we can add a base URL and API key to point it to our hosted'
+
+[04:06] [scene:demo]
+VISUAL: User inputs "Remember that on-call for #relay-platform pages Marisol Vega first." and Hermes confirms.
+AUDIO: 'cogni instance. Now let\'s move on to the really important test. Let\'s add one more fact. Remember that when called for the relay platform channel, Marisol Vega is the first page. Now, when we exit'
+
+[04:18] [scene:ui]
+VISUAL: Terminal showing previous Hermes session details.
+AUDIO: 'Hermes, cogni takes everything from its session cache and adds it directly to its persistent graph. Hermes also maintains a built-in memory.md notebook, and it is always active, even with an external'
+
+[04:30] [scene:talk]
+VISUAL: 
+AUDIO: 'memory provider. This means that if I left everything as is, you might rightly ask whether the answer you see now comes from the graph or simply from the Hermes notebook . So let\'s dispel all doubts'
+
+[04:42] [scene:demo]
+VISUAL: Terminal showing `hermes memory reset --yes` command being executed, deleting `MEMORY.md` and confirming memory reset.
+AUDIO: 'and say: Hermes memory reset--yes. The good news is that the cogni graph is stored in its own repository. Now that we\'ve cleared Hermes\' memory, let\'s restart the terminal, run Hermes again, and'
+
+[04:54] [scene:demo]
+VISUAL: New Hermes session, user asks "If I rotate Relay's signing key today, what breaks and who do I page?"
+AUDIO: 'ask it a few questions. If I update the relay signing key today, what will break and who should I call? This question cannot be answered by any of the'
+
+[05:06] [scene:talk]
+VISUAL: 
+AUDIO: 'individual statements we gave Hermes before. But thanks to the knowledge graph cogni, it will build these connections, and we will be able to answer this question. So let\'s see how he reacts. And look at this. It'
+
+[05:20] [scene:talk]
+VISUAL: 
+AUDIO: 'not only tells me what will break, such as repeating webhooks for clients, but also who to call. First, call Marisol Vega, she is responsible for the relay webhooks. And if we look above, we can even'
+
+[05:32] [scene:outro]
+VISUAL: Brandon Minnick concludes the video.
+AUDIO: 'see exactly where he used cogni. This is simply incredible. Thank you very much for watching. If you enjoyed this video, please click " like" and don\'t forget to subscribe for new videos in this series. My name is'
+
+[05:44] [scene:talk]
+VISUAL: 
+AUDIO: 'Brandon Minnick. Thank you for watching.'

@@ -1,0 +1,160 @@
+AGENTIC-VT 1.0
+
+[metadata]
+title: LichtFeld Studio Tutorials - Using Normals in Gaussian Splatting
+channel: @octopusinc_
+duration: 07:57
+source: https://www.youtube.com/watch?v=BuchveUjkUk
+upload_date: 20261027
+transcript_source: captions+frames
+route: visual
+
+---
+
+[00:01] [scene:talk]
+VISUAL: 
+AUDIO: 'Lichtfeld Studio tutorials using normals. A new feature of Lichtfeld Studio 0.5.4 is to use normals. But, what are those? How do you create them? And how do they affect your training?'
+
+[00:13] [scene:ui]
+VISUAL: Slide explaining "What a Normal Direction Means" with a color-coded 3D classroom scene.
+AUDIO: 'Let\'s find out. Let\'s first explain what a normal direction is. If you have a surface, the normal direction of that surface is direction 90° straight out of that surface.'
+
+[00:27] [scene:talk]
+VISUAL: 
+AUDIO: 'Every surface has this direction. And in 3D software, color coding is used to tell the 3D software what direction a surface is pointing to.'
+
+[00:39] [scene:ui]
+VISUAL: Slide showing "The church example" with a normal map reference image.
+AUDIO: 'Red is left-right, green up and down, and blue towards and away. For example, in the image on the right,'
+
+[00:51] [scene:talk]
+VISUAL: 
+AUDIO: 'which was used in a scene we will explore later, we can see different colors for the different directions. The wall is largely dark red. It has consistent sideways facing'
+
+[01:03] [scene:talk]
+VISUAL: 
+AUDIO: 'normals. The floor is cyan blue-green. Its normal points mainly upwards. The ceiling is pink-red. It faces a different direction from the floor.'
+
+[01:16] [scene:talk]
+VISUAL: 
+AUDIO: 'The exact which color means which world direction can be swapped or inverted depending on the renderer and whether this is world space or camera view space normals.'
+
+[01:30] [scene:ui]
+VISUAL: Slide explaining "Normal maps guide the reconstruction" with an animated 3D model and camera.
+AUDIO: 'But, the essential reading is similar color is similarly oriented surfaces. In Lichtfeld Studio, normal maps are primarily training guidance for Gaussian'
+
+[01:43] [scene:talk]
+VISUAL: 
+AUDIO: 'splatting. For each training image, a normal map supplies the expected surface direction at every pixel. During training, Lichtfeld Studio compares those directions with normals'
+
+[01:57] [scene:talk]
+VISUAL: 
+AUDIO: 'derived from the current splat geometry. This helps it settle on cleaner, more coherent surfaces, especially on smooth objects and weakly textured areas. In order for Lichtfeld to be able to use'
+
+[02:13] [scene:ui]
+VISUAL: Slide explaining "Normal maps guide the reconstruction" with an animated 3D model and camera.
+AUDIO: 'normal images, they must be present in a subdirectory normal or normals inside your data set folder. The base name must be the same name as the camera image the normal is related'
+
+[02:26] [scene:talk]
+VISUAL: 
+AUDIO: 'to. If you are enabling normals in the training options and these files are not available or not all files have related normal files, the missing ones will be auto generated.'
+
+[02:40] [scene:ui]
+VISUAL: Slide detailing "Normal-map files" structure and recommended formats (PNG, TIFF).
+AUDIO: 'Use PNG or TIFF as a file format. Compressed formats such as JPEG can alter directions on pixel level, which in turn can be the cause of suboptimal'
+
+[02:52] [scene:talk]
+VISUAL: 
+AUDIO: 'optimal training results. Make sure the aspect ratio is also matching the original image. The normal file can be of a lower resolution. When can normals help in reconstruction'
+
+[03:06] [scene:ui]
+VISUAL: Slide outlining "When Normal Maps Help" for surface structure.
+AUDIO: 'of the splat? Objects, products, statues, interiors, or architecture with clear surfaces and edges. Also in smooth or low textured areas like painted walls, ceramics, furniture,'
+
+[03:20] [scene:talk]
+VISUAL: 
+AUDIO: 'plaster, and stone. And when not to use it? When the scene contains transparent reflective materials. Also glossy, furry, thin, and moving'
+
+[03:32] [scene:ui]
+VISUAL: Slide advising "Do not let unreliable normals steer training" and when to skip.
+AUDIO: 'objects where normals are often unreliable. Normals can also have a negative impact when maps do not represent the scene'
+
+[03:44] [scene:talk]
+VISUAL: 
+AUDIO: 'very well and over smooth detail. Let\'s have a look on where to activate all this in Lichtfeld Studio. We start by importing our data set as normal by dragging and dropping the data'
+
+[03:57] [scene:demo]
+VISUAL: LichtFeld Studio UI showing a Gaussian splatting scene with camera positions.
+AUDIO: 'set folder into Lichtfeld Studio. We give the project a name and import all the cameras. This data set consists of over 1,200 images,'
+
+[04:09] [scene:talk]
+VISUAL: 
+AUDIO: 'but as there are so many images overlapping, the final training will only use 674 images. We also change the default SH level from three to zero'
+
+[04:21] [scene:ui]
+VISUAL: LichtFeld Studio UI, showing "Training Parameters" with "Normal Loss" and "Auto-generate" options.
+AUDIO: 'to reduce memory usage and training time. To enable normal maps for the training, simply click the normal loss option in Lichtfeld Studio\'s training parameters. By default, the auto-generated option is'
+
+[04:35] [scene:demo]
+VISUAL: LichtFeld Studio importing a dataset, showing a file explorer with image files.
+AUDIO: 'also enabled. The data set currently does not contain any normal maps, so they will be auto-generated by keeping this option enabled. And we can start the training.'
+
+[04:48] [scene:talk]
+VISUAL: 
+AUDIO: 'When training starts, a small progress bar will appear to keep you informed on the generation of these normal maps. We can also have a look in the data set folder, and we can confirm that a new'
+
+[05:00] [scene:demo]
+VISUAL: LichtFeld Studio UI during training, showing progress bar for normal map generation.
+AUDIO: 'folder normals has been created, and in that folder, the normal maps are being generated by Lichtfeld Studio. Once the normal maps have been generated, training will start as usual.'
+
+[05:12] [scene:talk]
+VISUAL: 
+AUDIO: 'I have already trained the scene with the same parameters, but once with normals off, and a second time with normals on. Without normals, training time was about'
+
+[05:24] [scene:result]
+VISUAL: Split view in LichtFeld Studio comparing two models of a church interior, one without normals (left) and one with normals (right).
+AUDIO: '1 hour. With normals, it increased to 1 hour 50. To compare the results, I have loaded both the resulting PLY files into Lichtfeld Studio, and we can compare'
+
+[05:36] [scene:talk]
+VISUAL: 
+AUDIO: 'them by pressing V on our keyboard, which will activate the split view. On the left side, there is the model without the normals. On the right side, the model created with normals enabled.'
+
+[05:48] [scene:result]
+VISUAL: Split view in LichtFeld Studio comparing two models of a church interior, one without normals (left) and one with normals (right).
+AUDIO: 'And especially in the low density areas, such as the white walls, we can clearly see that the reconstruction was a lot better with the normals enabled. Especially when being inspected from'
+
+[06:01] [scene:talk]
+VISUAL: 
+AUDIO: 'novel viewpoints. We can also inspect the impact normals have on floaters. We do this by enabling ring view in combination with depth filter. By pressing T, I can quickly switch'
+
+[06:15] [scene:ui]
+VISUAL: LichtFeld Studio UI showing "Training" tab with "Mode: Complete" and training parameters.
+AUDIO: 'between the two models. And we can clearly see that the model trained with normal support has far few floaters than the scene without the normals enabled.'
+
+[06:27] [scene:talk]
+VISUAL: 
+AUDIO: 'Also interesting to see is how we can compare the normals of the generated model versus the normals that are expected. While the training data is still loaded,'
+
+[06:39] [scene:result]
+VISUAL: Split view comparing the RGB image of the church scene (left) with the trained model (right).
+AUDIO: 'we can press G on our keyboard to activate compare versus ground truth. By default, this will show the RGB image on the left and the created model on the right. And you can compare them using a'
+
+[06:51] [scene:talk]
+VISUAL: 
+AUDIO: 'slider. You can change the displayed source image and trained model by changing the ground truth compare from RGB to normal. The normal image that is in the normals'
+
+[07:04] [scene:result]
+VISUAL: Split view comparing the normal map of the ground truth (left) with the rendered normal map from the trained model (right).
+AUDIO: 'folder is then displayed on the left and the splat model is also rendered in normal mode, allowing for a compare between those two. When we do this for the model that did'
+
+[07:16] [scene:talk]
+VISUAL: 
+AUDIO: 'not use the normals, we can see that the normals of the trained model are all over the place. And when we do the same for the model that was using the normals, it changes quite a bit. The trained model is'
+
+[07:28] [scene:outro]
+VISUAL: "Thanks for watching" screen with LichtFeld Studio links.
+AUDIO: 'following the expected geometry a lot closer. I hope this helped to get a better understanding of what normals are and how they can be used to create better garden spread models with LightWave'
+
+[07:42] [scene:talk]
+VISUAL: 
+AUDIO: 'Studio. Should you have any questions, feel free to ask in the comments or join our Discord server where you can reach out to us and the other members of our growing community.'

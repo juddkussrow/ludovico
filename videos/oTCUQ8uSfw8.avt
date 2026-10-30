@@ -1,0 +1,216 @@
+AGENTIC-VT 1.0
+
+[metadata]
+title: How to Run Qwen 3.8 27B LOCALLY on a 16GB GPU in LM Studio
+channel: @octopusinc_
+duration: 10:46
+source: https://www.youtube.com/watch?v=oTCUQ8uSfw8
+upload_date: 20261017
+transcript_source: captions+frames
+route: visual
+
+---
+
+[00:00] [scene:intro]
+VISUAL: Hugging Face page for Qwen 3.5 9B
+AUDIO: 'So, if you have a 16-GB GPU, the question is what is the biggest and the best local AI model that you could run on your system? Well, assuming a 4-bit precision, you could easily run a model like the Qwen 3.5 model with 9 billion'
+
+[00:14] [scene:talk]
+VISUAL: 
+AUDIO: 'parameters. I think this is a solid choice. Or you could try something bigger like the Gemma 4 with 12 billion parameters. This also a great model to run locally. But you can also run a'
+
+[00:26] [scene:ui]
+VISUAL: Hugging Face page showing Qwen 3.8 27B GGUF model sizes (Q4_K_M 16.8 GB)
+AUDIO: 'model called Qwen 3.8 with 27 billion parameters. Now, to be clear, you cannot run this model with just 16 GB of GPU. In fact, even with the 4-bit precision,'
+
+[00:39] [scene:talk]
+VISUAL: 
+AUDIO: 'uh this model will require you to have at least 16.8 GB of GPU memory just to load the model. We\'re not even talking about the KV cache or basically the uh context window for the model,'
+
+[00:52] [scene:talk]
+VISUAL: 
+AUDIO: 'which is very, very important. But uh there is a lab from Austria, which is, you know, the the one that has big spider and kangaroo, and they just released a 3-bit quantization model of'
+
+[01:06] [scene:talk]
+VISUAL: 
+AUDIO: 'Qwen 3.8 with 27 billion parameters. But this version or this compressed version is actually performing just as well as the BF16, which, you know, uh 54 GB in'
+
+[01:19] [scene:talk]
+VISUAL: 
+AUDIO: 'the original size. But it is only 11.8 GB. So, basically they use uh sort of dynamic compression technique similar to'
+
+[01:31] [scene:explanation]
+VISUAL: Visual explanation of dynamic non-uniform quantization using a photo analogy
+AUDIO: 'the one that uh Unsloth has done with many of uh of the open-source models. But essentially with this technique, they can target the compression to some specific areas that are less sensitive.'
+
+[01:44] [scene:talk]
+VISUAL: 
+AUDIO: 'For example, if we use the analogy of photo compression, basically the compression will be more aggressive towards something that is simple. Like in this case, we have a photo of someone taking a selfie against a blue sky'
+
+[01:57] [scene:talk]
+VISUAL: 
+AUDIO: 'background. So, basically, the compression is more aggressive against the uh blue sky background because, you know, it\'s not very important. I mean, it doesn\'t really matter if it is slightly uh not as blue as in the'
+
+[02:09] [scene:explanation]
+VISUAL: Close-up on the photo analogy for compression
+AUDIO: 'original photo. But, the area that has more details or at least uh deemed to be very important, usually, the compression will be less aggressive because that\'s'
+
+[02:21] [scene:talk]
+VISUAL: 
+AUDIO: 'the area that really matters. So, that\'s the basic idea of this compression. And I think from number alone, we can tell that it performs really, really well. So, this is the comparison uh between'
+
+[02:33] [scene:result]
+VISUAL: Bar chart comparing Qwen3.8-27B GSQ RCO IQ3_S performance against BF16
+AUDIO: 'the uh IQ3S, basically the 3-bit quantization of the model uh from the Dust Lab against the Qwen 3.8 uh 27B with BF16 or full precision. And as you'
+
+[02:46] [scene:talk]
+VISUAL: 
+AUDIO: 'can see, the score is basically identical. And yet again, this model is only 11.8 GB. And that\'s actually uh pretty good because that means we have'
+
+[02:58] [scene:talk]
+VISUAL: 
+AUDIO: 'enough room to run the model with the Kache Cache. And uh that\'s the range that I would say quite usable. So, if you want to get at this model, you can uh navigate to this Hugging Face page. And I\'m going to put the link of this'
+
+[03:11] [scene:ui]
+VISUAL: Google search for "lmstudio.ai"
+AUDIO: 'page in the description. And after that, uh you can copy the name of the model. Just click this copy button. And to download this model, I\'m going to use LM Studio. So, if you don\'t have one, you'
+
+[03:23] [scene:talk]
+VISUAL: 
+AUDIO: 'can download LM Studio via lmstudio.ai. This is a great software if you want to run local models. And after that, I\'m going to click model search. Just paste'
+
+[03:35] [scene:ui]
+VISUAL: LM Studio model search results, highlighting Qwen3.8 GSQ RCO IQ3_S (12.70 GB) for download
+AUDIO: 'the name that you just copied. And there you go. So, there is the model. And right here, I\'m going to select the IQ3S because uh that is uh the one that performs the best. It\'s'
+
+[03:48] [scene:talk]
+VISUAL: 
+AUDIO: 'uh the best balanced model when it comes to the size and the quality. So, again, it is quite similar to the BF16 version, but at a fraction of the size. And of course, it does include the fusion'
+
+[04:00] [scene:talk]
+VISUAL: 
+AUDIO: 'capability, which is really nice. So, let me just select this. And I\'m going to click download. Let\'s wait, and then later we\'ll do some testing and see if this model is as good as some people have said.'
+
+[04:15] [scene:ui]
+VISUAL: LM Studio model loading settings, showing estimated GPU memory usage (13.99 GB)
+AUDIO: 'Okay, so the model has been downloaded, and now I\'m going to load this to LM Studio. And here, uh one thing that is very important to know is the context space for the model'
+
+[04:27] [scene:talk]
+VISUAL: 
+AUDIO: 'itself. Uh for the Qwen 3.8 model, I think the &gt;&gt; [music] &gt;&gt; size for one token is 64 kilobytes. So, if I want to have, let\'s say, 64,000 uh tokens of context space, then I will'
+
+[04:42] [scene:ui]
+VISUAL: LM Studio model loading settings, showing estimated GPU memory usage (15.45 GB) after KV cache quantization
+AUDIO: 'need about 4 GB of video memory or, you know, just the memory just to store the model. And that is actually quite significant. Unless if I use K V cache quantization, which in this case I\'ll'
+
+[04:56] [scene:talk]
+VISUAL: 
+AUDIO: 'lower it to Q8. So, it will use likely less memory. Now, it is sitting at 15.45 GB. So, that\'s within the range of my GPU. And let me just load'
+
+[05:09] [scene:talk]
+VISUAL: 
+AUDIO: 'the model. Okay, so I\'m going to check my task manager. And [music] there we go. So, it\'s using 11'
+
+[05:21] [scene:ui]
+VISUAL: LM Studio chat interface
+AUDIO: 'Uh actually, yeah, now now it is almost 15 Yeah, 15 GB of memory usage on my GPU. So, I think the number checks out. Now, I\'m going to use the model on LM Studio'
+
+[05:33] [scene:talk]
+VISUAL: 
+AUDIO: 'Bionic because I want to see the coding uh capability of this model. So, here I\'m using LM Studio Bionic. I\'m going to use this prompt to generate a video game about miniature golf and I will use'
+
+[05:46] [scene:demo]
+VISUAL: LM Studio Bionic chat with Qwen 3.8 generating code for a miniature golf game
+AUDIO: 'quant 3.8 27 billion parameters. Let\'s send a message and later we\'ll compare this result against Claude Sonnet. So, let\'s check it out.'
+
+[05:58] [scene:talk]
+VISUAL: 
+AUDIO: 'Okay, so after a while I was able to build the game, but I didn\'t use LM Studio Bionic because in this case with this program it keeps looping and it'
+
+[06:10] [scene:talk]
+VISUAL: 
+AUDIO: 'keeps failing. So, I decided to switch to Deep Seek Harness the desktop version and I was able to build the game, though with several attempts and some modifications in the settings which I'
+
+[06:23] [scene:result]
+VISUAL: Gameplay of the miniature golf game generated by Claude Sonnet
+AUDIO: 'will get to that later. But anyway, here I\'m going to show you the game that was created by Claude Sonnet 5.5. I sent the exact same prompt and I set reasoning to'
+
+[06:35] [scene:talk]
+VISUAL: 
+AUDIO: 'be high and this is the result. So, I\'ve actually been playing the game for quite a bit and I got to say the game is totally playable. And overall it\'s good. It\'s a something that you can build quite easily with'
+
+[06:48] [scene:result]
+VISUAL: Gameplay of the miniature golf game generated by Claude Sonnet (Hole 4/10)
+AUDIO: 'some modern state-of-the-art AI models. Now, this is the version that was built using quant 3.8 with 27 billion parameters with that compression that I run on my'
+
+[07:01] [scene:talk]
+VISUAL: 
+AUDIO: 'computer. So, this is the game. And yeah, honestly from the visual perspective I would say this one is a little better. I think it\'s just the color is more pleasing'
+
+[07:15] [scene:talk]
+VISUAL: 
+AUDIO: 'and there is animation, there is also some effects and every level is different and with their own challenges. So, this actually a really good game and'
+
+[07:27] [scene:result]
+VISUAL: "Hole Complete!" screen from the Claude Sonnet generated game
+AUDIO: 'again I\'ve spent several minutes, actually like 20 minutes to play these games. So, yeah, I would say this pretty good. Now, there are some, you know, some glitches that perhaps can be fixed, but'
+
+[07:39] [scene:talk]
+VISUAL: 
+AUDIO: 'overall for a quick prompt or something that runs on a local model, I think this is pretty good. Now, let\'s talk about the challenges when I actually run this model on my PC.'
+
+[07:52] [scene:talk]
+VISUAL: 
+AUDIO: 'So, first of all, I do have 16 GB of GPU memory and I just want to use all of it to run this model. And of course, we have to consider the fact that the model, even though it is only about 12'
+
+[08:05] [scene:talk]
+VISUAL: 
+AUDIO: 'GB, it is only the model weight. It doesn\'t count the KV cache, which is basically the memory or the context of the model, which is necessary. So, I think if you have a 16 GB GPU, you might'
+
+[08:17] [scene:talk]
+VISUAL: 
+AUDIO: 'want to set the context to be about 64,000, maybe 100,000 tokens for the model and maybe you want to enable KV cache quantization to Q8,'
+
+[08:31] [scene:ui]
+VISUAL: LM Studio Local Server settings, showing context length and GPU offload options
+AUDIO: 'so you will get some extra space to actually let the model run on your system, on your GPU only. You can offload some of it to your memory or'
+
+[08:43] [scene:talk]
+VISUAL: 
+AUDIO: 'your RAM, but that would be very, very, very slow. So, that\'s one caveat. And also, Llama 3 8B is a great model, but it is also a model that loves thinking. In fact, I actually'
+
+[08:56] [scene:talk]
+VISUAL: 
+AUDIO: 'have to wait like 1 hour for the model to think and generating the files only like 5 minutes. So, it is a model that loves thinking. And I do not recommend to disable thinking, even though you'
+
+[09:09] [scene:ui]
+VISUAL: LM Studio Library showing loaded LLMs, highlighting Qwen3.8 27B GSQ RCO
+AUDIO: 'have the option in LM Studio, but I think it is better just keep the reasoning to be enabled. But maybe you want to control it by adding a reasoning budget, so it doesn\'t have think for too long and will just start executing the'
+
+[09:22] [scene:talk]
+VISUAL: 
+AUDIO: 'task. So, that\'s my suggestion if you want to run the model on a 16 GB system. So, is this a great model? Absolutely, but is this model that is ideal for a 16 GB GPU memory, well, it\'s a bit'
+
+[09:37] [scene:ui]
+VISUAL: LM Studio Model Server, showing no model loaded
+AUDIO: 'challenging. It is usable, but assuming that you are okay with a much more limited context window and maybe if you\'re okay with waiting because of course this is a very'
+
+[09:50] [scene:talk]
+VISUAL: 
+AUDIO: 'uh a slow model on this system and also it loves thinking, so uh that\'s one downside of running the model, but I think if you have maybe some extra GPU memory, you can use MP B to speed up the'
+
+[10:03] [scene:result]
+VISUAL: Gameplay of the miniature golf game generated by Qwen 3.8
+AUDIO: 'model. So, I think that\'s actually a good strategy if you really want to run the model on your PC and maybe you can use a much more moderate harness like Deep Seek Harness or Pi Harness. I think they are a lot better than LM 3 Bionic,'
+
+[10:17] [scene:talk]
+VISUAL: 
+AUDIO: 'so you can experiment with uh those programs. But anyway, that\'s basically how you can run the Gwen 3.8 model with 27 billion parameters on a 16 GB system using uh'
+
+[10:29] [scene:talk]
+VISUAL: 
+AUDIO: 'this new quantization. So, I hope this video gives you some insight about this model. Anyway, if you want to see some really cool things about AI, you can subscribe to the channel and I\'ll see'
+
+[10:41] [scene:talk]
+VISUAL: 
+AUDIO: 'you on my future videos.'

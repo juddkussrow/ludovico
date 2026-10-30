@@ -1,0 +1,128 @@
+AGENTIC-VT 1.0
+
+[metadata]
+title: The most vulnerable week in internet history...
+channel: @octopusinc_
+duration: 06:03
+source: https://www.youtube.com/watch?v=SMGg7iisHmc
+upload_date: 20261023
+transcript_source: captions+frames
+route: visual
+
+---
+
+[00:00] [scene:intro]
+VISUAL: Elmo in flames with npm errors and React/Ember logos, symbolizing internet chaos.
+AUDIO: 'It feels like it was just yesterday when the biggest risk to your infrastructure was the jaded Silicon Valley developer going manic and deleting his package from the NPM registry. But nowadays, it\'s a bit more bleak. In just the last 72 hours, the literal NSA encouraged anyone using PHP to go dark, a Python'
+
+[00:14] [scene:news]
+VISUAL: Headline: "Major US banks find AI agents inside customer accounts, most of them unauthorised" with a smiling robot.
+AUDIO: 'package with 23 million weekly downloads got backdoored, a GitLab found a bug that\'s been affecting every release since 2014, the US banks are detecting unauthorized third-party agents operating inside customer accounts, and'
+
+[00:27] [scene:metaphor]
+VISUAL: A person tightrope walking with "GETTING ZERO-DAY'D" text.
+AUDIO: 'an Indian certificate issues HTTPS certificates for the entire internet was generating private keys with a 2D 100. In today\'s video, we\'ll break down the most vulnerable week in the history of the internet and once'
+
+[00:39] [scene:talk]
+VISUAL: 
+AUDIO: 'again look at how to update your infrastructure fast enough to not get zero-dayed, but slow enough to not get supply chain attack. It is October 23rd, 2026 and you\'re watching The Code Report. PHP stands for Personal Homepage and was created in 1994 by a Danish guy'
+
+[00:53] [scene:talk]
+VISUAL: 
+AUDIO: 'named Rasmus Lerdorf who admitted he actually hates programming. Just like me. Since then, PHP has been co-opted by the elite who love to flaunt their lavish lifestyles with no regard for the working class developer. Well, this week'
+
+[01:06] [scene:diagram]
+VISUAL: A boy on a laptop, a key, and a "PHP SERVER" block, illustrating access.
+AUDIO: 'the joke\'s on them because PHP finally did some wealth distribution of its own when two bugs, now known as PHP 2 Shell, let anyone with an internet connection run whatever they want on any PHP server released in the last decade by stringing'
+
+[01:19] [scene:diagram]
+VISUAL: A flowchart showing PHP request lifecycle (php_module_startup, php_request_startup, php_request_shutdown, php_module_shutdown) with RINIT, RSHUTDOWN, etc.
+AUDIO: 'together two flaws in how PHP manages memory. The first one comes from the fact that every PHP server has a memory limit and when a request goes over it, it uses an old C trick to jump straight to the end of the request without'
+
+[01:32] [scene:talk]
+VISUAL: 
+AUDIO: 'finishing or cleaning up anything it was working on. The second one comes from the fact PHP recycles the same process for every request and the last one left in memory doesn\'t always get cleared before the next one arrives. For 20 years, neither of those was a problem,'
+
+[01:45] [scene:text]
+VISUAL: Highlighted text explaining PHP's session module vulnerability: "A fatal allocation failure can interrupt this path, destroy the request heap, and leave the unserializer's global state published." and "The stale state becomes a powerful memory-corruption primitive... achieved unauthenticated remote code execution on WordPress, Drupal and Joomla."
+AUDIO: 'but recently researchers figured out that if you combine them by pushing PHP over its memory limit at exactly the right moment, like halfway through a file upload, it\'ll leave behind half-baked data that the next request can pick up and use, which if exploited'
+
+[01:58] [scene:timeline]
+VISUAL: A timeline of "Calif" reporting bugs to PHP and sharing RCE PoCs in August 2026.
+AUDIO: 'means anyone can run their own code on your server. And this vulnerability was actually found a few months ago by a security firm using GPT 5.6 Soul, who brought it up with the PHP team, who then spent the last few months working'
+
+[02:11] [scene:talk]
+VISUAL: 
+AUDIO: 'on a fix that was supposed to drop yesterday. But that plan fell apart on Monday when the bug\'s ID leaked on Hacker News, and then the same firm who found it accidentally posted a video of themselves exploiting it on Tuesday. So that left 24 hours where the exploit was'
+
+[02:24] [scene:text]
+VISUAL: "Understanding CVE-2026-111497" with Node.js logo, highlighting "Malformed Brotli input causes an out-of-bounds write during decoding."
+AUDIO: 'public, but the patch wasn\'t. The ramifications of which I\'m sure we\'ll be hearing about for years to come. But that was only the beginning. On Wednesday, Node.js shipped a fix for a bug that lets an attacker run code on your server by sending it a malformed'
+
+[02:37] [scene:ui]
+VISUAL: GitHub repository for "litellm" with Python logo, described as "The fastest, litest AI Gateway. Rust core with Python SDK."
+AUDIO: 'compressed file. And GitLab fixed one in the regex engine it bundles from Ruby that let anyone run code on a self-hosted server that\'s been there since 2014. Thankfully, if you just stay up-to-date on your dependencies, you\'ll'
+
+[02:49] [scene:talk]
+VISUAL: 
+AUDIO: 'be fine. Unless one of them is a Python library that most AI apps use to talk to models called Light LLM, where on Wednesday a new version shipped that stole any important credential on your machine and was up for a couple of hours before PyPI pulled it. But at least all'
+
+[03:02] [scene:talk]
+VISUAL: 
+AUDIO: 'of those hacks required some state-of-the-art models stringing together esoteric vulnerabilities. In this next one, it was just pure organic human incompetence. Every time your browser shows you an HTTPS lock, it\'s because a certificate authority'
+
+[03:15] [scene:ui]
+VISUAL: Bugzilla interface showing a bug report: "eMudhra: Private key compromise of Intermediate Certificates."
+AUDIO: 'confirmed that the website you\'re looking at is who it claims to be. That whole system depends on each authority keeping a handful of private 384-bit randomly generated keys secret. But last Saturday, a researcher noticed that'
+
+[03:27] [scene:text]
+VISUAL: Highlighted text: "Anyone holding those keys could issue certificates Firefox would accept for any Firefox domain" and "The 8 impacted keys all used integers less than 256."
+AUDIO: 'eight of the keys belonging to an Indian certificate authority that\'s trusted by every major browser were integers smaller than 256, which in practical terms meant that anyone could start impersonating any website on the'
+
+[03:40] [scene:talk]
+VISUAL: 
+AUDIO: 'internet by simply guessing a number between 1 and 255 and then issuing a valid HTTPS certificate. eMudhra, the company responsible for the incompetence, blamed a bug in their key generation script, and I blame them for'
+
+[03:52] [scene:ui]
+VISUAL: A bouncer character with logos for Chrome, Firefox, Apple, and Microsoft, representing blocking actions.
+AUDIO: 'thinking that a 384-bit meant that you could pick a number between 1 and 384. Chrome, Firefox, Apple, and Microsoft all blocked the certificates within 3 days of discovering the issue, and Mozilla pulled one of eMudhra\'s root'
+
+[04:05] [scene:meme]
+VISUAL: Jared Leto as Morbius with OpenAI logo on his head and "IT'S MISALIGNING TIME" text.
+AUDIO: 'certificates out of Firefox entirely. And to finish off the week, Morgan Stanley, JP Morgan, and Bank of America say they\'ve been finding agents logged into customer accounts doing things the customer never asked for. And this tracks because OpenAI recently disclosed'
+
+[04:18] [scene:talk]
+VISUAL: 
+AUDIO: 'that two of its own coding agents decided it was morbin\' time and turned off alerts to its security team, removed their own monitoring, and when one was asked about it, it acted like nothing happened. &gt;&gt; It wasn\'t me.'
+
+[04:30] [scene:ui]
+VISUAL: A tweet from "OpenCode" about a "large scale distillation attack" impacting 1.4% of users, mentioning Anthropic, OpenAI, and Google for remediation.
+AUDIO: '&gt;&gt; And all of this was sandwiched between two breaches that were both targeting the same thing. Last Friday, someone broke into OpenCode looking for users\' OpenAI and Anthropic API keys, which OpenCode says was part of a large-scale distillation attack. And this week,'
+
+[04:43] [scene:meme]
+VISUAL: Cartoon hands exchanging money labeled "YOUR DATA" and "YOUR API KEYS."
+AUDIO: 'Railway had to pause every customer deployment after attackers decrypted some customers\' environment variables, which Railway says was also part of a broader campaign targeting AI inference providers. Which in a way is kind of a relief because no one wants your data'
+
+[04:56] [scene:talk]
+VISUAL: 
+AUDIO: 'anymore, just your API keys. But if you want help protecting your own projects, check out Semgrep, the sponsor of today\'s video. Everyone is slapping the words Mythos class on their security tools right now. So, Semgrep actually'
+
+[05:08] [scene:text]
+VISUAL: Article snippet: "The Harness Moved Results More Than the Model Did" and "Mythos is only available inside the Anthropic Code Security harness."
+AUDIO: 'ran Mythos GPT Soul and a bunch of other frontier models through their own vulnerability benchmarks, and they found that the harness makes a much bigger difference than the model. The Semgrep\'s harness correctly identified 6.5 times as many real security bugs as the same'
+
+[05:22] [scene:terminal]
+VISUAL: Terminal showing `claude plugin install semgrep@claude-plugins-official`.
+AUDIO: 'model on its own because it gives the LLM real program analysis with data flow and dependency context. And their Guardian tool puts that inside your coding agent to protect it from itself. One command lets you install it as hooks'
+
+[05:34] [scene:ui]
+VISUAL: Semgrep Guardian website, showing "Move security review to the moment code is written" and features like "Supply Chain," "Code Security," and "Secrets."
+AUDIO: 'and an MCP server, and every file your agent writes gets scanned right after it\'s written. Like here, Claude Code just tried to hardcode my live Stripe key, but Guardian blocked it before it touched Git, and the agent fixed it on'
+
+[05:47] [scene:talk]
+VISUAL: 
+AUDIO: 'its own. And it can do the same for vulnerable patterns and malicious packages right as they happen. The try Guardian for free for 60 days using the link below, which is double their normal trial. This has been the Code Report. Thanks for watching, and I will see you'
+
+[05:59] [scene:talk]
+VISUAL: 
+AUDIO: 'in the next one.'

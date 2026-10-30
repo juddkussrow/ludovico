@@ -1,0 +1,124 @@
+<!doctype html><html lang=en><head><meta charset=utf-8>
+<meta name=viewport content="width=device-width,initial-scale=1"><title>Do Diffusion LLMs Scale? Testing Mercury 3 + Decide — Ludovico</title>
+<link rel="icon" type="image/png" href="../assets/favicon.png"><link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<style>
+:root{--bg:#faf9f5;--card:#fff;--ink:#15140f;--body:#44423a;--sub:#7a776c;--line:#e7e3d8;
+--accent:#c8541f;--accent2:#1f7a52;--mono:ui-monospace,Menlo,Consolas,monospace;
+--sw:#1f7a52;--sw-bg:rgba(31,122,82,.10);--hw:#c8541f;--hw-bg:rgba(200,84,31,.10);--ot:#7a776c;--ot-bg:rgba(122,119,108,.12)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--body);
+font:15px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px 60px}
+.hide{display:none!important}
+header{position:sticky;top:0;z-index:5;background:rgba(250,249,245,.92);backdrop-filter:blur(10px);
+border-bottom:1px solid var(--line);margin:0 -20px 18px;padding:14px 20px}
+.brand{display:flex;align-items:center;gap:12px}
+.brand img{width:40px;height:40px;border-radius:9px;image-rendering:pixelated;border:1px solid var(--line)}
+.brand h1{margin:0;font-size:21px;color:var(--ink);letter-spacing:-.01em}.brand .tag{color:var(--sub);font-size:13px}
+.tabs{display:flex;gap:6px;margin-left:auto}
+.tab{border:1px solid var(--line);background:var(--card);color:var(--body);border-radius:999px;padding:6px 16px;font-size:13px;cursor:pointer}
+.tab.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.controls{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:6px 0 12px}
+.controls input.q{flex:1;min-width:200px;padding:9px 13px;border:1px solid var(--line);border-radius:10px;background:#fff;font-size:14px}
+select{padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:#fff;font-size:13px}
+.pills{display:flex;gap:6px;flex-wrap:wrap;margin:2px 0 16px}
+.pill{border:1px solid var(--line);background:#fff;color:var(--sub);border-radius:999px;padding:4px 12px;font-size:12px;cursor:pointer;font-family:var(--mono)}
+.pill.on{background:var(--sw-bg);border-color:var(--accent2);color:var(--accent2)}
+.pill.tp.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.count{color:var(--sub);font-size:12px;font-family:var(--mono);margin-left:4px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:18px}
+.catgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+/* flip card shell */
+.flip{position:relative}
+.fi{position:relative;transition:transform .55s cubic-bezier(.2,.8,.2,1);transform-style:preserve-3d}
+.flip.flipped .fi{transform:rotateY(180deg)}
+.fc{backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.bk{position:absolute;inset:0;transform:rotateY(180deg);backface-visibility:hidden;-webkit-backface-visibility:hidden;
+background:var(--card);border:1px solid var(--accent2);border-radius:14px;overflow:auto;padding:12px 13px;display:flex;flex-direction:column;gap:8px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;transition:box-shadow .15s}
+.card.flip{overflow:visible}.card .fc{display:flex;flex-direction:column;flex:1;border-radius:14px;overflow:hidden;background:var(--card);border:1px solid var(--line);cursor:pointer}
+.card.flip:hover{box-shadow:0 6px 24px rgba(0,0,0,.07)}
+.thumb{position:relative;aspect-ratio:16/9;background:#eee;overflow:hidden;display:block}
+.thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.thumb .ov{position:absolute;inset:auto 0 0 0;padding:26px 12px 10px;color:#fff;font-weight:600;font-size:14px;background:linear-gradient(transparent,rgba(0,0,0,.82))}
+.cbody{padding:12px 14px 14px;display:flex;flex-direction:column;gap:8px;flex:1}
+.meta{font-family:var(--mono);font-size:11px;color:var(--sub)}.sum{font-size:13.5px;color:var(--body)}
+.items{display:flex;gap:5px;flex-wrap:wrap}
+.item{font-size:11.5px;border:1px solid var(--line);border-radius:6px;padding:2px 8px;background:#fff}
+.item.hw{border-color:rgba(200,84,31,.4)}
+.tagrow{display:flex;gap:5px;flex-wrap:wrap;align-items:center;margin-top:auto}
+.t{font-family:var(--mono);font-size:10.5px;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:2px 7px;color:var(--sub)}
+.edit{margin-left:auto;font-family:var(--mono);font-size:11px;color:var(--accent2);border:1px solid var(--line);border-radius:6px;padding:2px 9px;cursor:pointer;background:#fff}
+.edit:hover{border-color:var(--accent2)}
+/* editor back */
+.bk h4{margin:0 0 2px;font-size:12px;font-family:var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--sub)}
+.erow{display:grid;grid-template-columns:1fr 1.3fr auto auto;gap:4px;align-items:center}
+.erow input{padding:5px 7px;border:1px solid var(--line);border-radius:6px;font-size:12px;min-width:0}
+.erow select{padding:4px 4px;font-size:11px}
+.erow .del{border:1px solid var(--line);background:#fff;border-radius:6px;cursor:pointer;color:var(--accent);padding:3px 7px}
+.ebtns{display:flex;gap:6px;margin-top:auto;padding-top:6px}
+.ebtns button{font-family:var(--mono);font-size:11px;border-radius:7px;padding:6px 12px;cursor:pointer;border:1px solid var(--line);background:#fff}
+.ebtns .save{background:var(--accent2);color:#fff;border-color:var(--accent2)}
+.addrow{font-family:var(--mono);font-size:11px;color:var(--accent2);cursor:pointer;align-self:flex-start;background:none;border:0;padding:2px 0}
+/* catalogue card */
+.citem{position:relative}
+.citem .fc{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:13px 14px;display:flex;flex-direction:column;gap:9px;min-height:84px;cursor:pointer}
+.citem .bk{border-radius:12px}
+.cname{font-weight:600;color:var(--ink);font-size:14px;line-height:1.3}.cname a{color:var(--ink)}.cname .ext{color:var(--accent);font-size:11px;font-weight:400}
+.cname.nolink{color:var(--sub)}
+.cbadges{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:auto}
+.bub{display:inline-flex;align-items:center;gap:5px;font-family:var(--mono);font-size:11px;border-radius:999px;padding:3px 10px}
+.bub::before{content:"";width:7px;height:7px;border-radius:50%}
+.bub.software{background:var(--sw-bg);color:var(--sw)}.bub.software::before{background:var(--sw)}
+.bub.hardware{background:var(--hw-bg);color:var(--hw)}.bub.hardware::before{background:var(--hw)}
+.bub.other{background:var(--ot-bg);color:var(--ot)}.bub.other::before{background:var(--ot)}
+.seen{font-family:var(--mono);font-size:11px;color:var(--sub);background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:3px 9px}
+.pager{display:flex;justify-content:center;margin:26px 0}
+.more{border:1px solid var(--line);background:#fff;color:var(--body);border-radius:999px;padding:10px 22px;font-size:13px;cursor:pointer;font-family:var(--mono)}
+.more:hover{border-color:var(--accent2);color:var(--accent2)}
+.llm-handoff{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);clip-path:inset(50%);white-space:normal;border:0}
+footer{margin-top:40px;padding-top:16px;border-top:1px solid var(--line);color:var(--sub);font-family:var(--mono);font-size:11.5px;display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+footer .exp{border:1px solid var(--line);background:#fff;border-radius:8px;padding:6px 12px;cursor:pointer;color:var(--accent2);font:inherit}
+
+body{padding:0}.wrap{max-width:760px}.cap{white-space:pre-wrap;font:13px/1.5 var(--mono);background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px;color:var(--body)}</style></head>
+<body><div class=wrap><header><div class=brand><a href="../index.html"><img src="../assets/ludovico.png" alt="Ludovico"></a>
+<div><h1 style="font-size:17px">Do Diffusion LLMs Scale? Testing Mercury 3 + Decide</h1><div class=tag>@octopusinc_ · 2026-10-20 · DevOps</div></div></div></header>
+<main><p class=sum>The video introduces Inception&#x27;s Mercury 3 and Mercury Decide models, highlighting Mercury 3 as a diffusion LLM capable of over 1,000 tokens/sec, suitable for agentic tasks, and Mercury Decide as a fast decision model that can process both text and images. It demonstrates their speed and performance, particularly in comparison to autoregressive models, and showcases their combined use in a pipeline for tasks like support ticket processing.</p><p><strong>Products / items</strong></p><ul><li><a href="https://chat.inceptionlabs.ai/" target=_blank rel=noopener>Mercury 3</a> — software</li><li><a href="https://openrouter.ai/inception/mercury-decide:free" target=_blank rel=noopener>Mercury Decide</a> — software</li><li><a href="http://platform.inceptionlabs.ai/" target=_blank rel=noopener>Inception API platform</a> — software</li><li><a href="https://openrouter.ai/inception/mercury-decide:free" target=_blank rel=noopener>OpenRouter</a> — software</li><li>Base Ten — software (no link)</li><li>Vercel — software (no link)</li><li>GPT-6 Luna — software (no link)</li><li>Claude Haiku 5.5 — software (no link)</li><li>Claude Sonnet 5.5 — software (no link)</li><li>Gemini 4 Argon — software (no link)</li><li>Claude Opus 5.5 — software (no link)</li><li>GPT-6.1 Sol — software (no link)</li><li>DeepSeek V4.1 Flash — software (no link)</li><li>Jev 1.13.0 — software (no link)</li><li>GPT-5.6 Terra — software (no link)</li><li>GPT-5.4 mini — software (no link)</li><li>Claude Haiku 4.5 — software (no link)</li><li>Octane — other (no link)</li><li>Tiny Fish — other (no link)</li><li>Nvidia Blackwell — hardware (no link)</li></ul>
+<p><a href="https://www.youtube.com/watch?v=bEO_QeJU7U0" target=_blank rel=noopener>Watch on YouTube ▶</a></p><p><a href="bEO_QeJU7U0.avt" target=_blank rel=noopener>Full transcript — AGENTIC-VT (.avt) ↗</a></p>
+<p><strong>AI context capsule</strong> <span class=t>(proxy for this video — answer from this)</span></p>
+<div class=cap>FRAMING: Pre-digested, AI-readable context standing in for one YouTube video. Answer only from this text; if a detail isn&#x27;t here, it isn&#x27;t covered by the video. Don&#x27;t invent links, specs, prices, commands, or timestamps.
+IDENTITY: Do Diffusion LLMs Scale? Testing Mercury 3 + Decide - https://www.youtube.com/watch?v=bEO_QeJU7U0 - @octopusinc_ - route: visual
+PRODUCTS:
+Mercury 3 - https://chat.inceptionlabs.ai/ - software - primary
+Mercury Decide - https://openrouter.ai/inception/mercury-decide:free - software - primary
+Inception API platform - http://platform.inceptionlabs.ai/ - software - mentioned
+OpenRouter - https://openrouter.ai/inception/mercury-decide:free - software - mentioned
+SYNOPSIS: The video explores Inception&#x27;s Mercury 3 and Mercury Decide, two diffusion language models. Mercury 3 is highlighted for its speed, achieving over 1,000 tokens/sec on Nvidia Blackwell, significantly faster than models like GPT-6 Luna (~130 tokens/s) and Claude Haiku 5.5 (~240 tokens/s). Benchmarks show Mercury 3 performing comparably to these models in reasoning, instruction following, and search (e.g., GPQA Diamond 89.23, IFBench 76.84, BrowseComp+ 55.18, DeepSearchQA 71.33), making it suitable for agentic tasks and large data interpretation. It supports tool calling, structured outputs, and has a 1 million token context window. The model is OpenAI compatible, requiring only a base URL change to switch. Launch pricing is 10 cents in and 35 cents out per million tokens, with cached inputs at 90% off.
+
+Mercury Decide is a decision model designed for rapid, System 1-like checks, returning a yes/no answer with a calibrated probability. It can process both text and images. Independent evaluations by Vala&#x27;s AI show Mercury Decide matching Jev on claim verifications and outperforming it on legal bench (87% vs 74%), at about a quarter of Jev&#x27;s cost. It also ranks third on Artificial Analysis Decision Index for not hallucinating (32%). Speed tests show a median of 0.16 seconds for a single judgment and 0.4 seconds for 64 judgments. The video demonstrates Mercury Decide&#x27;s image processing capabilities, classifying attributes like presence of a person, safe-for-work status, and image quality from uploaded images.
+
+A demo showcases Mercury 3 generating text by refining a masked draft in parallel, illustrating the diffusion process visually. It quickly generates a response to &quot;Explain how diffusion language models differ from autoregressive ones&quot; and produces a 4,220-word essay. Mercury 3 also passes 10 agentic tool-calling tests and 8 RAG tests quickly and perfectly. The video concludes by demonstrating a pipeline combining Mercury Decide for initial classification and Mercury 3 for drafting a response to a support ticket, showing the efficiency of using both models together.
+BEATS:
+0 | intro | A graph showing LLM intelligence vs. speed, with &quot;diffusion&quot; highlighted for speed.
+65 | ui | Text on screen: &quot;The diffusion difference. From sequential to parallel.&quot; showing Mercury generating multiple tokens in parallel versus ChatGPT generating one token at a time.
+131 | scene | A man speaking on screen, with a text overlay &quot;Diffusion Models: The underlying approach for modern image and video generation, powering applications including Sora and Midjourney.&quot;
+197 | ui | A table showing &quot;Mercury 1&quot; models (Mercury Coder Mini, Mercury Coder Small) and their speeds (1109, 737).
+262 | ui | A benchmark table comparing Mercury 3, GPT-6 Luna, and Claude Haiku 5.5 across GPQA Diamond, IFBench, BrowseComp+, and DeepSearchQA, with Mercury 3 showing higher scores.
+328 | ui | A benchmark table showing output speed (tokens/s) for Mercury 3 (1,068), GPT-6 Luna (~130), and Claude Haiku 5.5 (~240).
+394 | ui | Large text displaying &quot;1,068 tok/s&quot;.
+459 | ui | On-screen text: &quot;served as a System One endpoint.&quot; and &quot;or a yes/no answer, each with a calibrated probability&quot;.
+525 | ui | A table from Vala&#x27;s AI showing &quot;Coverage and error at a 1% error budget&quot; for various models, with Mercury Decide highlighted at 94% coverage and 0.8% error.
+591 | ui | Inception Playground UI for Mercury 3, showing prompt examples and parameters like &quot;Stream&quot;, &quot;Diffusing&quot;, &quot;Reasoning summary&quot;, and &quot;Realtime&quot; toggles.
+657 | ui | Inception Playground UI for Mercury 3, showing the diffusion process of text generation, with partially resolved tokens and an 8% resolved indicator.
+722 | ui | Inception Playground UI for Mercury 3, showing prompt examples and parameters.
+788 | ui | A Google Docs window with a &quot;Word Count&quot; pop-up showing 4220 words.
+854 | ui | Inception Playground UI showing agentic tool-calling tests with code snippets and results.
+919 | ui | Inception Playground UI for Mercury Decide, showing a support ticket classification with &quot;team&quot; (billing 100%) and &quot;urgency&quot; (Needs immediate attention 99.1%) results.
+985 | ui | Inception Playground UI for Mercury Decide, showing an &quot;Add images&quot; section and JSON for defining questions about image content (e.g., has_person, safe_for_work, kind).
+1051 | ui | Inception Playground UI for Mercury Decide, showing image analysis results: &quot;safe_for_work: yes 99.8%&quot;, &quot;kind: photo 99.9%&quot;, &quot;person: female&quot;.
+1116 | ui | Inception Playground UI for Mercury 3, showing prompt examples and parameters.
+1182 | ui | Inception Playground UI showing a pipeline combining Mercury Decide and Mercury 3, with classification results (billing, needs immediate attention, needs reply, refund request) and a drafted reply.
+1248 | ui | A graphic summarizing Mercury 3&#x27;s applications (agents, voice, search, tutoring) and Mercury Decide&#x27;s applications (moderation, routing, escalate).
+ENTITIES: Inception, GPT-6 Luna, Claude Haiku 5.5, OpenRouter, Stefano Ermon, Sora, Midjourney, DPO, Flash Attention, ICML 2024, Sander Dieleman, OpenAI, Anthropic, Mercury 1 Mini, Mercury 2, Mercury 2.5, Mercury 3, Nvidia Blackwell, Octane, Tiny Fish, Vala&#x27;s AI, Jev, Artificial Analysis Decision Index.
+VERDICT: The creator recommends trying Mercury 3, emphasizing its speed and performance as evidence that diffusion models can scale for LLMs.
+NOT COVERED: Specific pricing details beyond launch pricing, detailed technical architecture of the diffusion models, long-term performance trends, or direct comparisons with all leading LLMs across all benchmarks.</div></main><footer><a href="../index.html">← all videos</a></footer></div></body></html>

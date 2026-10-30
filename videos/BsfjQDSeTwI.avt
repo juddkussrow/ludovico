@@ -1,0 +1,384 @@
+AGENTIC-VT 1.0
+
+[metadata]
+title: Flint - The First RSI Coding Model?
+channel: @octopusinc_
+duration: 18:52
+source: https://www.youtube.com/watch?v=BsfjQDSeTwI
+upload_date: 20261023
+transcript_source: captions+frames
+route: visual
+
+---
+
+[00:00] [scene:talk]
+VISUAL: 
+AUDIO: 'So, on the channel I talked a lot about the Qwen 2.5 72B model. We\'ve looked at different versions of it , and I have to say it\'s still one of my favorite models. However, the problem for many people with this'
+
+[00:12] [scene:talk]
+VISUAL: 
+AUDIO: 'model is simply speed. Since this is a dense model, you need to go through all the layers when decoding. On a MacBook Pro with an M4 chip, it issues about 13 tokens per second. I guess this is fine for chat'
+
+[00:24] [scene:talk]
+VISUAL: 
+AUDIO: ', but quite painful for any agent-based tasks where you have dozens of calls, loops, etc. So in this video I want to talk about a new model that tries'
+
+[00:36] [scene:talk]
+VISUAL: 
+AUDIO: 'to compete with these mid-level code models, but from an MoE perspective, not a dense model. So, this is Flint. Running on the same MacBook I mentioned earlier, it can issue 130 tokens per second.'
+
+[00:49] [scene:talk]
+VISUAL: 
+AUDIO: 'This is about 10 times faster than the dense Qwen model. And on some programming benchmarks it shows very close performance. However, in others it still lags significantly behind. So we\'ll dig into that. But'
+
+[01:01] [scene:talk]
+VISUAL: 
+AUDIO: 'I have to say, before we do that, this is n\'t even the most interesting part. The company that created it, Recursive, says they built the entire model from scratch in less than 4 months, using'
+
+[01:13] [scene:talk]
+VISUAL: 
+AUDIO: 'essentially a very small machine and a set of agents. And they did this with their automated research system, which they call the Eureka machine, which helped design the architecture, quantization, and even'
+
+[01:25] [scene:talk]
+VISUAL: 
+AUDIO: 'GPU cores. So let\'s figure out if Flint is really worth anything. And also, what do they mean when they say AI helped build it? So, what is Flint? This is an expert mixture model with 40 billion'
+
+[01:38] [scene:talk]
+VISUAL: 
+AUDIO: 'parameters in total, but only about 2.5 billion active for each token. There are 256 experts, the model chooses six of them for each token, plus there is one shared expert that is always'
+
+[01:50] [scene:talk]
+VISUAL: 
+AUDIO: 'on. And that\'s what really matters for running something like this locally on a laptop or desktop computer. Your speed is mostly limited by memory bandwidth. So the number of weights you'
+
+[02:02] [scene:talk]
+VISUAL: 
+AUDIO: 'have to read for each token—it\'s the active count here that really determines the speed. The total number or number of parameters in total determines whether it will be able to fit into memory at all'
+
+[02:14] [scene:talk]
+VISUAL: 
+AUDIO: '. So I guess there are two questions here: First, is 2.5 billion parameters too few for active parameters? And secondly, isn\'t 40 billion'
+
+[02:27] [scene:talk]
+VISUAL: 
+AUDIO: 'parameters too big for many people to be able to fit on their GPU ? There are also other interesting points about the architecture of this model. So, most of the layers, namely 35 of them, use the so -called sliding'
+
+[02:39] [scene:talk]
+VISUAL: 
+AUDIO: 'window attention of about 500 tokens. And only 14 of the total layers actually use the full attention system. This makes working with long contexts much cheaper, and the documentation'
+
+[02:51] [scene:talk]
+VISUAL: 
+AUDIO: 'states that out of the box the model supports 262k context tokens with up to 65k source tokens. Another interesting thing here is that reasoning is always on. One of the cool things about it is that it\'s'
+
+[03:03] [scene:talk]
+VISUAL: 
+AUDIO: 'completely open source under the Apache 2 license. It\'s not restricted, they\'ve released four official repositories on Hugging Face. You have the BFloat16 version, the Inf4 version, the standard quantized GGUF version, and the NVFP4 version, which is what I\'ll'
+
+[03:16] [scene:talk]
+VISUAL: 
+AUDIO: 'mostly be demonstrating here. Now, if we take a quick look at the benchmarks compared to other Mix of Experts (MoE) models in this class, such as the Qwen 3.6'
+
+[03:29] [scene:talk]
+VISUAL: 
+AUDIO: '35B, which many expected to see updated to version 3.8, but that never happened. This is the " expert mix" model that is closest to 27B. And also other open MoEs like Laguna'
+
+[03:42] [scene:talk]
+VISUAL: 
+AUDIO: 'XS. Flint leads in almost everything, and it actually tied with Qwen 3.6 on LiveCodeBench. When it comes to following instructions, it seems to be ahead of all'
+
+[03:54] [scene:talk]
+VISUAL: 
+AUDIO: 'its competitors. When we compare it directly to the Qwen 3.8 27B, it still loses, right? On Terminal Bench it\'s 55 vs. 73, and it lags behind both SweetBench and'
+
+[04:06] [scene:talk]
+VISUAL: 
+AUDIO: 'LiveCodeBench scores. So, this is not the best programming model that exists right now. This is a model that approaches the performance of dense models, but has MoE and can'
+
+[04:18] [scene:talk]
+VISUAL: 
+AUDIO: 'run much, much faster. And, of course, this graph demonstrates this better than any benchmarks . You see higher results here and higher speed here. Looking at this, Flint'
+
+[04:30] [scene:talk]
+VISUAL: 
+AUDIO: 'stands apart from all the others. Okay, if you want to run this model, you have a whole bunch of different ways to do it. It is already available at Ollama. It is also available in LM Studio and llama.cpp . Additionally, there is'
+
+[04:42] [scene:talk]
+VISUAL: 
+AUDIO: 'support for vLLM and SG Lang if you want to deploy it properly. Recursive has created its own engine called Rec. It is thanks to it that a speed of 130 tokens per second is achieved. But it seems like'
+
+[04:54] [scene:talk]
+VISUAL: 
+AUDIO: 'it can only be installed on Mac at this point, right? And on a fairly powerful Mac. Unfortunately, I do n\'t have one. So the Mac footage you saw is actually taken from Recursive\'s own presentation video. I\'ll mostly be demonstrating a'
+
+[05:06] [scene:talk]
+VISUAL: 
+AUDIO: 'version of NVFP4 running on an RTX Pro 6000. If you want to try running this yourself, the Recursive blog says that Flint may require more instructions than larger closed models to program. I think the goal is to'
+
+[05:19] [scene:talk]
+VISUAL: 
+AUDIO: 'break down large tasks into smaller parts with clear instructions, with only two and a half billion active parameters. And the main thing here is the execution environment (harness). Their documentation recommends'
+
+[05:31] [scene:talk]
+VISUAL: 
+AUDIO: 'using pie instead of open code. There are also reports that pie is about one and a half times faster when working with workflows. I have to say, we have now reached a point where model testing depends on the'
+
+[05:43] [scene:talk]
+VISUAL: 
+AUDIO: 'runtime environment as much as on the model itself. Well, let\'s talk about who\'s behind it and why the new lab released a small local programming model as its first product? The'
+
+[05:55] [scene:talk]
+VISUAL: 
+AUDIO: 'main public face of Recursive is Richard Socher, and if you\'ve worked even a little in the NLP field, you probably know who he is. About 10 years ago, he taught many basic courses at'
+
+[06:07] [scene:talk]
+VISUAL: 
+AUDIO: 'Stanford. He led the AI ​​direction at Salesforce after they acquired his startup. He has spent the last few years working on the startup you.com to try to challenge Google in search. Richard has always been'
+
+[06:20] [scene:talk]
+VISUAL: 
+AUDIO: 'one of those deep learning specialists whose ideas were very interesting. He was one of the authors of the original paper on ImageNet. He also worked on things like GloVe vector representations. Interestingly, even if we go back to'
+
+[06:32] [scene:talk]
+VISUAL: 
+AUDIO: 'his PhD thesis at Stanford in 2014, it was called " Recursive Deep Learning for NLP and Computer Vision." So, he had long had ideas about recursive self-improvement and'
+
+[06:44] [scene:talk]
+VISUAL: 
+AUDIO: 'the concept of continuous learning, model improvement, and so on. He recently published a book with many of these ideas called The Eureka Machine. In fact, it seems like it only came out in'
+
+[06:56] [scene:talk]
+VISUAL: 
+AUDIO: 'September. This is a book I\'ve been reading for the past few weeks. And, as I said before, Richard Socher has a lot of good and interesting ideas. So, he assembled a team of eight co-founders from'
+
+[07:08] [scene:talk]
+VISUAL: 
+AUDIO: 'many different places, such as Google, OpenAI, DeepMind, Meta, and more. And there are a lot of really impressive people there who have been working on original ideas for quite some time'
+
+[07:20] [scene:talk]
+VISUAL: 
+AUDIO: ', not just on LLM. There \'s Tim Rockteshall, who came from Google DeepMind, where he led the Open Ended team—the same team behind Genie, Google\'s big model of the world that you\'ve probably seen. You'
+
+[07:32] [scene:talk]
+VISUAL: 
+AUDIO: 'give them one image or even a rough sketch and they can turn it into a game . She can do a bunch of different things with it . And, actually, the whole team here has a very solid experience,'
+
+[07:44] [scene:talk]
+VISUAL: 
+AUDIO: 'right? They were all working on really interesting ideas. And I think that became apparent when they came out of secrecy in May, raising $650 million at a valuation of the company of $4.65 billion. The'
+
+[07:57] [scene:talk]
+VISUAL: 
+AUDIO: 'team is still only about 30 people or less. And it is important to understand that investors were not actually buying a specific product, they were buying a team and a system capable of forcing these'
+
+[08:10] [scene:talk]
+VISUAL: 
+AUDIO: 'models to improve themselves and build the same cycle of recursive self-improvement. And that brings us to the Eureka machine. So, this name is used for two things. The first is the'
+
+[08:22] [scene:talk]
+VISUAL: 
+AUDIO: 'big vision from Sasha\'s book, and the second is the actual system that works inside Recursive. So let\'s focus on the real system. So, it\'s a cycle. The agent proposes an idea for testing. He'
+
+[08:34] [scene:talk]
+VISUAL: 
+AUDIO: 'writes code, challenges himself, conducts a bunch of experiments, trains something or tests. And then the winners become a kind of stepping stone for the next round. And the most interesting thing is that'
+
+[08:46] [scene:talk]
+VISUAL: 
+AUDIO: 'he runs many of these ideas in parallel, right? So, there are many parallel research directions. And then he brings together only the most promising of them. Frankly, this is familiar territory for anyone who'
+
+[08:58] [scene:talk]
+VISUAL: 
+AUDIO: 'has studied open-ended research even a little. This is a very similar line of work, but scaled up thanks to much more money and computing power. And what they say, which I think really'
+
+[09:10] [scene:talk]
+VISUAL: 
+AUDIO: 'clarifies a lot of points, is that the hardest part was n\'t coming up with the ideas, it was finding a judge. And the problem is that as the search intensifies, candidates for judges begin to'
+
+[09:22] [scene:talk]
+VISUAL: 
+AUDIO: 'manipulate the evaluation results. That is, things like caching results, exploiting timing vulnerabilities. And the only way to succeed at this is to constantly improve your evaluator so that it'
+
+[09:34] [scene:talk]
+VISUAL: 
+AUDIO: 'also becomes stronger. This is very similar to GANs, if you remember the old days of GANs where you had a discriminator and a generator. So, you said yourself that the team found a lot of bugs in their own'
+
+[09:46] [scene:talk]
+VISUAL: 
+AUDIO: 'test suite while developing this. And I think there are lessons here that apply to anyone running agent loops or doing reinforcement learning (RL). Your evaluator or verifier is actually a kind of attack surface. And the'
+
+[09:59] [scene:talk]
+VISUAL: 
+AUDIO: 'better your optimization becomes, the more holes it will actually find in such rewards. So you can think of it as a very smart intern who finds a way to achieve whatever metric you'
+
+[10:11] [scene:talk]
+VISUAL: 
+AUDIO: 'set, regardless of whether it leads to the end goal. Back in June, they were experimenting with this system on things like nano GPT or nano chat, trying to reduce the loss rate. But Flint is their first'
+
+[10:24] [scene:talk]
+VISUAL: 
+AUDIO: 'attempt to create their own decent-sized model that people can use, etc. One of the criticisms is that we still don\'t know what exactly triggers it. What models, how many'
+
+[10:36] [scene:talk]
+VISUAL: 
+AUDIO: 'agents, how many computing resources, etc. Do they, for example, only use a frontier model from one of the big companies to optimize their own models? OK. So, when we look specifically at Flint, Recursive says that the system here'
+
+[10:49] [scene:talk]
+VISUAL: 
+AUDIO: 'consisted of three main parts. The first is the search for architecture. It started with a model with 35 billion total parameters and 3 billion active ones, in fact something very similar to the Quen 3.6 B model'
+
+[11:01] [scene:talk]
+VISUAL: 
+AUDIO: '. They then explored different expert settings and widths. And we settled on 40 billion total and 2.5 billion active parameters. So, having fewer active parameters essentially gives us speedup. And I\'ll'
+
+[11:13] [scene:talk]
+VISUAL: 
+AUDIO: 'mention something I\'ve already talked about in other videos . It doesn\'t seem like a coincidence that the correct size of active parameters is about 5-6% of the total'
+
+[11:25] [scene:talk]
+VISUAL: 
+AUDIO: 'number of parameters . And while this may change at very large sizes, the models I\'ve reviewed that have performed well follow this formula, and those where the proportion of active'
+
+[11:37] [scene:talk]
+VISUAL: 
+AUDIO: 'parameters reaches 10% actually don\'t perform very well. The second thing they did that was really interesting was the source layer. So the output layer will obviously use a lot of parameters, since you'
+
+[11:49] [scene:talk]
+VISUAL: 
+AUDIO: 'will be making a prediction using softmax for all possible tokens. And interestingly, Flint chose a tokenizer with a volume of about 150,000 tokens. And this source layer alone has about 300 million'
+
+[12:01] [scene:talk]
+VISUAL: 
+AUDIO: 'such parameters. This will be about an eighth of the total you will pass through each token. Usually most models don\'t quantize this, but here they quantized it to four bits. And'
+
+[12:13] [scene:talk]
+VISUAL: 
+AUDIO: 'they actually restored the accuracy by distilling from a 16-bit version of the model . This is where they implement quantization-aware learning. This may be one of the'
+
+[12:25] [scene:talk]
+VISUAL: 
+AUDIO: 'key reasons why their version of NVFP4 performs so close to the full-fidelity model, which is simply amazing. The third thing they did was introduce the concept of cores themselves.'
+
+[12:37] [scene:talk]
+VISUAL: 
+AUDIO: 'So, for Apple Silicon, their system wrote a low-level Metal megacore, which essentially bundles the entire decoding path into a single core. This speeds everything up significantly,'
+
+[12:49] [scene:talk]
+VISUAL: 
+AUDIO: 'as the number of core launches, memory accesses, etc. is reduced. Interestingly, they claim that their Eureka system found these solutions on its own. Unfortunately, there is currently no'
+
+[13:02] [scene:talk]
+VISUAL: 
+AUDIO: 'published article , so there is little information, but it would be very interesting to take a look at it. Let\'s move on to the demonstration and see exactly how this model works. So you see I\'m running'
+
+[13:14] [scene:talk]
+VISUAL: 
+AUDIO: 'version NVFP4 right now. I myself ran a number of benchmarks for this. I definitely see some differences compared to their official results, both positive and'
+
+[13:26] [scene:talk]
+VISUAL: 
+AUDIO: 'negative, but it also shows how much these metrics can change over time. If we do a standard test, you will see that we get super fast token generation. And'
+
+[13:38] [scene:talk]
+VISUAL: 
+AUDIO: 'that\'s because I\'m running NVFE version 4, right ? Also you can see looking at the thought process here, I\'m just going to let it work. If we look at this thought process, it is'
+
+[13:50] [scene:talk]
+VISUAL: 
+AUDIO: 'quite elaborate. He went through...In this case, he just performed the assessment. He didn\'t really do anything that I would call numbered thinking. We see that the task was'
+
+[14:02] [scene:talk]
+VISUAL: 
+AUDIO: 'completed and it was successful. If we give him a slightly more difficult task, we will see that in many cases we do not get what I would call numbered thinking. If we look at the result, we see that it is generated quite quickly. I usually'
+
+[14:14] [scene:talk]
+VISUAL: 
+AUDIO: 'see a rate of around 200 tokens per second. If I give him a more free-form task like this, let\'s see what result we get. And you can see here'
+
+[14:26] [scene:talk]
+VISUAL: 
+AUDIO: 'that this time I also added a system prompt. We see quite a lot of thought processes here, and they can vary significantly in this model. I\'ve noticed with things like this that sometimes the thinking takes only a few'
+
+[14:38] [scene:talk]
+VISUAL: 
+AUDIO: 'hundred tokens, and sometimes thousands. Now notice one more thing: we get numbered thinking. So you see there is some numbered thinking going on here. We have query deconstruction, initial brainstorming,'
+
+[14:51] [scene:talk]
+VISUAL: 
+AUDIO: 'essay structuring, and content writing. This is truly a standard and quality thought process. Of course, this is not like the "neuro- language" that we\'ve seen in some of the more modern'
+
+[15:03] [scene:talk]
+VISUAL: 
+AUDIO: 'models, where they tend to shorten the thought process. But here you see that we generated almost 6,000 tokens. We are getting a little over 210 tokens per second, which is about average.'
+
+[15:15] [scene:talk]
+VISUAL: 
+AUDIO: 'I would say I usually see numbers around 200–212, that\'s pretty typical. Now you see that in this case there was not much pre-fill. So what I\'m going to do is give him the same'
+
+[15:27] [scene:talk]
+VISUAL: 
+AUDIO: 'essay back and ask him to grade it. So, we have a fairly significant amount of pre- fill. Okay, I ask him: " Please review this essay, grade it, and check for accuracy." This is the same text he wrote'
+
+[15:39] [scene:talk]
+VISUAL: 
+AUDIO: 'earlier. We see the result, there\'s quite a lot of thinking that goes into this process. And then we get an overall score. Interestingly, he rates himself at only 85% accuracy. In this case, if we'
+
+[15:52] [scene:talk]
+VISUAL: 
+AUDIO: 'review, he talks about various points that he wrote in the first version and which are incorrect. Then he processes it and suggests some corrections. You can see that here we had over 2000 pre- filled tokens. And the'
+
+[16:04] [scene:talk]
+VISUAL: 
+AUDIO: 'processing speed of these tokens was extremely high. And you can see that the generation rate is almost the same as it was before. And when we ask him to rewrite the text, he actually gets down to work and does it.'
+
+[16:16] [scene:talk]
+VISUAL: 
+AUDIO: 'If we look at the agent tasks, we see that the model is quite good at using tools. According to my tests, there are no problems with such things. She is able to go through different stages and'
+
+[16:28] [scene:talk]
+VISUAL: 
+AUDIO: 'perform all of these actions quite well. The main advantage is that it is significantly faster, especially if you don\'t have a very powerful GPU. The version I\'m using now is definitely not as optimized as the one'
+
+[16:40] [scene:talk]
+VISUAL: 
+AUDIO: 'they built the megakernel for on the Mac. This looks like a very unique thing they did. It would be nice to see if they used the same Eureka system for CUDA'
+
+[16:52] [scene:talk]
+VISUAL: 
+AUDIO: 'cores and improved them as well. But I can assume that this is actually a pretty valuable development. Maybe they don\'t want to give away CUDA optimizations, as we saw with Thinking Cap, where many companies'
+
+[17:04] [scene:talk]
+VISUAL: 
+AUDIO: 'offer one version for free and charge enterprises for others. If you want to know if this will fit on your GPU and what exactly you will be able to do with it , I have prepared a review of'
+
+[17:16] [scene:talk]
+VISUAL: 
+AUDIO: 'different GPUs so you can understand if you will be able to run it. Even on an RTX Pro with 96GB of memory, I still can\'t run the full version of Bfloat16. You\'ll probably need something like an H200 or'
+
+[17:29] [scene:talk]
+VISUAL: 
+AUDIO: 'multiple GPUs to do this. However, the NVFP version can be run quite easily. Not to mention the bunch of quantized Unsloth models and other options available. They can run on much smaller GPUs. So, what have'
+
+[17:41] [scene:talk]
+VISUAL: 
+AUDIO: 'we come to? If you have a reasonably powerful Mac Pro with 48GB of memory and want a fast local model for encoding, I think Flint is worth a try. If you use something like DGX Spark or a'
+
+[17:53] [scene:talk]
+VISUAL: 
+AUDIO: 'more powerful GPU, you\'ll still get a fast encoder based on a mix of experts. You probably won\'t get the claimed speed of 130 tokens per second. As for the Recom system itself, we\'ll have to wait and see if'
+
+[18:05] [scene:talk]
+VISUAL: 
+AUDIO: 'they scale it up to create a "frontier" level model. I would love to see them take on a tight model, like a 27B, and top it off. And don\'t forget that Quint 4 is coming out soon with a bunch of ideas about N- grams and stuff that'
+
+[18:17] [scene:talk]
+VISUAL: 
+AUDIO: 'they borrowed from DeepSeek. So I think we\'ll see a lot more ideas about recursive self-improvement start to gain traction. In any case, write in the comments what you think about it. If'
+
+[18:29] [scene:talk]
+VISUAL: 
+AUDIO: 'you\'ve already tried Flint, how did it perform? I know many of you are more interested in MOEs than dense models, simply because they are easier to run. But it still seems like you\'re losing a lot in quality by choosing'
+
+[18:41] [scene:talk]
+VISUAL: 
+AUDIO: 'this approach instead of a full-fledged dense model. Anyway, as always, if you found the video helpful, please like and subscribe, and we\'ll see you in the next video. That\'s all for now, bye.'
