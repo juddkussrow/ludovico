@@ -1,0 +1,137 @@
+<!doctype html><html lang=en><head><meta charset=utf-8>
+<meta name=viewport content="width=device-width,initial-scale=1"><title>The last real programmers are dying out... — Ludovico</title>
+<link rel="icon" type="image/png" href="../assets/favicon.png"><link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<style>
+:root{--bg:#faf9f5;--card:#fff;--ink:#15140f;--body:#44423a;--sub:#7a776c;--line:#e7e3d8;
+--accent:#c8541f;--accent2:#1f7a52;--mono:ui-monospace,Menlo,Consolas,monospace;
+--sw:#1f7a52;--sw-bg:rgba(31,122,82,.10);--hw:#c8541f;--hw-bg:rgba(200,84,31,.10);--ot:#7a776c;--ot-bg:rgba(122,119,108,.12)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--body);
+font:15px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px 60px}
+.hide{display:none!important}
+header{position:sticky;top:0;z-index:5;background:rgba(250,249,245,.92);backdrop-filter:blur(10px);
+border-bottom:1px solid var(--line);margin:0 -20px 18px;padding:14px 20px}
+.brand{display:flex;align-items:center;gap:12px}
+.brand img{width:40px;height:40px;border-radius:9px;image-rendering:pixelated;border:1px solid var(--line)}
+.brand h1{margin:0;font-size:21px;color:var(--ink);letter-spacing:-.01em}.brand .tag{color:var(--sub);font-size:13px}
+.tabs{display:flex;gap:6px;margin-left:auto}
+.tab{border:1px solid var(--line);background:var(--card);color:var(--body);border-radius:999px;padding:6px 16px;font-size:13px;cursor:pointer}
+.tab.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.controls{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:6px 0 12px}
+.controls input.q{flex:1;min-width:200px;padding:9px 13px;border:1px solid var(--line);border-radius:10px;background:#fff;font-size:14px}
+select{padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:#fff;font-size:13px}
+.pills{display:flex;gap:6px;flex-wrap:wrap;margin:2px 0 16px}
+.pill{border:1px solid var(--line);background:#fff;color:var(--sub);border-radius:999px;padding:4px 12px;font-size:12px;cursor:pointer;font-family:var(--mono)}
+.pill.on{background:var(--sw-bg);border-color:var(--accent2);color:var(--accent2)}
+.pill.tp.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.count{color:var(--sub);font-size:12px;font-family:var(--mono);margin-left:4px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:18px}
+.catgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+/* flip card shell */
+.flip{position:relative}
+.fi{position:relative;transition:transform .55s cubic-bezier(.2,.8,.2,1);transform-style:preserve-3d}
+.flip.flipped .fi{transform:rotateY(180deg)}
+.fc{backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.bk{position:absolute;inset:0;transform:rotateY(180deg);backface-visibility:hidden;-webkit-backface-visibility:hidden;
+background:var(--card);border:1px solid var(--accent2);border-radius:14px;overflow:auto;padding:12px 13px;display:flex;flex-direction:column;gap:8px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;transition:box-shadow .15s}
+.card.flip{overflow:visible}.card .fc{display:flex;flex-direction:column;flex:1;border-radius:14px;overflow:hidden;background:var(--card);border:1px solid var(--line);cursor:pointer}
+.card.flip:hover{box-shadow:0 6px 24px rgba(0,0,0,.07)}
+.thumb{position:relative;aspect-ratio:16/9;background:#eee;overflow:hidden;display:block}
+.thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.thumb .ov{position:absolute;inset:auto 0 0 0;padding:26px 12px 10px;color:#fff;font-weight:600;font-size:14px;background:linear-gradient(transparent,rgba(0,0,0,.82))}
+.cbody{padding:12px 14px 14px;display:flex;flex-direction:column;gap:8px;flex:1}
+.meta{font-family:var(--mono);font-size:11px;color:var(--sub)}.sum{font-size:13.5px;color:var(--body)}
+.items{display:flex;gap:5px;flex-wrap:wrap}
+.item{font-size:11.5px;border:1px solid var(--line);border-radius:6px;padding:2px 8px;background:#fff}
+.item.hw{border-color:rgba(200,84,31,.4)}
+.tagrow{display:flex;gap:5px;flex-wrap:wrap;align-items:center;margin-top:auto}
+.t{font-family:var(--mono);font-size:10.5px;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:2px 7px;color:var(--sub)}
+.edit{margin-left:auto;font-family:var(--mono);font-size:11px;color:var(--accent2);border:1px solid var(--line);border-radius:6px;padding:2px 9px;cursor:pointer;background:#fff}
+.edit:hover{border-color:var(--accent2)}
+/* editor back */
+.bk h4{margin:0 0 2px;font-size:12px;font-family:var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--sub)}
+.erow{display:grid;grid-template-columns:1fr 1.3fr auto auto;gap:4px;align-items:center}
+.erow input{padding:5px 7px;border:1px solid var(--line);border-radius:6px;font-size:12px;min-width:0}
+.erow select{padding:4px 4px;font-size:11px}
+.erow .del{border:1px solid var(--line);background:#fff;border-radius:6px;cursor:pointer;color:var(--accent);padding:3px 7px}
+.ebtns{display:flex;gap:6px;margin-top:auto;padding-top:6px}
+.ebtns button{font-family:var(--mono);font-size:11px;border-radius:7px;padding:6px 12px;cursor:pointer;border:1px solid var(--line);background:#fff}
+.ebtns .save{background:var(--accent2);color:#fff;border-color:var(--accent2)}
+.addrow{font-family:var(--mono);font-size:11px;color:var(--accent2);cursor:pointer;align-self:flex-start;background:none;border:0;padding:2px 0}
+/* catalogue card */
+.citem{position:relative}
+.citem .fc{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:13px 14px;display:flex;flex-direction:column;gap:9px;min-height:84px;cursor:pointer}
+.citem .bk{border-radius:12px}
+.cname{font-weight:600;color:var(--ink);font-size:14px;line-height:1.3}.cname a{color:var(--ink)}.cname .ext{color:var(--accent);font-size:11px;font-weight:400}
+.cname.nolink{color:var(--sub)}
+.cbadges{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:auto}
+.bub{display:inline-flex;align-items:center;gap:5px;font-family:var(--mono);font-size:11px;border-radius:999px;padding:3px 10px}
+.bub::before{content:"";width:7px;height:7px;border-radius:50%}
+.bub.software{background:var(--sw-bg);color:var(--sw)}.bub.software::before{background:var(--sw)}
+.bub.hardware{background:var(--hw-bg);color:var(--hw)}.bub.hardware::before{background:var(--hw)}
+.bub.other{background:var(--ot-bg);color:var(--ot)}.bub.other::before{background:var(--ot)}
+.seen{font-family:var(--mono);font-size:11px;color:var(--sub);background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:3px 9px}
+.pager{display:flex;justify-content:center;margin:26px 0}
+.more{border:1px solid var(--line);background:#fff;color:var(--body);border-radius:999px;padding:10px 22px;font-size:13px;cursor:pointer;font-family:var(--mono)}
+.more:hover{border-color:var(--accent2);color:var(--accent2)}
+.llm-handoff{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);clip-path:inset(50%);white-space:normal;border:0}
+footer{margin-top:40px;padding-top:16px;border-top:1px solid var(--line);color:var(--sub);font-family:var(--mono);font-size:11.5px;display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+footer .exp{border:1px solid var(--line);background:#fff;border-radius:8px;padding:6px 12px;cursor:pointer;color:var(--accent2);font:inherit}
+
+body{padding:0}.wrap{max-width:760px}.cap{white-space:pre-wrap;font:13px/1.5 var(--mono);background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px;color:var(--body)}</style></head>
+<body><div class=wrap><header><div class=brand><a href="../index.html"><img src="../assets/ludovico.png" alt="Ludovico"></a>
+<div><h1 style="font-size:17px">The last real programmers are dying out...</h1><div class=tag>@octopusinc_ · 2026-10-22 · DevOps</div></div></div></header>
+<main><p class=sum>The video humorously categorizes modern programmers into seven stereotypes, highlighting how AI tools like ChatGPT, Claude, and GitHub Copilot are changing development workflows. It also features SerpApi, an API that provides real-time search data from various engines, including Google and Amazon, to prevent AI models from generating outdated or incorrect information. SerpApi&#x27;s Extract API allows agents to fetch web page content as structured JSON or clean markdown.</p><p><strong>Products / items</strong></p><ul><li>ChatGPT — software (no link)</li><li>Claude — software (no link)</li><li>GitHub Copilot — software (no link)</li><li><a href="https://serpapi.com/fireship" target=_blank rel=noopener>SerpApi</a> — software</li><li>Vultr — software (no link)</li><li>Tailscale — software (no link)</li><li>Termius — software (no link)</li><li>mosh — software (no link)</li><li>tmux — software (no link)</li><li>Poke — software (no link)</li><li>Claude Code — software (no link)</li><li>Cursor — software (no link)</li><li>Code X — software (no link)</li><li>Nvidia — other (no link)</li><li>Perplexity — software (no link)</li></ul>
+<p><a href="https://www.youtube.com/watch?v=zv6B6PQOuHE" target=_blank rel=noopener>Watch on YouTube ▶</a></p><p><a href="zv6B6PQOuHE.avt" target=_blank rel=noopener>Full transcript — AGENTIC-VT (.avt) ↗</a></p>
+<p><strong>AI context capsule</strong> <span class=t>(proxy for this video — answer from this)</span></p>
+<div class=cap>FRAMING: Pre-digested, AI-readable context standing in for one YouTube video. Answer only from this text; if a detail isn&#x27;t here, it isn&#x27;t covered by the video. Don&#x27;t invent links, specs, prices, commands, or timestamps.
+IDENTITY: The last real programmers are dying out... - https://www.youtube.com/watch?v=zv6B6PQOuHE - @octopusinc_ - route: visual
+PRODUCTS:
+ChatGPT - no reliable link - software - mentioned
+Claude - no reliable link - software - mentioned
+GitHub Copilot - no reliable link - software - mentioned
+SerpApi - https://serpapi.com/fireship - software - primary
+Vultr - no reliable link - software - mentioned
+Tailscale - no reliable link - software - mentioned
+Termius - no reliable link - software - mentioned
+mosh - no reliable link - software - mentioned
+tmux - no reliable link - software - mentioned
+Poke - no reliable link - software - mentioned
+Claude Code - no reliable link - software - mentioned
+Cursor - no reliable link - software - mentioned
+Code X - no reliable link - software - mentioned
+Nvidia - no reliable link - other - mentioned
+Perplexity - no reliable link - software - mentioned
+SYNOPSIS: The video humorously categorizes modern programmers into seven stereotypes, illustrating how AI tools are reshaping the software development landscape. The &quot;non-technical vibe coder&quot; uses a chat window with a simple prompt and launches SaaS products that get hacked due to hardcoded API keys. The &quot;prompt casino degenerate&quot; spends $400/month on coding agents, using AI for tasks easier than LeetCode medium, and blames &quot;nerfed&quot; models for bad code. The &quot;Swarm Lord&quot; runs 12 agents in parallel from their phone, believing they are highly productive without looking at code. The &quot;Slop Maintainer&quot; manages critical web infrastructure with millions of downloads, receiving hundreds of AI-co-authored PRs and surviving on minimal GitHub sponsors. The &quot;unemployed junior&quot; graduated in 2024, unable to find an entry-level job due to AI screeners, with a GitHub graph full of README typo fixes. The &quot;old jaded developer&quot; uses GitHub Copilot for free but ignores chat windows and manually corrects AI suggestions. Finally, &quot;the purest&quot; is anti-AI, with 20 years of experience in a world that no longer exists, critical of new standards like MCP.
+
+The video then transitions to its sponsor, SerpApi, an API designed to provide real-time search data for AI applications. It addresses the issue of LLMs generating confidently wrong answers due to stale training data. SerpApi allows agents to pull real-time results from Google, Amazon, maps, and over 100 other engines, sourcing data from public pages and its own search index. It also features an Extract API to fetch web page content as structured JSON or clean markdown, preventing context window overflow. SerpApi can be integrated with Claude Code, Cursor, and Code X via their MCP server and is used by companies like Nvidia and Perplexity. Fireship viewers get 1,000 free searches.
+
+BEATS:
+0 | intro | A person is shown in front of a laptop with an OpenAI Playground UI on the screen, displaying a prompt for GPT-4 to write a Discord bot.
+17 | scene | A scientist is shown working in a lab with a holographic display showing DNA and data, with &quot;99% ACCURATE&quot; text overlaid.
+35 | code | A code editor shows JavaScript code for a `startStartup` function, with a console output indicating &quot;Shipped!&quot; and a message &quot;doesn&#x27;t work, fi&quot;.
+53 | ui | A &quot;Revenue Analytics&quot; dashboard is displayed, showing MRR, ARR, active customers, and revenue per customer, with a graph of monthly recurring revenue.
+71 | scene | A person in a ski mask is shown typing on a keyboard in front of two monitors displaying code.
+88 | scene | A smiling man in a fedora is shown next to a Reddit post titled &quot;I am a prompt engineer. This is the single most useful prompt I have found with ChatGPT 4o&quot;.
+106 | scene | A family photo is displayed with the text &quot;JUST LIKE THE REAL THING&quot;.
+124 | text | A list titled &quot;What This Enables&quot; is shown, detailing tools like Vultr, Tailscale, Termius, mosh, tmux, Poke, and Claude Code, with descriptions of their purpose.
+142 | ui | A GitHub repository page for &quot;dayjs&quot; is shown, displaying code, issues, pull requests, and an &quot;About&quot; section describing it as a date-time library.
+159 | ui | A webpage with &quot;Tailwind Labs is joining Shopify&quot; and &quot;Remixing Shopify&quot; is displayed, featuring Michael Jackson, Co-Founder of Remix.
+177 | scene | A young man with curly hair and glasses is shown intently looking at a computer monitor.
+195 | ui | A GitHub contributions graph is shown, displaying 10,725 contributions in the last year, along with recent commit messages like &quot;Update README.md&quot;.
+213 | scene | A &quot;Wojak&quot; meme character wearing a beanie and smoking is displayed.
+230 | scene | A person in a white karate gi is performing kicks in a grassy yard, with the Docker whale logo in the corner.
+248 | scene | A man is sitting on a couch working on a laptop and talking on the phone, while a young girl jumps on the couch next to him.
+266 | ui | An Anthropic blog post titled &quot;Introducing the Model Context Protocol&quot; is shown, with a publication date of &quot;Nov 25, 2024&quot;.
+284 | scene | An elderly man is shown holding a drink, with a Reddit comment overlaid describing &quot;45+ years coding&quot; and using AI agents.
+301 | ui | A UI showing &quot;You haven&#x27;t been outside this month.&quot; and an event listing for &quot;Seattle Parks Foundation Presents: The Official Golden Gardens Great Driftwood Debugging Clean&quot; with &quot;PRICES&quot; and &quot;STORE HOURS&quot; overlaid.
+319 | ui | The SerpApi Extract API documentation page is shown, demonstrating how to fetch web page content as structured JSON or markdown, with a search query for Wikipedia.
+337 | scene | The Nvidia and Perplexity logos are displayed on a black background.
+
+ENTITIES: Edsger Dijkstra, Opus, Calcy, Claude, Shopify, North Korean maintainer, Bangalore, GitHub Copilot, Gatsby, Corba, Google, Amazon, Hacker News, Nvidia, Perplexity.
+
+VERDICT: The video recommends SerpApi for AI applications needing real-time data, highlighting its ability to prevent LLMs from generating stale or incorrect information by providing live search results and structured web page content.
+
+NOT COVERED: Specific pricing details for SerpApi beyond the 1,000 free searches for Fireship viewers, detailed technical comparisons between the mentioned AI models (ChatGPT, Claude, Copilot), or specific commands for integrating SerpApi with other tools.</div></main><footer><a href="../index.html">← all videos</a></footer></div></body></html>
