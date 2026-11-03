@@ -1,0 +1,284 @@
+AGENTIC-VT 1.0
+
+[metadata]
+title: I Tried Deepseek's New SuperAgent Harness... Is IT ANY GOOD?
+channel: @octopusinc_
+duration: 14:16
+source: https://www.youtube.com/watch?v=ZIcvDE0HoWE
+upload_date: 20261102
+transcript_source: captions+frames
+route: visual
+
+---
+
+[00:02] [scene:talk]
+VISUAL: 
+AUDIO: 'Greetings. Welcome to the new video. The Deep Seek Harness team just published a great paper called “Exploring the Design of Super-Agents.” And I think this is one of the most useful things I\'ve read about coding agents this year. Because it\'s not trying'
+
+[00:15] [scene:talk]
+VISUAL: 
+AUDIO: 'to sell a model or a feature. It starts with a problem that you have probably already experienced. Agents have become good enough to work independently. And now what\'s holding you back is yourself. It is said that a person can usually only monitor three to five active sessions'
+
+[00:27] [scene:talk]
+VISUAL: 
+AUDIO: 'at a time. And that sounds right to me . After this limit, you forget which session knows what. One of them has been waiting for approval for 20 minutes. And the other two work with the same pull request. One task is limited by the model, but the execution of many'
+
+[00:40] [scene:ui]
+VISUAL: GitHub repository for "dsh-superagent-prototype" is shown, with files like `docs`, `examples`, `prompts`, `scripts`, `skills`, `src`, `tests`, `.gitignore`, `LICENSE`, `README.md`, `SETUP.md`.
+AUDIO: 'tasks is limited by your attention. So their idea is to stop making the session something you control. You communicate with one agent where you already work, such as in team chat or code comments, and the system creates and manages sessions in the background.'
+
+[00:53] [scene:talk]
+VISUAL: 
+AUDIO: 'They call it a super agent. Now, an important note before we begin: this article is about architecture. This is not a list of features that Deep Seek Harness has today. They also published a prototype on GitHub called DSH super'
+
+[01:05] [scene:talk]
+VISUAL: 
+AUDIO: 'agent and clearly state that this is research code and not an official product. So you can\'t just install a system from the article, but you can use many of these ideas right now. In this video I want to explain how this design works and then show how'
+
+[01:17] [scene:ui]
+VISUAL: Animated graphic with text "3 of 4 PROACTIVE" and a radar-like animation. Example scenario: "Silently monitoring a public group chat, proactively identifying an issue and opening a fix Pull Request".
+AUDIO: 'I would build a version of it on Panda code with client pass for models and client desktop for regular tasks. So, let\'s get to the point. The article says that a super agent needs four things. It must be continuous. This means'
+
+[01:29] [scene:talk]
+VISUAL: 
+AUDIO: 'that it always feels like a single agent . So you can ask for plan A in the chat , move to plan B in a comment on the pull request, and it will understand the change. It must be productive. That is, it can accept your next instruction'
+
+[01:42] [scene:talk]
+VISUAL: 
+AUDIO: 'before the previous task is finished . It should be proactive, meaning it should monitor what is happening and act on important events without reminders. And it must be resilient, meaning it must stay online and recover if something breaks. The first big idea'
+
+[01:54] [scene:talk]
+VISUAL: 
+AUDIO: 'is the one I like the most, and it comes from a simple compromise. If you send every event to a single session, you get perfect context, but that session can only perform one action at a time, and the details of different tasks'
+
+[02:06] [scene:ui]
+VISUAL: Text from the DeepSeek Harness article titled "2.2 Worker Layer" explaining its function.
+AUDIO: 'get mixed up. If you create a separate session for each event, you get high speed, but nothing is connected, and you get answered by several different agents. So they divided it into two levels. The first layer is a router, a single'
+
+[02:18] [scene:talk]
+VISUAL: 
+AUDIO: 'long-running session that communicates with people and distributes work. It does not do the work on its own and can work even without the bash tool. The second level is the performers. Each performer gets one task and their own clean context and never'
+
+[02:31] [scene:talk]
+VISUAL: 
+AUDIO: 'communicates with people directly. It only reports to the router. So you only ever hear from one agent. This also changes the approach to model selection. Working with a router is simpler than it seems. Therefore, a lighter model is usually sufficient . Developers are the ones who write the code.'
+
+[02:43] [scene:ui]
+VISUAL: Animated graphic with text "TRAFFIC" and "most of them are noise" next to a radar animation.
+AUDIO: 'So this is where the best model should be directed , different from a regular team of agents, where the leader must deeply understand the task and divide it into steps. This router doesn\'t share anything. It simply decides who gets what and keeps track of how tasks should'
+
+[02:55] [scene:talk]
+VISUAL: 
+AUDIO: 'be related. The second big idea is that prompts stop being the primary input. Chat messages, emails, review comments, and CI results become events, and they call these events triggers. Most of it is noise'
+
+[03:08] [scene:talk]
+VISUAL: 
+AUDIO: ', and you don\'t want a large model reading everything at once. Therefore, they use two filters. Normal code first removes everything possible, using things like event source and permission lists. Only what passes the filter enters the model, which'
+
+[03:21] [scene:talk]
+VISUAL: 
+AUDIO: 'makes decisions based on rules written in plain language. There is another tricky point here. As soon as a performer takes a task, they subscribe to that task\'s stream, like a pull request, and new events in that stream go directly to the performer. The router still sees'
+
+[03:34] [scene:ui]
+VISUAL: Diagram showing "LINKS BY ID" with interconnected boxes representing "Trigger #42", "Thread #08", "Worker #03 Status", and "Thread #15 Details".
+AUDIO: 'them, but it doesn\'t need to forward them. And if two executors work on the same pull request, they both receive the same events. So they can spot the conflict on their own. They also use the context window as a cache. The model first gets the ID and a'
+
+[03:46] [scene:talk]
+VISUAL: 
+AUDIO: 'summary, then the things it will probably need later, and long texts are trimmed with a link to the rest. Because each object references related objects by ID, the router can follow these links back to an old task when you remember'
+
+[03:58] [scene:talk]
+VISUAL: 
+AUDIO: 'it weeks later. This is called the reproduction chain, and there is also a part that looks a little like the future. In their own user group, they implemented a policy called "silent replay and correction." When someone'
+
+[04:11] [scene:ui]
+VISUAL: Animated graphic showing "100 words hard limit per chat reply" and "CHAT short", "PR detailed".
+AUDIO: 'reports an issue, the agent tries to reproduce it in the background, and if it confirms it and finds a simple solution, it opens a pull request while people are still discussing it . If not, you\'ll never know. Honestly, it\'s just amazing. The rest of the architecture is aimed'
+
+[04:24] [scene:talk]
+VISUAL: 
+AUDIO: 'at supporting this process. Long-running commands run in the background, so the agent can respond to you while they run. The answers vary by channel, and they found that a 100- word limit per chat message works well'
+
+[04:36] [scene:talk]
+VISUAL: 
+AUDIO: ', with detailed descriptions best left for pull requests. The agent\'s lifecycle and saved state reside in the cloud, while your real machine remains on-site and runs a small daemon that just executes commands. And a separate'
+
+[04:48] [scene:ui]
+VISUAL: Animated graphic with text "SUPER-AGENT - 5 RUNS" and "a typical task" next to a radar animation, labeled "synthetic workloads - indicative only".
+AUDIO: 'supervisor session is launched on a schedule, because a "hanging" agent usually does not mean that the process has crashed. The process looks good, but the model is going in circles or has deviated from the target. This experiment is really interesting, but treat it with'
+
+[05:00] [scene:talk]
+VISUAL: 
+AUDIO: 'caution, because they themselves say that the results are only indicative. They used about 300 messages per run. About 20 of them were real job requests, and the coding was simulated by a tool that was'
+
+[05:12] [scene:talk]
+VISUAL: 
+AUDIO: 'just a waste of time. So, this checks the planning, not the code quality. The superagent completed a typical task in 12.4 minutes, and in the slowest case, in 15.7. One session with a neutral'
+
+[05:24] [scene:talk]
+VISUAL: 
+AUDIO: 'prompt advising to use a subagent as needed did not invoke it once in five runs, and the slowest result was 29.5 minutes. With a prompt that strongly encouraged delegation, he delegated'
+
+[05:36] [scene:ui]
+VISUAL: Animated graphic showing a control tower icon and text "one Router session is enough", labeled "synthetic workloads - indicative only".
+AUDIO: 'the task in four out of five runs, and in the fifth he decided the work was small and did it all himself. In my opinion, this is the most useful result in the entire article. You can\'t rely on a prompt alone to make the model delegate tasks.'
+
+[05:48] [scene:talk]
+VISUAL: 
+AUDIO: 'You have to make it part of the system structure. The router also turned out to be better than expected. As they went from one to about 40 decisions per minute, events began to cluster, and the time per decision decreased from 6.4 to 1.6 seconds. So,'
+
+[06:01] [scene:talk]
+VISUAL: 
+AUDIO: 'one router session is enough for a team of their size, and there is no need to partition it ahead of time. However, there is a price. Multiple sessions read significantly more cached tokens. The superagent launch used 23.2 million cached tokens, and even that'
+
+[06:14] [scene:ui]
+VISUAL: Animated graphic with text "NOT SOLVED" and "long-term memory the main limit after months".
+AUDIO: 'required their end-to-end transfer system. Because without it, this number would have grown to 31.8 million. This is where a cheap model changes all the calculations. At DeepSeek v 4.1 flash prices during off-peak'
+
+[06:26] [scene:talk]
+VISUAL: 
+AUDIO: 'hours, 23.2 million cached tokens are worth about 7 cents. At Sonnet 3.5 prices, the same cached tokens are worth approximately $4.64. These are just cached reads from a single'
+
+[06:38] [scene:talk]
+VISUAL: 
+AUDIO: 'synthetic run, but you can see why this design is much more appropriate for cheaper models. And they honestly talk about what hasn\'t been decided yet. Long-term memory remains a major limitation when the system is running for months, and security is a serious issue. An agent that'
+
+[06:50] [scene:talk]
+VISUAL: 
+AUDIO: 'reads external events is vulnerable to prompt injection. So if a cloud loop is compromised, every machine connected to it can be hijacked. Please keep this in mind before connecting this to a public group chat. So, how can you use these'
+
+[07:02] [scene:ui]
+VISUAL: PandaCode UI showing "Schedules", "Memory", "Skills", "Activity" and a Telegram bot setup with "Open @preview_pandacode_bot in Telegram" and "Approve" button for a sample sender.
+AUDIO: 'ideas today? Here\'s how I would do it in Pandacode. If you don\'t know, Pandacode is my free, open source desktop application that runs all your coding agents in one window, including DeepSeek through its own interface and client. This is not a super agent, and I\'ll show you exactly where it falls short.'
+
+[07:15] [scene:talk]
+VISUAL: 
+AUDIO: 'But the elements for a practical version are already ready, mostly within a feature called "bots." A bot is a permanent agent that you can write to from Telegram, Slack , Discord, WhatsApp, or local'
+
+[07:27] [scene:talk]
+VISUAL: 
+AUDIO: 'web chat. It has its own memory, schedules, and rules. And each conversation is a regular Pandacode task that you can open on your computer and read. This already gives you continuity , because you write a message from your phone and then see the same work on your'
+
+[07:40] [scene:ui]
+VISUAL: Animated graphic showing a "Router" (control tower icon) sending messages to "Builder" and "Reviewer" (PandaCode bot icons).
+AUDIO: 'desktop. The trick is to create more than one bot. First I create a bot called " router" and give it DeepSeek v 4.1 flash as the "brain". Because this task is easy, and we want to save money. In'
+
+[07:52] [scene:talk]
+VISUAL: 
+AUDIO: 'the instructions, I write that he communicates only with me and distributes the work, and that answers in the chat should be up to 100 words . Then I create a pair of worker bots with more powerful models, for example, one for assembly, the other for other tasks; Bots'
+
+[08:04] [scene:talk]
+VISUAL: 
+AUDIO: 'can send work to each other using the "bot message bot" tool . The work goes into another bot\'s conversation, and when it\'s complete, the result is returned to the sender as an update. So the router remains "clean". Each worker has their own context, and'
+
+[08:17] [scene:talk]
+VISUAL: 
+AUDIO: 'you only receive messages from one agent. This is a two-tiered design, and you create it using a form. Now remember to experiment, as one query is not enough. So I\'m also adding ban rules for the router bot regarding its shell and editing tools.'
+
+[08:30] [scene:ui]
+VISUAL: Animated graphic showing "IF A WORKER FAILS" with "W1 cheap model failed" being replaced by "W2 stronger model replacement".
+AUDIO: 'Prohibition rules always take precedence. So now it can\'t decide that the job is small and do it itself, which is in line with DeepSeek\'s idea of ​​removing the bash tool. By the way, Pandacode has something called Panda router, and it\'s a different thing than the router in this article. Their router communicates with people'
+
+[08:43] [scene:talk]
+VISUAL: 
+AUDIO: '. Panda router selects the model. If you start a regular task and turn on the automatic command, it reads every assignment on your computer and chooses the cheapest model that is likely to handle it. And if an employee fails, the replacement moves to a more powerful model. So for one big job at'
+
+[08:55] [scene:talk]
+VISUAL: 
+AUDIO: 'your desk, a team is a better option . For a constant assistant, you need bots. Now about the models: this is where Client Pass comes to the rescue. Client Pass is a $9.99/month plan from the Client team that gives you access to'
+
+[09:07] [scene:ui]
+VISUAL: PandaCode UI showing "Personality" and "Brain" sections for a bot, with "Harness" set to "Cline" and "Model" selected as "Kimi K3.1 Pro".
+AUDIO: 'models like Kimi, K 3.1 Pro, GLM 5.3, Qwen 38B Max, and DeepSeek V 4.1 Flash. This setup runs a lot of sessions, so having one plan with a bunch of powerful open models makes much more sense than paying each'
+
+[09:19] [scene:talk]
+VISUAL: 
+AUDIO: 'provider separately. And you can check your 5-hour weekly and monthly limits in your Client dashboard. To set up, run npm install -g cline, then run cline auth, log in, and select Client Pass. After that, Pandacode finds the cline,'
+
+[09:33] [scene:talk]
+VISUAL: 
+AUDIO: 'so you can select it for the bot. I would put Kimi K 3.1 Pro on the constructor , because it copes well with long tasks, and GLM 5.3 on the reviewer, because different models make different mistakes. And you need the DeepSeek'
+
+[09:46] [scene:talk]
+VISUAL: 
+AUDIO: 'harness for the router, so run npm install-g@deepseek-ai/dsh and paste your API key in the settings under the providers section. Let me show you what it looks like. I connect my router to Telegram. When I text'
+
+[09:59] [scene:ui]
+VISUAL: Animated graphic recreating a Telegram chat with a "Router" bot, showing messages like "the login page breaks on mobile, can you take a look" and "what changed in the billing code this week", alongside "THREAD 1 login page".
+AUDIO: 'him for the first time, he gives me a pairing code and I approve it in the app so that random people can\'t chat with him. This is, in fact, the first filter from the article. Now I\'ll send: "The login page breaks on mobile. Can you take a look? The router replies to me with'
+
+[10:12] [scene:talk]
+VISUAL: 
+AUDIO: 'one short line and sends the work to the designer. While that\'s happening, I send something completely different, like what changed in the billing code this week? And it goes into its own conversation. That way, the two tasks don\'t get mixed up . In Panda code, you can see'
+
+[10:25] [scene:talk]
+VISUAL: 
+AUDIO: 'each process as a separate thread with all the commands and changes in the files. When the assembler needs to do something risky, a request for approval comes to me in Telegram, and I just reply with " yes" or "no." Then, when the fix is ​​ready, the assembler reports back, and I get one short message from the router'
+
+[10:37] [scene:ui]
+VISUAL: Animated graphic with "A SECOND RADAR" and text "a small Watchdog bot runs on its own schedule".
+AUDIO: 'with a link to the pull request. If I change my decision, I just tell the router, and it passes it on to the assembler . And if something doesn\'t look right, the / stop command in the chat stops the bot and its schedule . Next is the proactive part.'
+
+[10:49] [scene:talk]
+VISUAL: 
+AUDIO: 'Each bot has goals and an additional " heartbeat, which checks these targets in read-only mode and reports or suggests a solution. There are also schedules, so you can create a small sentinel bot that runs every'
+
+[11:02] [scene:talk]
+VISUAL: 
+AUDIO: '30 minutes, checks your open pull requests and CIs via the GitHub CLI, and only writes to you when something is stuck. This is much simpler than what DeepSeek describes, but solves the same problem: the process may look normal, even though'
+
+[11:15] [scene:ui]
+VISUAL: Cline Desktop website page, highlighting "Cline Desktop is an open-source app for open-weight models. It gives you a dedicated workspace to run and manage agent sessions outside your IDE."
+AUDIO: 'the work is not progressing. Now—the permanent part. If your bots are running on a laptop, they stop when it goes to sleep. So you can run Panda code on a spare machine or server with the command “Panda code serve” and your bots'
+
+[11:28] [scene:talk]
+VISUAL: 
+AUDIO: 'will continue to run there. For a single long-running task, you can select a cloud provider in the “run-on” menu, and the task will run while your laptop is asleep, and the changes will be returned to the local working tree. Now, where is the place for Klein desktop? I would'
+
+[11:40] [scene:talk]
+VISUAL: 
+AUDIO: 'use it for boring, periodic tasks. It’s an open-source application code that runs outside of your IDE, with parallel sessions, each maintaining its own context. It has a schedule page where you choose the frequency, prompt, model, and workspace'
+
+[11:53] [scene:talk]
+VISUAL: 
+AUDIO: '. So, you can set up a nightly pull request or security scan in Klein, hit "run" and forget about it. You can also import old sessions from Claude code or Codex and continue them on cheaper models. There\'s also a marketplace for skills'
+
+[12:05] [scene:ui]
+VISUAL: Animated graphic with "BEING FAIR" and "GAP 1 paired senders only safer default" and text "not what DeepSeek describes".
+AUDIO: 'and MCP servers. You\'re still managing the sessions yourself, so this doesn\'t solve the attention problem automatically. But for fixed tasks that don\'t require a router, this is quite enough. Now, let\'s be objective. This is not what DeepSeek describes. Panda Code bots'
+
+[12:18] [scene:talk]
+VISUAL: 
+AUDIO: 'only accept messages from connected senders. So the bot won\'t sit in a public group chat and intervene on its own. And, to be honest , I think it\'s the safer default option for now. A comment on GitHub—it\'s not a channel for a bot, so it can\'t'
+
+[12:31] [scene:talk]
+VISUAL: 
+AUDIO: 'follow your plan B from the merge request comment as their agent does. Each chat thread is a separate conversation with shared memory, not a single global context, and the router in my system depends on its instructions and rules, not a'
+
+[12:44] [scene:ui]
+VISUAL: Animated graphic with a warning sign and text "workers run commands without approval, as your user".
+AUDIO: 'full-fledged system with subscriptions and data transfers. If you want to try out the real thing, you can take a look at the DSH super agent repository. It watches a single GitHub repository and you if necessary, and has a dashboard that'
+
+[12:56] [scene:talk]
+VISUAL: 
+AUDIO: 'shows where human intervention is needed. It is actually configured by the agent, so you can open a task in Panda Code and have DeepSeek read the setup.md in that repository and configure everything for you. But its worker nodes execute commands without confirmation on'
+
+[13:09] [scene:talk]
+VISUAL: 
+AUDIO: 'your behalf, so do that on a separate machine or in a test repository. They also start any proactive work in a recording mode of what they should do, and I would leave that mode until you start to trust them. So what do I think? I think that DeepSeek is right about the'
+
+[13:21] [scene:talk]
+VISUAL: 
+AUDIO: 'main thing. Models are no longer the only thing that limits us, and adding more sessions to the screen doesn\'t fix that. The real idea here is simple. One agent talks to you, a group of isolated actors do the work, cheap code filters out the'
+
+[13:33] [scene:outro]
+VISUAL: End screen with text "IN THE DESCRIPTION" listing "the article", "dsh-superagent", "PandaCode", "ClinePass + Cline Desktop" and "pretty cool.", alongside social media prompts.
+AUDIO: 'noise, and something independent verifies that the work is actually progressing. You don\'t need their prototype to use this. You can set up a usable version using Panda Code bots this weekend. Run this on Klein Pass and DeepSeek for very little money, and leave the fixed tasks for'
+
+[13:46] [scene:talk]
+VISUAL: 
+AUDIO: 'Klein desktop. It\'s not perfect, but it\'s a really great way to get around the three-to-five session limit. All the links are in the description. Overall, it\'s pretty cool. Anyway, share your thoughts in the comments. If you enjoyed this video, consider'
+
+[13:59] [scene:talk]
+VISUAL: 
+AUDIO: 'donating via the Super Thanks feature or becoming a member by clicking the join button. Also, like this video and subscribe to my channel. See you in the next video. Bye See you later.'

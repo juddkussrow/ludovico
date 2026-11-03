@@ -1,0 +1,121 @@
+<!doctype html><html lang=en><head><meta charset=utf-8>
+<meta name=viewport content="width=device-width,initial-scale=1"><title>I Tried Deepseek&#x27;s New SuperAgent Harness... Is IT ANY GOOD? — Ludovico</title>
+<link rel="icon" type="image/png" href="../assets/favicon.png"><link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<style>
+:root{--bg:#faf9f5;--card:#fff;--ink:#15140f;--body:#44423a;--sub:#7a776c;--line:#e7e3d8;
+--accent:#c8541f;--accent2:#1f7a52;--mono:ui-monospace,Menlo,Consolas,monospace;
+--sw:#1f7a52;--sw-bg:rgba(31,122,82,.10);--hw:#c8541f;--hw-bg:rgba(200,84,31,.10);--ot:#7a776c;--ot-bg:rgba(122,119,108,.12)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--body);
+font:15px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px 60px}
+.hide{display:none!important}
+header{position:sticky;top:0;z-index:5;background:rgba(250,249,245,.92);backdrop-filter:blur(10px);
+border-bottom:1px solid var(--line);margin:0 -20px 18px;padding:14px 20px}
+.brand{display:flex;align-items:center;gap:12px}
+.brand img{width:40px;height:40px;border-radius:9px;image-rendering:pixelated;border:1px solid var(--line)}
+.brand h1{margin:0;font-size:21px;color:var(--ink);letter-spacing:-.01em}.brand .tag{color:var(--sub);font-size:13px}
+.tabs{display:flex;gap:6px;margin-left:auto}
+.tab{border:1px solid var(--line);background:var(--card);color:var(--body);border-radius:999px;padding:6px 16px;font-size:13px;cursor:pointer}
+.tab.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.controls{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:6px 0 12px}
+.controls input.q{flex:1;min-width:200px;padding:9px 13px;border:1px solid var(--line);border-radius:10px;background:#fff;font-size:14px}
+select{padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:#fff;font-size:13px}
+.pills{display:flex;gap:6px;flex-wrap:wrap;margin:2px 0 16px}
+.pill{border:1px solid var(--line);background:#fff;color:var(--sub);border-radius:999px;padding:4px 12px;font-size:12px;cursor:pointer;font-family:var(--mono)}
+.pill.on{background:var(--sw-bg);border-color:var(--accent2);color:var(--accent2)}
+.pill.tp.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.count{color:var(--sub);font-size:12px;font-family:var(--mono);margin-left:4px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:18px}
+.catgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+/* flip card shell */
+.flip{position:relative}
+.fi{position:relative;transition:transform .55s cubic-bezier(.2,.8,.2,1);transform-style:preserve-3d}
+.flip.flipped .fi{transform:rotateY(180deg)}
+.fc{backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.bk{position:absolute;inset:0;transform:rotateY(180deg);backface-visibility:hidden;-webkit-backface-visibility:hidden;
+background:var(--card);border:1px solid var(--accent2);border-radius:14px;overflow:auto;padding:12px 13px;display:flex;flex-direction:column;gap:8px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;transition:box-shadow .15s}
+.card.flip{overflow:visible}.card .fc{display:flex;flex-direction:column;flex:1;border-radius:14px;overflow:hidden;background:var(--card);border:1px solid var(--line);cursor:pointer}
+.card.flip:hover{box-shadow:0 6px 24px rgba(0,0,0,.07)}
+.thumb{position:relative;aspect-ratio:16/9;background:#eee;overflow:hidden;display:block}
+.thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.thumb .ov{position:absolute;inset:auto 0 0 0;padding:26px 12px 10px;color:#fff;font-weight:600;font-size:14px;background:linear-gradient(transparent,rgba(0,0,0,.82))}
+.cbody{padding:12px 14px 14px;display:flex;flex-direction:column;gap:8px;flex:1}
+.meta{font-family:var(--mono);font-size:11px;color:var(--sub)}.sum{font-size:13.5px;color:var(--body)}
+.items{display:flex;gap:5px;flex-wrap:wrap}
+.item{font-size:11.5px;border:1px solid var(--line);border-radius:6px;padding:2px 8px;background:#fff}
+.item.hw{border-color:rgba(200,84,31,.4)}
+.tagrow{display:flex;gap:5px;flex-wrap:wrap;align-items:center;margin-top:auto}
+.t{font-family:var(--mono);font-size:10.5px;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:2px 7px;color:var(--sub)}
+.edit{margin-left:auto;font-family:var(--mono);font-size:11px;color:var(--accent2);border:1px solid var(--line);border-radius:6px;padding:2px 9px;cursor:pointer;background:#fff}
+.edit:hover{border-color:var(--accent2)}
+/* editor back */
+.bk h4{margin:0 0 2px;font-size:12px;font-family:var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--sub)}
+.erow{display:grid;grid-template-columns:1fr 1.3fr auto auto;gap:4px;align-items:center}
+.erow input{padding:5px 7px;border:1px solid var(--line);border-radius:6px;font-size:12px;min-width:0}
+.erow select{padding:4px 4px;font-size:11px}
+.erow .del{border:1px solid var(--line);background:#fff;border-radius:6px;cursor:pointer;color:var(--accent);padding:3px 7px}
+.ebtns{display:flex;gap:6px;margin-top:auto;padding-top:6px}
+.ebtns button{font-family:var(--mono);font-size:11px;border-radius:7px;padding:6px 12px;cursor:pointer;border:1px solid var(--line);background:#fff}
+.ebtns .save{background:var(--accent2);color:#fff;border-color:var(--accent2)}
+.addrow{font-family:var(--mono);font-size:11px;color:var(--accent2);cursor:pointer;align-self:flex-start;background:none;border:0;padding:2px 0}
+/* catalogue card */
+.citem{position:relative}
+.citem .fc{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:13px 14px;display:flex;flex-direction:column;gap:9px;min-height:84px;cursor:pointer}
+.citem .bk{border-radius:12px}
+.cname{font-weight:600;color:var(--ink);font-size:14px;line-height:1.3}.cname a{color:var(--ink)}.cname .ext{color:var(--accent);font-size:11px;font-weight:400}
+.cname.nolink{color:var(--sub)}
+.cbadges{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:auto}
+.bub{display:inline-flex;align-items:center;gap:5px;font-family:var(--mono);font-size:11px;border-radius:999px;padding:3px 10px}
+.bub::before{content:"";width:7px;height:7px;border-radius:50%}
+.bub.software{background:var(--sw-bg);color:var(--sw)}.bub.software::before{background:var(--sw)}
+.bub.hardware{background:var(--hw-bg);color:var(--hw)}.bub.hardware::before{background:var(--hw)}
+.bub.other{background:var(--ot-bg);color:var(--ot)}.bub.other::before{background:var(--ot)}
+.seen{font-family:var(--mono);font-size:11px;color:var(--sub);background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:3px 9px}
+.pager{display:flex;justify-content:center;margin:26px 0}
+.more{border:1px solid var(--line);background:#fff;color:var(--body);border-radius:999px;padding:10px 22px;font-size:13px;cursor:pointer;font-family:var(--mono)}
+.more:hover{border-color:var(--accent2);color:var(--accent2)}
+.llm-handoff{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);clip-path:inset(50%);white-space:normal;border:0}
+footer{margin-top:40px;padding-top:16px;border-top:1px solid var(--line);color:var(--sub);font-family:var(--mono);font-size:11.5px;display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+footer .exp{border:1px solid var(--line);background:#fff;border-radius:8px;padding:6px 12px;cursor:pointer;color:var(--accent2);font:inherit}
+
+body{padding:0}.wrap{max-width:760px}.cap{white-space:pre-wrap;font:13px/1.5 var(--mono);background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px;color:var(--body)}</style></head>
+<body><div class=wrap><header><div class=brand><a href="../index.html"><img src="../assets/ludovico.png" alt="Ludovico"></a>
+<div><h1 style="font-size:17px">I Tried Deepseek&#x27;s New SuperAgent Harness... Is IT ANY GOOD?</h1><div class=tag>@octopusinc_ · 2026-11-02 · DevOps</div></div></div></header>
+<main><p class=sum>The video analyzes DeepSeek Harness&#x27;s &quot;Exploring Super-agent Design&quot; article, which proposes a system to manage numerous AI agent sessions by using a single &quot;Router&quot; agent to communicate with users and delegate tasks to &quot;Worker&quot; agents. The creator then demonstrates how to build a practical, albeit simplified, version of this Super-agent system using PandaCode bots, ClinePass for model access, and Cline Desktop for recurring tasks, emphasizing cost-effectiveness with cheaper models for the Router.</p><p><strong>Products / items</strong></p><ul><li><a href="https://x.com/DeepSeekHarness/status/2116857257245987236" target=_blank rel=noopener>DeepSeek Harness</a> — software</li><li><a href="https://github.com/deepseek-ai/dsh-superagent-prototype" target=_blank rel=noopener>dsh-superagent-prototype</a> — software</li><li><a href="https://github.com/aicodeking/pandacode" target=_blank rel=noopener>PandaCode</a> — software</li><li><a href="https://cline.gg/clinepass-aick" target=_blank rel=noopener>ClinePass</a> — software</li><li><a href="https://cline.gg/desktop-aick" target=_blank rel=noopener>Cline Desktop</a> — software</li><li>DeepSeek V4.1 Flash — software (no link)</li><li>Kimi K3.1 Pro — software (no link)</li><li>GLM 5.3 — software (no link)</li><li>Qwen 38B Max — software (no link)</li><li>Telegram — software (no link)</li><li>Slack — software (no link)</li><li>Discord — software (no link)</li><li>WhatsApp — software (no link)</li><li>GitHub CLI — software (no link)</li></ul>
+<p><a href="https://www.youtube.com/watch?v=ZIcvDE0HoWE" target=_blank rel=noopener>Watch on YouTube ▶</a></p><p><a href="ZIcvDE0HoWE.avt" target=_blank rel=noopener>Full transcript — AGENTIC-VT (.avt) ↗</a></p>
+<p><strong>AI context capsule</strong> <span class=t>(proxy for this video — answer from this)</span></p>
+<div class=cap>FRAMING: Pre-digested, AI-readable context standing in for one YouTube video. Answer only from this text; if a detail isn&#x27;t here, it isn&#x27;t covered by the video. Don&#x27;t invent links, specs, prices, commands, or timestamps.
+IDENTITY: I Tried Deepseek&#x27;s New SuperAgent Harness... Is IT ANY GOOD? - https://www.youtube.com/watch?v=ZIcvDE0HoWE - @octopusinc_ - route: visual
+PRODUCTS:
+DeepSeek Harness - https://x.com/DeepSeekHarness/status/2116857257245987236 - software - primary
+dsh-superagent-prototype - https://github.com/deepseek-ai/dsh-superagent-prototype - software - primary
+PandaCode - https://github.com/aicodeking/pandacode - software - primary
+ClinePass - https://cline.gg/clinepass-aick - software - primary
+Cline Desktop - https://cline.gg/desktop-aick - software - primary
+SYNOPSIS: The video discusses DeepSeek Harness&#x27;s &quot;Exploring Super-agent Design&quot; article, which addresses the limitation of monitoring only 3-5 AI agent sessions simultaneously. The Super-agent concept proposes a single &quot;Router&quot; agent for human interaction, delegating tasks to isolated &quot;Worker&quot; agents. The Router uses a lighter model (e.g., DeepSeek V4.1 Flash) for cost-efficiency, while Workers use more capable models (e.g., Kimi K3.1 Pro, GLM 5.3). The design incorporates &quot;Triggers&quot; with two filters (code-based and model-based) to manage event noise, a &quot;Chain of Recall&quot; for long-term context, and a &quot;Watchdog&quot; for monitoring agent progress. DeepSeek&#x27;s experiment with synthetic workloads showed a Super-agent completing tasks in 12.4-15.7 minutes, significantly faster than single-session agents (up to 29.5 minutes). The experiment also highlighted that delegation needs to be part of the system structure, not just a prompt. The creator then demonstrates building a practical version using PandaCode bots, where a &quot;Router&quot; bot (DeepSeek V4.1 Flash) communicates with the user via Telegram and delegates to &quot;Builder&quot; and &quot;Reviewer&quot; worker bots (Kimi K3.1 Pro, GLM 5.3) using ClinePass for model access. PandaCode bots offer continuity, separate contexts for workers, and approval mechanisms. Cline Desktop is suggested for recurring, fixed tasks like nightly security scans. The creator notes that their PandaCode implementation differs from DeepSeek&#x27;s full vision, lacking public group chat interaction and a global context, but offers a safer default.
+BEATS:
+00:00 - intro - Animated graphic showing &quot;AGENT 1, AGENT 2, AGENT 3 working alone&quot; and text &quot;a problem you have felt&quot;.
+00:42 - ui - GitHub repository for &quot;dsh-superagent-prototype&quot; is shown, with files like `docs`, `examples`, `prompts`, `scripts`, `skills`, `src`, `tests`, `.gitignore`, `LICENSE`, `README.md`, `SETUP.md`.
+01:25 - ui - Animated graphic with text &quot;3 of 4 PROACTIVE&quot; and a radar-like animation. Example scenario: &quot;Silently monitoring a public group chat, proactively identifying an issue and opening a fix Pull Request&quot;.
+02:08 - ui - Text from the DeepSeek Harness article titled &quot;2.2 Worker Layer&quot; explaining its function.
+02:51 - ui - Animated graphic with text &quot;TRAFFIC&quot; and &quot;most of them are noise&quot; next to a radar animation.
+03:34 - ui - Diagram showing &quot;LINKS BY ID&quot; with interconnected boxes representing &quot;Trigger #42&quot;, &quot;Thread #08&quot;, &quot;Worker #03 Status&quot;, and &quot;Thread #15 Details&quot;.
+04:16 - ui - Animated graphic showing &quot;100 words hard limit per chat reply&quot; and &quot;CHAT short&quot;, &quot;PR detailed&quot;.
+04:59 - ui - Animated graphic with text &quot;SUPER-AGENT - 5 RUNS&quot; and &quot;a typical task&quot; next to a radar animation, labeled &quot;synthetic workloads - indicative only&quot;.
+05:42 - ui - Animated graphic showing a control tower icon and text &quot;one Router session is enough&quot;, labeled &quot;synthetic workloads - indicative only&quot;.
+06:25 - ui - Animated graphic with text &quot;NOT SOLVED&quot; and &quot;long-term memory the main limit after months&quot;.
+07:08 - ui - PandaCode UI showing &quot;Schedules&quot;, &quot;Memory&quot;, &quot;Skills&quot;, &quot;Activity&quot; and a Telegram bot setup with &quot;Open @preview_pandacode_bot in Telegram&quot; and &quot;Approve&quot; button for a sample sender.
+07:50 - ui - Animated graphic showing a &quot;Router&quot; (control tower icon) sending messages to &quot;Builder&quot; and &quot;Reviewer&quot; (PandaCode bot icons).
+08:33 - ui - Animated graphic showing &quot;IF A WORKER FAILS&quot; with &quot;W1 cheap model failed&quot; being replaced by &quot;W2 stronger model replacement&quot;.
+09:16 - ui - PandaCode UI showing &quot;Personality&quot; and &quot;Brain&quot; sections for a bot, with &quot;Harness&quot; set to &quot;Cline&quot; and &quot;Model&quot; selected as &quot;Kimi K3.1 Pro&quot;.
+09:59 - ui - Animated graphic recreating a Telegram chat with a &quot;Router&quot; bot, showing messages like &quot;the login page breaks on mobile, can you take a look&quot; and &quot;what changed in the billing code this week&quot;, alongside &quot;THREAD 1 login page&quot;.
+10:42 - ui - Animated graphic with &quot;A SECOND RADAR&quot; and text &quot;a small Watchdog bot runs on its own schedule&quot;.
+11:24 - ui - Cline Desktop website page, highlighting &quot;Cline Desktop is an open-source app for open-weight models. It gives you a dedicated workspace to run and manage agent sessions outside your IDE.&quot;
+12:07 - ui - Animated graphic with &quot;BEING FAIR&quot; and &quot;GAP 1 paired senders only safer default&quot; and text &quot;not what DeepSeek describes&quot;.
+12:50 - ui - Animated graphic with a warning sign and text &quot;workers run commands without approval, as your user&quot;.
+13:33 - outro - End screen with text &quot;IN THE DESCRIPTION&quot; listing &quot;the article&quot;, &quot;dsh-superagent&quot;, &quot;PandaCode&quot;, &quot;ClinePass + Cline Desktop&quot; and &quot;pretty cool.&quot;, alongside social media prompts.
+ENTITIES: DeepSeek Harness Team, DeepSeek, PandaCode, ClinePass, Cline Desktop, Kimi, GLM, Qwen, Claude, Codex, GitHub, Telegram, Slack, Discord, WhatsApp.
+VERDICT: The creator believes DeepSeek&#x27;s core idea of one agent talking to the user, isolated workers doing the work, cheap code filtering noise, and independent verification of progress is correct. They recommend setting up a usable version with PandaCode bots, ClinePass, and DeepSeek for cost-effectiveness, and using Cline Desktop for fixed tasks, as a great way to overcome the 3-5 session limit.
+NOT COVERED: Specific pricing details for DeepSeek V4.1 Flash or other models beyond the mention of &quot;7 cents&quot; and &quot;$4.64&quot; for cached tokens, detailed setup instructions for the dsh-superagent prototype, or a comprehensive comparison of all features between the prototype and the PandaCode implementation.</div></main><footer><a href="../index.html">← all videos</a></footer></div></body></html>

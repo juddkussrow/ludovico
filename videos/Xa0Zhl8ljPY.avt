@@ -1,0 +1,280 @@
+AGENTIC-VT 1.0
+
+[metadata]
+title: I Built a Tiny Local Model That Outperforms Opus! (by using Orchestration)
+channel: @octopusinc_
+duration: 14:09
+source: https://www.youtube.com/watch?v=Xa0Zhl8ljPY
+upload_date: 20261101
+transcript_source: captions+frames
+route: visual
+
+---
+
+[00:02] [scene:talk]
+VISUAL: 
+AUDIO: 'Hi. Welcome to another video. So, if you have been following the channel, you know that I have been building Panda code, which is my open source workspace where you can run Claude code, Codex, Kimmy, open code, and a bunch of other coding agents side by side. And one of'
+
+[00:15] [scene:talk]
+VISUAL: 
+AUDIO: 'the biggest parts of Panda code is agent teams where one lead agent, the architect, splits a task into assignments and hands them to worker agents that run in parallel. But, there was always one problem with this. The architect had to decide which model'
+
+[00:28] [scene:talk]
+VISUAL: 
+AUDIO: 'each worker should use, and honestly, it was not good at that. It would either put Opus on everything, which burns through your limits on stuff like renaming a variable, or it would pick something cheap for a task that clearly needed a stronger model, and then you'
+
+[00:40] [scene:ui]
+VISUAL: The GitHub page for PandaOrchestrator is shown, detailing its architecture and quickstart guide.
+AUDIO: 'would have to clean up after So, I built something to fix that. It\'s called Panda orchestrator, and inside it is a small model I call Panda router. Today, I want to show you how I built it, how'
+
+[00:52] [scene:talk]
+VISUAL: 
+AUDIO: 'it works, and all the new updates inside Panda code that make the orchestrator a lot better than before. So, let\'s get right into it. Now, the first thing to understand is that Panda router is not a chatbot, and it doesn\'t write any code.'
+
+[01:04] [scene:talk]
+VISUAL: 
+AUDIO: 'It\'s a tiny decision model. You give it a task and a list of models you can actually run, and it tells you which one should handle it. It reads the task and gives you a category, a difficulty from 1 to 10, the skills the task needs, and'
+
+[01:16] [scene:ui]
+VISUAL: The speaker demonstrates the JSON card format for models, showing `claude-haiku-5.5.json` with its skills, price, and context window.
+AUDIO: 'a few flags like whether it needs tools or images. Then, a normal piece of code, not a neural network, takes that profile and scores every model against it on chance of success, cost, and speed, and picks one. I kept the judgment in the model and the policy in code on purpose'
+
+[01:29] [scene:talk]
+VISUAL: 
+AUDIO: 'because you can test code. If the router makes a weird pick, I can see exactly why it made it, and I can fix the rule instead of retraining anything. Another thing I decided early is that the models are just data.'
+
+[01:41] [scene:talk]
+VISUAL: 
+AUDIO: 'Every model has a small JSON card with its skill levels, its price, its context window, and its latency. So, when a new model comes out, which is basically every other day now, you add a card, and that\'s it.'
+
+[01:54] [scene:talk]
+VISUAL: 
+AUDIO: 'You don\'t need to retrain the router to to about it. Now, let\'s talk about how I actually built it. Because this was a pretty fun one. The profiler is based on Eton, which is a family of small encoder models with an MIT license.'
+
+[02:07] [scene:ui]
+VISUAL: An animated graphic illustrates the Panda Router's profiler: a 32M student model, int8 quantized, exported to ONNX, resulting in a 31 MB file.
+AUDIO: 'They are trained on open data that includes code and every size shares one tokenizer. So, you can train a big one and distill it into a small one. So, I trained a 150 million parameter teacher on Modal and then distilled it into a 32 million parameter student. That student'
+
+[02:21] [scene:talk]
+VISUAL: 
+AUDIO: 'gets quantized to int 8 and exported to ONNX and the final file is about 31 MB. It routes a task in around 10 to 25 milliseconds on a normal CPU with no GPU and nothing about your task ever leaves'
+
+[02:34] [scene:talk]
+VISUAL: 
+AUDIO: 'your machine. The whole Modal training run cost me $1.67, which is kind of hilarious if you ask me. The data was the harder part. For the labels, I used DeepSeek-V4-1-Flash as a teacher and it labeled about 8,000 tasks for just $2.77. But, labels like'
+
+[02:47] [scene:ui]
+VISUAL: An animated graphic shows "real outcome data" from the attempt-and-grade process, comparing Haiku (solved) and GPT-6.1 Sol (did not solve).
+AUDIO: 'this is difficulty six are only guesses. So, I also did something I call attempt and grade. I had real models actually attempt the tasks and then a strict judge graded every answer as a pass or a fail.'
+
+[03:01] [scene:talk]
+VISUAL: 
+AUDIO: 'That gives you real outcome data, meaning this model really did solve this kind of task and this other one really did not. I kept going with that until my OpenRouter credits literally ran out at'
+
+[03:13] [scene:talk]
+VISUAL: 
+AUDIO: 'around $44 and the DeepSeek balance ran out halfway through grading as well. So, yeah, this was done on a budget for sure. From those outcomes, I trained what I call a success head.'
+
+[03:25] [scene:ui]
+VISUAL: An animated graphic highlights two training improvements: lopsided loss (preferring to overrate difficulty) and fine-tuning on vague requests.
+AUDIO: 'It takes the task profile and gives you a calibrated chance of success for each model plus a lower bound. The router makes decisions on that lower bound, not on the optimistic number. So, it doesn\'t bet on a model that only'
+
+[03:38] [scene:talk]
+VISUAL: 
+AUDIO: 'looks good on paper. And the cost it compares is the expected cost, which includes what a failed attempt costs you. Because a cheap model that fails half the time is not actually cheap. There are also two small things in training that I really like.'
+
+[03:52] [scene:talk]
+VISUAL: 
+AUDIO: 'First, the difficulty loss is lopsided. If the router has to make a mistake, I want it to think a task is harder than it is, not easier. Because underrating a task is the expensive mistake. And second, I fine-tuned it on about'
+
+[04:05] [scene:ui]
+VISUAL: An animated graphic explains the "escalation ladder" concept, where a task failing on Haiku moves up to Sonnet, then Opus.
+AUDIO: '1,500 vague requests. Things like make the app better with no scope at all. Those get rated harder on purpose because a vague task really is harder for any model to get right. But the'
+
+[04:17] [scene:talk]
+VISUAL: 
+AUDIO: 'biggest idea in version four is the escalation ladder. Along with its pick, the router gives you an ordered list of models to try. You start on the first one. You check the result with tests or a type check or a review, and if it'
+
+[04:29] [scene:talk]
+VISUAL: 
+AUDIO: 'fails, you move one step up the ladder. And it never steps down, which means after a model fails, the next model is always at least as strong as the one that failed. Now, here are the numbers. And I tested these on 150 held-out tasks'
+
+[04:42] [scene:talk]
+VISUAL: 
+AUDIO: 'with real attempts with a nine-model pool. A single pick in the default mode solved about 77 out of 100 tasks for around $1 per 100 tasks. Always sending everything to GPT 6.1'
+
+[04:55] [scene:ui]
+VISUAL: The GitHub page displays a table of "Real routed success (v4.2)" showing success rates and costs for different routing strategies, including the escalation ladder achieving 91% success.
+AUDIO: 'solved solved about 79 for $1.11. So, a single pick from the router is already in the same range as always using the big model while being cheaper. But, once you let it escalate with at most two attempts, it goes up to about 91 out of'
+
+[05:08] [scene:talk]
+VISUAL: 
+AUDIO: '100. And the best case possible, where you magically know the right model for every task, is 94. So, with one retry, the router gets really close to perfect routing, which is just amazing to see. I also want to be honest about one thing.'
+
+[05:21] [scene:talk]
+VISUAL: 
+AUDIO: 'I trained a version five and a version six after that with more data and a fresh test set, and neither of them is the default. I wrote down the pass rules before running the evaluations, and both of them missed in at least one place. So, version 4.3 stays the default.'
+
+[05:34] [scene:ui]
+VISUAL: An animated graphic promotes a "members-only deep dive" video covering training details, including 8,000 training tasks and teacher/judge checking.
+AUDIO: 'Version six also caught a funny bug where answers longer than 6,000 characters were getting cut off before grading. So, they almost always failed, which made Sonnet look way worse than it really is. So, there\'s that. Now, I\'m keeping the training part short here'
+
+[05:47] [scene:talk]
+VISUAL: 
+AUDIO: 'because there is a lot more to it than I can fit in this video. So, I made a separate members-only video where I go through all of it in detail. That covers where the 8,000 training tasks came from, how the teachers and judges were checked against each other, the model'
+
+[05:59] [scene:talk]
+VISUAL: 
+AUDIO: 'runs, the trick I used for vague tasks, the success head and how it\'s calibrated, and every mistake I made from version 1 to version 6 with all the numbers. If you\'re into that kind of stuff, you can join the channel through the join button, and it\'s right there in'
+
+[06:12] [scene:ui]
+VISUAL: The PandaCode UI is shown, demonstrating the "Team" button dropdown with "No team," "Cheap team," "Balanced team," and "Best team" options.
+AUDIO: 'the members tab. Anyway, the repo is MIT licensed, and it comes with a CLI, an HTTP server, a Python API, and an MCP server, so you can use it with pretty much any agent, not just PandaCode. Anyway,'
+
+[06:25] [scene:talk]
+VISUAL: 
+AUDIO: 'now let\'s come to PandaCode, because this is where the router actually becomes useful for you. Panda router is now built straight into PandaCode. I ported the whole thing to Rust, and ONNX runtime ships inside the app, so you don\'t need Python. You don\'t'
+
+[06:38] [scene:talk]
+VISUAL: 
+AUDIO: 'need a server, and you don\'t need to install anything. The first time you turn on a team, PandaCode downloads the 35 MB byte profiler once from a pinned commit on GitHub and checks it with SHA-256. It never downloads at launch, and while it downloads, a simple keyword'
+
+[06:52] [scene:talk]
+VISUAL: 
+AUDIO: 'fallback picks models, so your team never waits on it. The router also sees every model of every coding tool you have installed. Before this, the automatic team only offered 24 models, six per tool, so things like Muse or the'
+
+[07:04] [scene:ui]
+VISUAL: The PandaCode UI is shown again, highlighting the "Balanced team" selection in the prompt box.
+AUDIO: 'newer Kimmy releases could just be missing. Now it gets the whole list, and on my machine, it\'s picking from 45 rated models right now. Next is the team button in the prompt box. When you click it, you now get one simple menu with no team, cheap team, balanced, and best'
+
+[07:17] [scene:talk]
+VISUAL: 
+AUDIO: 'team. Cheap team picks the cheapest model whose chance of success clears a minimum that you set. Balanced weighs success against cost and speed, and best just goes for the strongest fit. New tasks start on whatever you used last,'
+
+[07:29] [scene:talk]
+VISUAL: 
+AUDIO: 'so you set it once and forget it. And this is where the escalation ladder comes in. In cheap and balanced teams, each worker starts on the cheapest model that\'s likely to pass. The architect checks the result, and if it fails, it replaces the worker, and the router'
+
+[07:41] [scene:ui]
+VISUAL: An animated graphic explains the model picking hierarchy: user-named model, Panda Router (default), or architect's own model (fallback).
+AUDIO: 'picks a model stronger than every model that already failed on that assignment. After two retries, it stops and tells you that it failed instead of burning your limits in a loop, so you can actually see this in the thread. The dispatch note says something like routed'
+
+[07:53] [scene:talk]
+VISUAL: 
+AUDIO: 'to Haiku, ladder one of three, and if Haiku fails the review, the next note shows the step up and the models it skipped. Now, the next update is that teams are router first. Every assignment goes through Panda router by default.'
+
+[08:05] [scene:talk]
+VISUAL: 
+AUDIO: 'The architect only picks a model itself when you name one in your message, and it only falls back to its own model when the router has nothing left. So, if you say use Kimmy K3 for the front end, it will use Kimmy K3, and everything else'
+
+[08:18] [scene:scene]
+VISUAL: A visual transition with a train track.
+AUDIO: 'gets routed. Then there\'s failover, which I think a lot of you will love. A lot of the time, a worker doesn\'t fail because the model is bad. It fails because the harness broke. Maybe you hit a rate limit, maybe the CLI crashed,'
+
+[08:31] [scene:talk]
+VISUAL: 
+AUDIO: 'maybe your login expired. So, now when that happens, Pandacode moves the worker to the same model on another harness you have installed like GPT-61S all through Codex instead of through Command Code, and runs it again on a fresh session.'
+
+[08:43] [scene:talk]
+VISUAL: 
+AUDIO: 'The architect sees a failover node with the real error, so nothing is hidden. And this connects to model health. When a model errors on a harness, Pandacode pauses it there for 10 minutes, and that doubles every time up to 2 hours. If two'
+
+[08:55] [scene:talk]
+VISUAL: 
+AUDIO: 'models on the same harness are paused, the whole harness is paused until something on it works again. Paused models never reach the router or the architect. The pauses survive a restart.'
+
+[09:07] [scene:ui]
+VISUAL: An animated graphic shows a toggle in settings to disable a model (e.g., "Space Bunny Free") from being used by the team.
+AUDIO: 'And in settings, you can see each one with the reason, the time left, and an allow now button. Also, a crashed run no longer counts as a bad answer. Only a result that fails review moves the task to a stronger model, which is how it'
+
+[09:20] [scene:talk]
+VISUAL: 
+AUDIO: 'should have been from the start. You also get a switch for every harness and every model in settings under models for teams. So, if you don\'t want a certain model to ever be used by your team, you just switch it off, and the router, the fallbacks, and the failover all skip it.'
+
+[09:33] [scene:talk]
+VISUAL: 
+AUDIO: 'And harnesses with huge catalogs, like Open Code or Kilo, now only give your team their 10 most recently used models plus any you add with the add model button, so the router doesn\'t pick some random model you have never touched.'
+
+[09:46] [scene:ui]
+VISUAL: The PandaCode settings UI displays a draggable tier list (S, A, B, C, D) for models, allowing users to rank them.
+AUDIO: 'Now, this next one is my favorite, and it\'s the tier list. In settings, you can drag your models into S, A, B, C, and D rows, just like a normal tier list, and your ranking actually steers the router.'
+
+[09:58] [scene:talk]
+VISUAL: 
+AUDIO: 'For a ranked model, the chance of success is 70% your tier and 30% the router\'s own rating at every difficulty. Your ranking also decides the order on the escalation ladder and the floor for never stepping down. One rank covers'
+
+[10:11] [scene:talk]
+VISUAL: 
+AUDIO: 'that model on every harness. And a model the router has no card for becomes pickable as soon as you rank it. So, if you think Kimmy K31 Pro is S-tier for your kind of work, you can just tell it that and the router will listen. It\'s a'
+
+[10:24] [scene:talk]
+VISUAL: 
+AUDIO: 'strong weight and not a hard override though. So, if you want your order to win completely, rank both models. Anyway, those are the routing updates, but the orchestrator itself also got a lot better in the latest releases. First, workers can now start their own'
+
+[10:36] [scene:ui]
+VISUAL: An animated graphic illustrates how sub-workers' results are picked up, showing "0 attempts used" and "0 architect rounds."
+AUDIO: 'sub-workers when a task really splits. It\'s one level deep with at most three running and six in total and only inside the worker\'s own files, so they can\'t step on anyone else\'s work. And while a worker waits on its sub-workers,'
+
+[10:48] [scene:talk]
+VISUAL: 
+AUDIO: 'it gets parked. Its process exits and frees about 250 to 390 epic types of memory. And it picks up again with their results without using an attempt or an architect round. Second, team messaging doesn\'t need polling anymore.'
+
+[11:01] [scene:talk]
+VISUAL: 
+AUDIO: 'Every team tool result now carries a short digest of unread messages. Agents can message the whole team or reply to a single message. And an urgent message reaches a running worker in the'
+
+[11:13] [scene:ui]
+VISUAL: An animated graphic explains the "architect rests" feature, detailing the signals that wake it up (urgent message, blocker, failure, finished results).
+AUDIO: 'middle of its turn. There\'s also a shared notes board with up to 64 short facts, like an API shape or a decision the team made. And every new worker gets it when it starts. So, the front-end worker knows what the'
+
+[11:25] [scene:talk]
+VISUAL: 
+AUDIO: 'back-end worker decided without someone copy-pasting it around. Third, the architect rests while workers run before. It kept a spare process idling the whole time. Now, only an urgent message, a blocker, a failure, or'
+
+[11:38] [scene:talk]
+VISUAL: 
+AUDIO: 'finished results wake it up and everything uses fewer tokens, too. Workers get app instructions that are 80% shorter, about a third of the team tool text. And the architect\'s review turns are about a third of their old'
+
+[11:50] [scene:ui]
+VISUAL: The PandaCode UI demonstrates selecting "Balanced team" in the prompt box for a task.
+AUDIO: 'size. So, you get more work out of the same limits, which is quite great for sure. And you can actually follow all of this now. Every PandaCode tool reads as a sentence in the thread. So, a dispatch shows up'
+
+[12:02] [scene:talk]
+VISUAL: 
+AUDIO: 'as something like dispatch to workers with a card listing each worker\'s model, files, and status. Team messages show up as bubbles and the changes view now highlights which worker changed which lines, and it opens big diffs right away instead of freezing.'
+
+[12:15] [scene:talk]
+VISUAL: 
+AUDIO: 'So, let me show you how this looks when you put it all together. I\'ll pick balance team from the team button, and I\'ll give it a task like add dark mode to this app with a settings toggle, and make sure the tests pass. Now, watch this. The architect splits it'
+
+[12:28] [scene:talk]
+VISUAL: 
+AUDIO: 'into a few assignments and dispatches them all in one batch. You can see the small styling task got a cheap model, the settings logic got a mid-tier model, and the review got a stronger one. Each line tells you which rung of the ladder'
+
+[12:40] [scene:ui]
+VISUAL: An animated graphic shows the total cost of building the router: "around $50 in total."
+AUDIO: 'it is on. If we wait a bit, one of the workers comes back, and the architect runs the tests. Let\'s say one test fails. The architect replaces that worker with profile auto, and the router moves it to a stronger model, never a weaker one, and it\'s now done with every'
+
+[12:52] [scene:talk]
+VISUAL: 
+AUDIO: 'worker on the cheapest model that could actually do its job. Overall, I\'m really happy with how this turned out. The whole router went from an empty repo to version four in about 3 days. It cost around $50 in total,'
+
+[13:04] [scene:talk]
+VISUAL: 
+AUDIO: 'and it\'s now running inside an open-source app that anyone can use for free. It\'s not perfect. The model cards are still estimates for a lot of the coding tool models. The success numbers look low because they come from a strict judge, so you'
+
+[13:16] [scene:ui]
+VISUAL: The GitHub repository for PandaCode is displayed, showing its file structure and recent releases.
+AUDIO: 'should compare models with each other and not against 100%. And Intel Macs and x86 Linux still use the keyword fallback because there\'s no compatible Onyx runtime build for them yet. And escalation is only as good as the'
+
+[13:29] [scene:talk]
+VISUAL: 
+AUDIO: 'check the architect runs, so give it real tests if you can. But the upsides make it super worth it. You stop wasting your best models on easy stuff. You stop getting burned by weak models on hard stuff, and when a harness breaks, your team just keeps going. Both'
+
+[13:41] [scene:talk]
+VISUAL: 
+AUDIO: 'Panda Orchestrator and Panda Code are open source, and the links are in the description. Overall, it\'s pretty cool. Anyway, let me know your thoughts in the comments. If you like this video, consider donating through the Super'
+
+[13:53] [scene:talk]
+VISUAL: 
+AUDIO: 'Thanks option, or becoming a member by clicking [music] the join button. Also, give this video a thumbs up and subscribe to my channel. I\'ll see you in the next one. Until then, bye. &gt;&gt; [music]'
