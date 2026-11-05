@@ -1,0 +1,188 @@
+AGENTIC-VT 1.0
+
+[metadata]
+title: Video-to-video Motion Control in MiniMax H3 - 8GB VRAM
+channel: @octopusinc_
+duration: 10:06
+source: https://www.youtube.com/watch?v=q2mhXp69Fgk
+upload_date: 20261030
+transcript_source: captions+frames
+route: visual
+
+---
+
+[00:15] [scene:talk]
+VISUAL: 
+AUDIO: 'Hi, today I want to show you how to set up video motion control using Minimax X3 on my video card. I was recently studying some LoRA and came across this one .'
+
+[00:28] [scene:ui]
+VISUAL: Solar Renderer project page on Hugging Face, showing various examples like 2D pose skeleton and point cloud.
+AUDIO: 'It\'s called Solar Render, and if you go to the project page, you\'ll see a lot of examples there. So, you can do something similar here'
+
+[00:41] [scene:talk]
+VISUAL: 
+AUDIO: '. Video within video, and I want to start with something very simple. You see, you can work with 3D objects that move. Then I tried to do something in DaVinci'
+
+[00:56] [scene:ui]
+VISUAL: DaVinci Resolve 20 UI, demonstrating how to add and animate text (rectangles) for control videos.
+AUDIO: 'Resolve. I\'m still using the old version. This is version 20. So I just went into the effects search,'
+
+[01:08] [scene:talk]
+VISUAL: 
+AUDIO: 'selected "Simple Text" under "Titles" and added the text here. Placed it on the timeline. After that, I went to the background and changed'
+
+[01:20] [scene:ui]
+VISUAL: DaVinci Resolve 20 UI, showing a green rectangle with "man" text.
+AUDIO: 'the color to, say, green. Then he made a rectangle out of it. And I can change with'
+
+[01:32] [scene:talk]
+VISUAL: 
+AUDIO: 'Now I can change the text here. Let\'s say I write "man" here and I can change the size of the words, go to'
+
+[01:49] [scene:talk]
+VISUAL: 
+AUDIO: 'settings, set a keyframe, move it here, change the size, for example, raise it a little and move it here. Then you\'ll see that I\'ve got a'
+
+[02:06] [scene:talk]
+VISUAL: 
+AUDIO: 'keyframe, so it\'s essentially a rectangle movement. Now he stopped here, right? I can go to keyframes by clicking this button. And you\'ll see all the keyframes here.'
+
+[02:19] [scene:talk]
+VISUAL: 
+AUDIO: 'I can select this one and move it a little bit more here. Then it will continue to move and so on .'
+
+[02:31] [scene:ui]
+VISUAL: DaVinci Resolve 20 UI, showing a "Save Project Changes" dialog.
+AUDIO: 'So, that\'s all. I don\'t want to go into the details of working in DaVinci Resolve. Here\'s how I created the control video. Okay, let\'s close this because it\'s also'
+
+[02:44] [scene:talk]
+VISUAL: 
+AUDIO: 'using my GPU. Okay, let\'s take a look at my control video. I started with a green rectangle and a blue rectangle. So, essentially, a car is approaching and a'
+
+[02:56] [scene:ui]
+VISUAL: ComfyUI interface with an "Input Text (Prompt)" node, showing a prompt for a street scene.
+AUDIO: 'man is crossing the road. You see it works very well. This is my prompt. I tried not to give too many details. I just wanted to make sure'
+
+[03:08] [scene:talk]
+VISUAL: 
+AUDIO: 'it was using the control video as a reference. I just said: a green car is approaching, and a man is crossing the road. I didn\'t specify whether the man is on the left or'
+
+[03:21] [scene:result]
+VISUAL: Generated video output in ComfyUI, showing a green car and a man crossing, guided by simple colored rectangles.
+AUDIO: 'right, or which direction he\'s going, because I want to test the control video. At first, everything worked pretty well. Then I uninstalled LoRA. As you can see, it still works. This is without LoRA.'
+
+[03:33] [scene:talk]
+VISUAL: 
+AUDIO: 'After that, I added the red car parked here and the woman standing here . Then I started having problems because I'
+
+[03:45] [scene:talk]
+VISUAL: 
+AUDIO: 'got this result. As you can see, the red car is here, and the green one and the woman are here for some reason. The man crossing the road doesn\'t'
+
+[03:58] [scene:ui]
+VISUAL: Another prompt in ComfyUI, attempting to add more elements like a parked red car and a woman.
+AUDIO: 'match my control video at all. After some experimentation, I found out that the problem was in the order I specified here.'
+
+[04:11] [scene:talk]
+VISUAL: 
+AUDIO: 'I started with a parked red car and a woman in a green dress. Then a green car pulls up, and the man crosses the road. So, this is the order that brings out the'
+
+[04:25] [scene:ui]
+VISUAL: ComfyUI prompt node, showing a revised prompt with a different order of objects.
+AUDIO: 'red car first, then the woman, the green car, and the man. Then I changed the order according to this sequence from left to right.'
+
+[04:37] [scene:talk]
+VISUAL: 
+AUDIO: 'A woman, a green car, a red car, and a man is coming from the left. So, I used a new query here. I put the woman first, without'
+
+[04:52] [scene:result]
+VISUAL: Generated video output, showing incorrect object placement and motion due to prompt order issues.
+AUDIO: 'specifying the location. Just put everything in order. And then a green car, a parked red car and a man. This is the order in this diagram.'
+
+[05:06] [scene:talk]
+VISUAL: 
+AUDIO: 'A woman, a green car, a red car, and then a man arrives. And it worked pretty well. This is what you saw in the introduction. So I thought that for a simple scene I'
+
+[05:21] [scene:talk]
+VISUAL: 
+AUDIO: 'don\'t even need LoRA. I just need to keep the correct order of objects in the query. So, this should work. Then I tried a scene where a man and a'
+
+[05:35] [scene:talk]
+VISUAL: 
+AUDIO: 'woman are dancing in a studio. I tried it with two rectangles first and it worked pretty well. And then I added a cat coming here.'
+
+[05:47] [scene:talk]
+VISUAL: 
+AUDIO: 'And for some reason it started to constantly crash. I try to keep order . I\'m changing the order. It just doesn\'t work .'
+
+[05:59] [scene:ui]
+VISUAL: ComfyUI prompt node, showing a more detailed prompt with "subject_definitions" and "detailed_description" for a dance scene.
+AUDIO: 'Then I go to the Solar Render website to look at their request. Here is a link where you can find an example workflow. Then I add these details to my request.'
+
+[06:11] [scene:talk]
+VISUAL: 
+AUDIO: 'You see the definitions of the subjects, I listed mine: the white cat on the floor and the woman here. And also a description of what is happening here.'
+
+[06:27] [scene:ui]
+VISUAL: ComfyUI prompt node, showing the detailed prompt for the dance scene.
+AUDIO: 'And then there\'s this thing here. But the location of the objects is not indicated anywhere .'
+
+[06:39] [scene:talk]
+VISUAL: 
+AUDIO: 'Let me show this scene, but I wanted to make it different, let it be a black cat. Black cat too. For demonstration purposes, I will make it smaller.'
+
+[06:52] [scene:talk]
+VISUAL: 
+AUDIO: 'You see, this is my reference object . And the reference video is here. I also want to show you the models I'
+
+[07:05] [scene:talk]
+VISUAL: 
+AUDIO: 'use. I am using Pony FP8 without any LoRA as you can see here. This is an attention setting to speed up the process.'
+
+[07:17] [scene:talk]
+VISUAL: 
+AUDIO: 'I bypass everything, but still, I do n\'t even need it. I don\'t even have a turbo mode because I use the standard model. And this is my text encoder.'
+
+[07:29] [scene:ui]
+VISUAL: ComfyUI workflow graph, focusing on the "Sampling" section with "RandomNoise" and "KSamplerSelect" nodes.
+AUDIO: 'If you want to know where to download them , you can watch my older video about Minimax 63, creating a video from a reference image. Let me change the seat.'
+
+[07:43] [scene:talk]
+VISUAL: 
+AUDIO: 'As always, I want to get another video. And now let\'s launch. Okay, done. Let\'s check the time. 14 minutes. It\'s not that bad. And'
+
+[07:57] [scene:result]
+VISUAL: Generated video output, showing a man and woman dancing with a black cat, successfully controlled by the detailed prompt.
+AUDIO: 'look at the result here. Okay, as you can see, there is a black cat here. I couldn\'t figure out why it wasn\'t working with a'
+
+[08:15] [scene:talk]
+VISUAL: 
+AUDIO: 'simple prompt in this case. I assume it\'s because of two movements at the same time. The woman enters and the cat leaves, so'
+
+[08:28] [scene:outro]
+VISUAL: Desktop screen with "bigBOSS97" logo.
+AUDIO: 'the sequence is very confusing compared to this example. As you can see, there is only a moving car, it stops, and the man moves on,'
+
+[08:40] [scene:talk]
+VISUAL: 
+AUDIO: 'so we have a clear sequence of objects. Okay, that\'s all about video-to-video motion control.'
+
+[08:52] [scene:talk]
+VISUAL: 
+AUDIO: 'As you can see, you don\'t need to use LoRA for simple video control. I haven\'t tested this on more complex scenes, but in general I don\'t want to control movement too much unless I have a'
+
+[09:05] [scene:outro]
+VISUAL: Desktop screen with "bigBOSS97" logo.
+AUDIO: 'motion capture device. Otherwise, even the car might move unnaturally if I do this with my animation. I also think it\'s very useful for'
+
+[09:19] [scene:talk]
+VISUAL: 
+AUDIO: 'music videos if you want to control the movement according to the music. You want the car to stop at a certain point or something like that. Okay, that\'s it. I hope you enjoyed the video. If you'
+
+[09:32] [scene:outro]
+VISUAL: Black screen with "www.patreon.com/bigboss97" and "Channel bigBOSS97 OCT 2026".
+AUDIO: 'like it, please give it a like. Thank you for watching. See you later. Well, there are no other videos to watch yet'
+
+[09:46] [scene:talk]
+VISUAL: 
+AUDIO: ', but you can subscribe so you don\'t miss future videos.'

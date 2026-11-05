@@ -1,0 +1,122 @@
+<!doctype html><html lang=en><head><meta charset=utf-8>
+<meta name=viewport content="width=device-width,initial-scale=1"><title>I discovered a sound that leaks your exact location (and it&#x27;s everywhere) — Ludovico</title>
+<link rel="icon" type="image/png" href="../assets/favicon.png"><link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<style>
+:root{--bg:#faf9f5;--card:#fff;--ink:#15140f;--body:#44423a;--sub:#7a776c;--line:#e7e3d8;
+--accent:#c8541f;--accent2:#1f7a52;--mono:ui-monospace,Menlo,Consolas,monospace;
+--sw:#1f7a52;--sw-bg:rgba(31,122,82,.10);--hw:#c8541f;--hw-bg:rgba(200,84,31,.10);--ot:#7a776c;--ot-bg:rgba(122,119,108,.12)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--body);
+font:15px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px 60px}
+.hide{display:none!important}
+header{position:sticky;top:0;z-index:5;background:rgba(250,249,245,.92);backdrop-filter:blur(10px);
+border-bottom:1px solid var(--line);margin:0 -20px 18px;padding:14px 20px}
+.brand{display:flex;align-items:center;gap:12px}
+.brand img{width:40px;height:40px;border-radius:9px;image-rendering:pixelated;border:1px solid var(--line)}
+.brand h1{margin:0;font-size:21px;color:var(--ink);letter-spacing:-.01em}.brand .tag{color:var(--sub);font-size:13px}
+.tabs{display:flex;gap:6px;margin-left:auto}
+.tab{border:1px solid var(--line);background:var(--card);color:var(--body);border-radius:999px;padding:6px 16px;font-size:13px;cursor:pointer}
+.tab.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.controls{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:6px 0 12px}
+.controls input.q{flex:1;min-width:200px;padding:9px 13px;border:1px solid var(--line);border-radius:10px;background:#fff;font-size:14px}
+select{padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:#fff;font-size:13px}
+.pills{display:flex;gap:6px;flex-wrap:wrap;margin:2px 0 16px}
+.pill{border:1px solid var(--line);background:#fff;color:var(--sub);border-radius:999px;padding:4px 12px;font-size:12px;cursor:pointer;font-family:var(--mono)}
+.pill.on{background:var(--sw-bg);border-color:var(--accent2);color:var(--accent2)}
+.pill.tp.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.count{color:var(--sub);font-size:12px;font-family:var(--mono);margin-left:4px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:18px}
+.catgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+/* flip card shell */
+.flip{position:relative}
+.fi{position:relative;transition:transform .55s cubic-bezier(.2,.8,.2,1);transform-style:preserve-3d}
+.flip.flipped .fi{transform:rotateY(180deg)}
+.fc{backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.bk{position:absolute;inset:0;transform:rotateY(180deg);backface-visibility:hidden;-webkit-backface-visibility:hidden;
+background:var(--card);border:1px solid var(--accent2);border-radius:14px;overflow:auto;padding:12px 13px;display:flex;flex-direction:column;gap:8px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;transition:box-shadow .15s}
+.card.flip{overflow:visible}.card .fc{display:flex;flex-direction:column;flex:1;border-radius:14px;overflow:hidden;background:var(--card);border:1px solid var(--line);cursor:pointer}
+.card.flip:hover{box-shadow:0 6px 24px rgba(0,0,0,.07)}
+.thumb{position:relative;aspect-ratio:16/9;background:#eee;overflow:hidden;display:block}
+.thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.thumb .ov{position:absolute;inset:auto 0 0 0;padding:26px 12px 10px;color:#fff;font-weight:600;font-size:14px;background:linear-gradient(transparent,rgba(0,0,0,.82))}
+.cbody{padding:12px 14px 14px;display:flex;flex-direction:column;gap:8px;flex:1}
+.meta{font-family:var(--mono);font-size:11px;color:var(--sub)}.sum{font-size:13.5px;color:var(--body)}
+.items{display:flex;gap:5px;flex-wrap:wrap}
+.item{font-size:11.5px;border:1px solid var(--line);border-radius:6px;padding:2px 8px;background:#fff}
+.item.hw{border-color:rgba(200,84,31,.4)}
+.tagrow{display:flex;gap:5px;flex-wrap:wrap;align-items:center;margin-top:auto}
+.t{font-family:var(--mono);font-size:10.5px;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:2px 7px;color:var(--sub)}
+.edit{margin-left:auto;font-family:var(--mono);font-size:11px;color:var(--accent2);border:1px solid var(--line);border-radius:6px;padding:2px 9px;cursor:pointer;background:#fff}
+.edit:hover{border-color:var(--accent2)}
+/* editor back */
+.bk h4{margin:0 0 2px;font-size:12px;font-family:var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--sub)}
+.erow{display:grid;grid-template-columns:1fr 1.3fr auto auto;gap:4px;align-items:center}
+.erow input{padding:5px 7px;border:1px solid var(--line);border-radius:6px;font-size:12px;min-width:0}
+.erow select{padding:4px 4px;font-size:11px}
+.erow .del{border:1px solid var(--line);background:#fff;border-radius:6px;cursor:pointer;color:var(--accent);padding:3px 7px}
+.ebtns{display:flex;gap:6px;margin-top:auto;padding-top:6px}
+.ebtns button{font-family:var(--mono);font-size:11px;border-radius:7px;padding:6px 12px;cursor:pointer;border:1px solid var(--line);background:#fff}
+.ebtns .save{background:var(--accent2);color:#fff;border-color:var(--accent2)}
+.addrow{font-family:var(--mono);font-size:11px;color:var(--accent2);cursor:pointer;align-self:flex-start;background:none;border:0;padding:2px 0}
+/* catalogue card */
+.citem{position:relative}
+.citem .fc{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:13px 14px;display:flex;flex-direction:column;gap:9px;min-height:84px;cursor:pointer}
+.citem .bk{border-radius:12px}
+.cname{font-weight:600;color:var(--ink);font-size:14px;line-height:1.3}.cname a{color:var(--ink)}.cname .ext{color:var(--accent);font-size:11px;font-weight:400}
+.cname.nolink{color:var(--sub)}
+.cbadges{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:auto}
+.bub{display:inline-flex;align-items:center;gap:5px;font-family:var(--mono);font-size:11px;border-radius:999px;padding:3px 10px}
+.bub::before{content:"";width:7px;height:7px;border-radius:50%}
+.bub.software{background:var(--sw-bg);color:var(--sw)}.bub.software::before{background:var(--sw)}
+.bub.hardware{background:var(--hw-bg);color:var(--hw)}.bub.hardware::before{background:var(--hw)}
+.bub.other{background:var(--ot-bg);color:var(--ot)}.bub.other::before{background:var(--ot)}
+.seen{font-family:var(--mono);font-size:11px;color:var(--sub);background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:3px 9px}
+.pager{display:flex;justify-content:center;margin:26px 0}
+.more{border:1px solid var(--line);background:#fff;color:var(--body);border-radius:999px;padding:10px 22px;font-size:13px;cursor:pointer;font-family:var(--mono)}
+.more:hover{border-color:var(--accent2);color:var(--accent2)}
+.llm-handoff{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);clip-path:inset(50%);white-space:normal;border:0}
+footer{margin-top:40px;padding-top:16px;border-top:1px solid var(--line);color:var(--sub);font-family:var(--mono);font-size:11.5px;display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+footer .exp{border:1px solid var(--line);background:#fff;border-radius:8px;padding:6px 12px;cursor:pointer;color:var(--accent2);font:inherit}
+
+body{padding:0}.wrap{max-width:760px}.cap{white-space:pre-wrap;font:13px/1.5 var(--mono);background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px;color:var(--body)}</style></head>
+<body><div class=wrap><header><div class=brand><a href="../index.html"><img src="../assets/ludovico.png" alt="Ludovico"></a>
+<div><h1 style="font-size:17px">I discovered a sound that leaks your exact location (and it&#x27;s everywhere)</h1><div class=tag>@octopusinc_ · 2026-11-02 · Hardware</div></div></div></header>
+<main><p class=sum>This video demonstrates a novel method for geolocating audio recordings using inaudible background sounds, specifically the Doppler effect from aircraft. The creator developed a complex pipeline involving ADS-B flight data, digital elevation models, and custom signal processing to match observed Doppler curves in audio to modeled curves from known flight paths. This technique can pinpoint a location within approximately 100 meters, even with short audio clips and a wide search area.</p><p><strong>Products / items</strong></p><ul><li>QGIS — software (no link)</li><li>Google Earth Flight Simulator — software (no link)</li><li>Python — software (no link)</li><li>ADS-B data — other (no link)</li><li>Audacity — software (no link)</li></ul>
+<p><a href="https://www.youtube.com/watch?v=UytYrhYLOKI" target=_blank rel=noopener>Watch on YouTube ▶</a></p><p><a href="UytYrhYLOKI.avt" target=_blank rel=noopener>Full transcript — AGENTIC-VT (.avt) ↗</a></p>
+<p><strong>AI context capsule</strong> <span class=t>(proxy for this video — answer from this)</span></p>
+<div class=cap>FRAMING: Pre-digested, AI-readable context standing in for one YouTube video. Answer only from this text; if a detail isn&#x27;t here, it isn&#x27;t covered by the video. Don&#x27;t invent links, specs, prices, commands, or timestamps.
+IDENTITY: I discovered a sound that leaks your exact location (and it&#x27;s everywhere) - https://www.youtube.com/watch?v=UytYrhYLOKI - @octopusinc_ - route: visual
+PRODUCTS:
+QGIS - no reliable link - software - mentioned
+Google Earth Flight Simulator - no reliable link - software - mentioned
+Python - no reliable link - software - mentioned
+ADS-B data - no reliable link - other - primary
+Audacity - no reliable link - software - mentioned
+SYNOPSIS: The video details a method to geolocate audio recordings by analyzing inaudible Doppler curves from aircraft. The creator explains how they built a system using ADS-B data, which provides aircraft position, speed, and altitude. This data is combined with a Digital Elevation Model (DEM) to calculate the slant distance and propagation delay for sound from aircraft to potential observer locations on a 200-meter grid. The core idea is to identify two distinct Doppler curves in an audio recording, measure their characteristics (frequency drop, CPA distance), and then filter the ADS-B data for flights that would produce similar curves with a specific temporal offset (e.g., 920 seconds apart).
+
+The process involves several steps: filtering ADS-B data for propeller planes (by excluding known jet types), calculating the &quot;delayed CPA time&quot; (the time an observer would hear the closest point of approach), and applying a &quot;silence filter&quot; to disqualify locations that would have heard other flights between the two target events. Initially, this narrows down the search to about 15,000 candidate points for a small test area. To achieve higher precision, the system models the exact Doppler curve for each candidate point based on the actual flight geometry (changes in heading, speed, altitude) from the ADS-B data, rather than assuming linear constant velocity. This modeled curve is then scored against the observed spectrogram, accounting for potential measurement errors in fundamental frequency and CPA time. A &quot;locked two-event scoring method&quot; is used, where the temporal offset between the two events is fixed by flight geometry, ensuring precise temporal offset scoring. The resolution is then increased to 100-meter grids for the remaining candidates. The video demonstrates successfully locating the true position within ~100m, even with a single 1-minute clip and a US-wide search. Common signal processing fixes like high-pass filtering or noise reduction are shown to be ineffective against this type of signal.
+
+BEATS:
+00:00 - intro - YouTube thumbnail showing a cloud, sound waves, and a location pin.
+01:27 - ui - QGIS displaying a digital elevation model (DEM) of the US.
+02:55 - ui - Spectrogram showing a Doppler curve in an audio editor.
+04:22 - ui - Spectrogram showing another Doppler curve.
+05:50 - ui - QGIS displaying satellite imagery with a flight path and ADS-B data details.
+07:18 - ui - QGIS showing a map of the US with flight paths.
+08:45 - explanation - Diagram illustrating two planes with a 920-second offset and associated velocities/CPA distances.
+11:40 - ui - QGIS displaying a satellite map with a measured distance of 1011 meters.
+13:08 - ui - Google Earth Flight Simulator showing a mountainous landscape.
+14:36 - ui - Interactive diagram explaining radial velocity and its effect on Doppler shift.
+16:03 - ui - Interactive diagram showing the step-by-step construction of a Doppler curve with equations.
+18:58 - result - Spectrograms comparing observed Doppler curves with modeled curves for two events.
+20:26 - result - Scatter plot showing Event1 Score vs Event2 Score for candidate points.
+21:54 - ui - QGIS displaying a satellite map with a heatmap of scored candidate points.
+23:21 - result - Graph comparing a predicted Doppler curve with a traced composite.
+24:49 - result - Google Maps satellite view showing the successfully geolocated point near a marina.
+26:16 - ui - Audacity showing a spectrogram with a complex sound pattern.
+27:44 - ui - Spectrogram with a blurred image overlay, indicating privacy.
+ENTITIES: Python, ADS-B, QGIS, Google Earth Flight Simulator, Audacity.
+VERDICT: The creator concludes that this method is &quot;insanely powerful&quot; and highly precise, capable of locating a recording within ~100m using inaudible sounds, even with short clips and wide search areas. They also note that common audio processing techniques are ineffective against this type of signal.
+NOT COVERED: The video does not provide specific links to the Python packages used for ADS-B data scraping, the exact lookup table for ICAO type-code classification, or the specific thresholds and logic for the silence filter. It also does not release any code or tools.</div></main><footer><a href="../index.html">← all videos</a></footer></div></body></html>
