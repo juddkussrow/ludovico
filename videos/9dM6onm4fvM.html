@@ -1,0 +1,117 @@
+<!doctype html><html lang=en><head><meta charset=utf-8>
+<meta name=viewport content="width=device-width,initial-scale=1"><title>Introducing iZotope Photon: Split stems, separate voices &amp; clean up audio locally — Ludovico</title>
+<link rel="icon" type="image/png" href="../assets/favicon.png"><link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<style>
+:root{--bg:#faf9f5;--card:#fff;--ink:#15140f;--body:#44423a;--sub:#7a776c;--line:#e7e3d8;
+--accent:#c8541f;--accent2:#1f7a52;--mono:ui-monospace,Menlo,Consolas,monospace;
+--sw:#1f7a52;--sw-bg:rgba(31,122,82,.10);--hw:#c8541f;--hw-bg:rgba(200,84,31,.10);--ot:#7a776c;--ot-bg:rgba(122,119,108,.12)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--body);
+font:15px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px 60px}
+.hide{display:none!important}
+header{position:sticky;top:0;z-index:5;background:rgba(250,249,245,.92);backdrop-filter:blur(10px);
+border-bottom:1px solid var(--line);margin:0 -20px 18px;padding:14px 20px}
+.brand{display:flex;align-items:center;gap:12px}
+.brand img{width:40px;height:40px;border-radius:9px;image-rendering:pixelated;border:1px solid var(--line)}
+.brand h1{margin:0;font-size:21px;color:var(--ink);letter-spacing:-.01em}.brand .tag{color:var(--sub);font-size:13px}
+.tabs{display:flex;gap:6px;margin-left:auto}
+.tab{border:1px solid var(--line);background:var(--card);color:var(--body);border-radius:999px;padding:6px 16px;font-size:13px;cursor:pointer}
+.tab.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.controls{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:6px 0 12px}
+.controls input.q{flex:1;min-width:200px;padding:9px 13px;border:1px solid var(--line);border-radius:10px;background:#fff;font-size:14px}
+select{padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:#fff;font-size:13px}
+.pills{display:flex;gap:6px;flex-wrap:wrap;margin:2px 0 16px}
+.pill{border:1px solid var(--line);background:#fff;color:var(--sub);border-radius:999px;padding:4px 12px;font-size:12px;cursor:pointer;font-family:var(--mono)}
+.pill.on{background:var(--sw-bg);border-color:var(--accent2);color:var(--accent2)}
+.pill.tp.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.count{color:var(--sub);font-size:12px;font-family:var(--mono);margin-left:4px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:18px}
+.catgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+/* flip card shell */
+.flip{position:relative}
+.fi{position:relative;transition:transform .55s cubic-bezier(.2,.8,.2,1);transform-style:preserve-3d}
+.flip.flipped .fi{transform:rotateY(180deg)}
+.fc{backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.bk{position:absolute;inset:0;transform:rotateY(180deg);backface-visibility:hidden;-webkit-backface-visibility:hidden;
+background:var(--card);border:1px solid var(--accent2);border-radius:14px;overflow:auto;padding:12px 13px;display:flex;flex-direction:column;gap:8px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;transition:box-shadow .15s}
+.card.flip{overflow:visible}.card .fc{display:flex;flex-direction:column;flex:1;border-radius:14px;overflow:hidden;background:var(--card);border:1px solid var(--line);cursor:pointer}
+.card.flip:hover{box-shadow:0 6px 24px rgba(0,0,0,.07)}
+.thumb{position:relative;aspect-ratio:16/9;background:#eee;overflow:hidden;display:block}
+.thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.thumb .ov{position:absolute;inset:auto 0 0 0;padding:26px 12px 10px;color:#fff;font-weight:600;font-size:14px;background:linear-gradient(transparent,rgba(0,0,0,.82))}
+.cbody{padding:12px 14px 14px;display:flex;flex-direction:column;gap:8px;flex:1}
+.meta{font-family:var(--mono);font-size:11px;color:var(--sub)}.sum{font-size:13.5px;color:var(--body)}
+.items{display:flex;gap:5px;flex-wrap:wrap}
+.item{font-size:11.5px;border:1px solid var(--line);border-radius:6px;padding:2px 8px;background:#fff}
+.item.hw{border-color:rgba(200,84,31,.4)}
+.tagrow{display:flex;gap:5px;flex-wrap:wrap;align-items:center;margin-top:auto}
+.t{font-family:var(--mono);font-size:10.5px;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:2px 7px;color:var(--sub)}
+.edit{margin-left:auto;font-family:var(--mono);font-size:11px;color:var(--accent2);border:1px solid var(--line);border-radius:6px;padding:2px 9px;cursor:pointer;background:#fff}
+.edit:hover{border-color:var(--accent2)}
+/* editor back */
+.bk h4{margin:0 0 2px;font-size:12px;font-family:var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--sub)}
+.erow{display:grid;grid-template-columns:1fr 1.3fr auto auto;gap:4px;align-items:center}
+.erow input{padding:5px 7px;border:1px solid var(--line);border-radius:6px;font-size:12px;min-width:0}
+.erow select{padding:4px 4px;font-size:11px}
+.erow .del{border:1px solid var(--line);background:#fff;border-radius:6px;cursor:pointer;color:var(--accent);padding:3px 7px}
+.ebtns{display:flex;gap:6px;margin-top:auto;padding-top:6px}
+.ebtns button{font-family:var(--mono);font-size:11px;border-radius:7px;padding:6px 12px;cursor:pointer;border:1px solid var(--line);background:#fff}
+.ebtns .save{background:var(--accent2);color:#fff;border-color:var(--accent2)}
+.addrow{font-family:var(--mono);font-size:11px;color:var(--accent2);cursor:pointer;align-self:flex-start;background:none;border:0;padding:2px 0}
+/* catalogue card */
+.citem{position:relative}
+.citem .fc{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:13px 14px;display:flex;flex-direction:column;gap:9px;min-height:84px;cursor:pointer}
+.citem .bk{border-radius:12px}
+.cname{font-weight:600;color:var(--ink);font-size:14px;line-height:1.3}.cname a{color:var(--ink)}.cname .ext{color:var(--accent);font-size:11px;font-weight:400}
+.cname.nolink{color:var(--sub)}
+.cbadges{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:auto}
+.bub{display:inline-flex;align-items:center;gap:5px;font-family:var(--mono);font-size:11px;border-radius:999px;padding:3px 10px}
+.bub::before{content:"";width:7px;height:7px;border-radius:50%}
+.bub.software{background:var(--sw-bg);color:var(--sw)}.bub.software::before{background:var(--sw)}
+.bub.hardware{background:var(--hw-bg);color:var(--hw)}.bub.hardware::before{background:var(--hw)}
+.bub.other{background:var(--ot-bg);color:var(--ot)}.bub.other::before{background:var(--ot)}
+.seen{font-family:var(--mono);font-size:11px;color:var(--sub);background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:3px 9px}
+.pager{display:flex;justify-content:center;margin:26px 0}
+.more{border:1px solid var(--line);background:#fff;color:var(--body);border-radius:999px;padding:10px 22px;font-size:13px;cursor:pointer;font-family:var(--mono)}
+.more:hover{border-color:var(--accent2);color:var(--accent2)}
+.llm-handoff{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);clip-path:inset(50%);white-space:normal;border:0}
+footer{margin-top:40px;padding-top:16px;border-top:1px solid var(--line);color:var(--sub);font-family:var(--mono);font-size:11.5px;display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+footer .exp{border:1px solid var(--line);background:#fff;border-radius:8px;padding:6px 12px;cursor:pointer;color:var(--accent2);font:inherit}
+
+body{padding:0}.wrap{max-width:760px}.cap{white-space:pre-wrap;font:13px/1.5 var(--mono);background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px;color:var(--body)}</style></head>
+<body><div class=wrap><header><div class=brand><a href="../index.html"><img src="../assets/ludovico.png" alt="Ludovico"></a>
+<div><h1 style="font-size:17px">Introducing iZotope Photon: Split stems, separate voices &amp; clean up audio locally</h1><div class=tag>@octopusinc_ · 2026-11-03 · Music Gen</div></div></div></header>
+<main><p class=sum>iZotope Photon is a standalone application and ARA plugin that leverages 12 custom-trained machine learning models to perform local audio processing tasks. It specializes in AI stem separation for music (vocals, drums, bass, other), drum component separation (kick, snare, toms, hi-hat, cymbals), voice separation for up to six speakers, and comprehensive vocal cleanup (noise, echo, levels, mic tone). The tool emphasizes privacy and speed by processing all audio locally on the user&#x27;s GPU without uploads or cutoffs.</p><p><strong>Products / items</strong></p><ul><li><a href="https://www.izotope.com/products/photon" target=_blank rel=noopener>iZotope Photon</a> — software</li><li>Pro Tools — software (no link)</li><li>Cubase — software (no link)</li><li>REAPER — software (no link)</li><li>Sequoia — software (no link)</li><li>Samplitude — software (no link)</li><li>Boris FX — other (no link)</li><li>iZotope RX — software (no link)</li></ul>
+<p><a href="https://www.youtube.com/watch?v=9dM6onm4fvM" target=_blank rel=noopener>Watch on YouTube ▶</a></p><p><a href="9dM6onm4fvM.avt" target=_blank rel=noopener>Full transcript — AGENTIC-VT (.avt) ↗</a></p>
+<p><strong>AI context capsule</strong> <span class=t>(proxy for this video — answer from this)</span></p>
+<div class=cap>FRAMING: Pre-digested, AI-readable context standing in for one YouTube video. Answer only from this text; if a detail isn&#x27;t here, it isn&#x27;t covered by the video. Don&#x27;t invent links, specs, prices, commands, or timestamps.
+IDENTITY: Introducing iZotope Photon: Split stems, separate voices &amp; clean up audio locally - https://www.youtube.com/watch?v=9dM6onm4fvM - @octopusinc_ - route: visual
+PRODUCTS:
+iZotope Photon - https://www.izotope.com/products/photon - software - primary
+SYNOPSIS: iZotope Photon is introduced as a standalone application and ARA plugin, the result of a joint research effort between iZotope and Boris FX. It utilizes 12 custom-trained machine learning models that run locally on the user&#x27;s GPU, ensuring privacy and speed by keeping audio on the machine. The video demonstrates several key functionalities:
+1.  **Music Stem Separation**: Using the &quot;Music - 4 Stems Ultra v1.1&quot; model, a finished song is split into Vocals, Drums, Bass, and Other stems. The UI shows individual volume sliders and solo/mute options for each stem, allowing for rebalancing or creating a cappella versions.
+2.  **Drum Stem Separation**: The &quot;Drums - 5 Stems v1.3&quot; model separates a drum track into Kick, Snare, Toms, Hi-Hat, and Cymbals. This provides granular control for tasks like sample replacement or fine-tuning specific drum sounds. The UI displays separate waveforms for each drum component.
+3.  **Voice Separation**: The &quot;Voice Separator v1.2&quot; model can split up to six speakers from a single track into individual stems, along with an &quot;Other&quot; track for room tone and background. This is shown effectively separating two speakers even when they talk over each other, and then demonstrating a six-speaker separation.
+4.  **Vocal Cleanup**: The &quot;Voice Restore v1.2&quot; model addresses noise, echo, levels, and mic tone in dialogue. The UI features sliders for &quot;Strength,&quot; &quot;Level,&quot; &quot;Mic Tone,&quot; &quot;Remove Room,&quot; and &quot;Remove Noise.&quot; Processing starts immediately at the playhead, allowing for real-time adjustments.
+The Photon ARA plugin integrates directly into DAWs like Pro Tools, Cubase, REAPER, Sequoia, and Samplitude, working on clips within the timeline. The core workflow involves dropping in a file, selecting a model, setting strength, and getting immediate results without export queues or uploads.
+BEATS:
+00:00 - ui - iZotope Photon UI showing a waveform and &quot;Voice Restore v1.2&quot; model controls (Strength, Level, Mic Tone, Remove Room, Remove Noise).
+00:15 - ui - Close-up on iZotope Photon UI, showing &quot;Outdoor Traffic v1.1&quot; model selected and a &quot;Strength&quot; slider being adjusted.
+00:30 - ui - iZotope Photon UI with &quot;Voice Restore v1.2&quot; model, adjusting &quot;Level&quot; and &quot;Remove Noise&quot; sliders.
+01:15 - ui - iZotope Photon UI demonstrating &quot;Music - 4 Stems Ultra v1.1&quot; model, showing separated waveforms for Vocals, Bass, Drums, and Other, with individual level controls.
+01:30 - ui - iZotope Photon UI showing &quot;Music - 4 Stems Ultra v1.1&quot; model with &quot;BEFORE&quot; label, displaying a mixed waveform.
+01:45 - ui - iZotope Photon UI showing &quot;Music - 4 Stems Ultra v1.1&quot; model with &quot;AFTER&quot; label, demonstrating removed vocals.
+02:15 - ui - iZotope Photon UI showing &quot;Drums - 5 Stems v1.3&quot; model, with controls for Kick, Snare, Toms, Hi-Hat, and Cymbals.
+02:31 - ui - iZotope Photon UI displaying separated drum stems (Kick, Snare, Toms, Hi-Hat, Cymbals) as distinct waveforms.
+03:01 - ui - iZotope Photon UI showing &quot;Voice Separator v1.2&quot; model, separating two speakers (&quot;Speaker 1&quot; and &quot;Speaker 2&quot;) into distinct waveforms.
+03:16 - ui - iZotope Photon UI demonstrating &quot;Voice Separator v1.2&quot; model separating up to six speakers in a &quot;Video Call.mp4&quot; file.
+03:31 - ui - iZotope Photon UI showing &quot;Voice Separator v1.2&quot; model with &quot;AFTER&quot; label, demonstrating separated speaker tracks.
+04:01 - ui - iZotope Photon UI with &quot;Voice Restore v1.2&quot; model, adjusting &quot;Strength&quot; slider on a noisy audio waveform.
+04:16 - ui - iZotope Photon UI showing &quot;Voice Restore v1.2&quot; model with &quot;AFTER&quot; label, displaying a cleaned audio waveform alongside a video of a speaker.
+04:31 - ui - iZotope Photon ARA plugin integrated into a DAW (likely Pro Tools), showing multiple separated audio tracks.
+04:46 - outro - Text overlay &quot;www.izotope.com&quot; over a person wearing headphones.
+ENTITIES: iZotope, Boris FX, Pro Tools, Cubase, REAPER, Sequoia, Samplitude, RX
+VERDICT: iZotope Photon is presented as a powerful, fast, and private tool for audio professionals and enthusiasts, offering advanced AI-powered stem separation, voice separation, and audio cleanup capabilities that run locally on the user&#x27;s machine. The creator recommends it for both existing RX users and newcomers to audio cleanup.
+NOT COVERED: Specific pricing, system requirements (beyond GPU), detailed comparison with iZotope RX, exact release date, or specific versions of DAWs supported.</div></main><footer><a href="../index.html">← all videos</a></footer></div></body></html>
