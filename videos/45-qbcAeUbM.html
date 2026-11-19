@@ -1,0 +1,146 @@
+<!doctype html><html lang=en><head><meta charset=utf-8>
+<meta name=viewport content="width=device-width,initial-scale=1"><title>More skills = worse agents (do this instead) — Ludovico</title>
+<link rel="icon" type="image/png" href="../assets/favicon.png"><link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<style>
+:root{--bg:#faf9f5;--card:#fff;--ink:#15140f;--body:#44423a;--sub:#7a776c;--line:#e7e3d8;
+--accent:#c8541f;--accent2:#1f7a52;--mono:ui-monospace,Menlo,Consolas,monospace;
+--sw:#1f7a52;--sw-bg:rgba(31,122,82,.10);--hw:#c8541f;--hw-bg:rgba(200,84,31,.10);--ot:#7a776c;--ot-bg:rgba(122,119,108,.12)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--body);
+font:15px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px 60px}
+.hide{display:none!important}
+header{position:sticky;top:0;z-index:5;background:rgba(250,249,245,.92);backdrop-filter:blur(10px);
+border-bottom:1px solid var(--line);margin:0 -20px 18px;padding:14px 20px}
+.brand{display:flex;align-items:center;gap:12px}
+.brand img{width:40px;height:40px;border-radius:9px;image-rendering:pixelated;border:1px solid var(--line)}
+.brand h1{margin:0;font-size:21px;color:var(--ink);letter-spacing:-.01em}.brand .tag{color:var(--sub);font-size:13px}
+.tabs{display:flex;gap:6px;margin-left:auto}
+.tab{border:1px solid var(--line);background:var(--card);color:var(--body);border-radius:999px;padding:6px 16px;font-size:13px;cursor:pointer}
+.tab.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.controls{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:6px 0 12px}
+.controls input.q{flex:1;min-width:200px;padding:9px 13px;border:1px solid var(--line);border-radius:10px;background:#fff;font-size:14px}
+select{padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:#fff;font-size:13px}
+.pills{display:flex;gap:6px;flex-wrap:wrap;margin:2px 0 16px}
+.pill{border:1px solid var(--line);background:#fff;color:var(--sub);border-radius:999px;padding:4px 12px;font-size:12px;cursor:pointer;font-family:var(--mono)}
+.pill.on{background:var(--sw-bg);border-color:var(--accent2);color:var(--accent2)}
+.pill.tp.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.count{color:var(--sub);font-size:12px;font-family:var(--mono);margin-left:4px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:18px}
+.catgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+/* flip card shell */
+.flip{position:relative}
+.fi{position:relative;transition:transform .55s cubic-bezier(.2,.8,.2,1);transform-style:preserve-3d}
+.flip.flipped .fi{transform:rotateY(180deg)}
+.fc{backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.bk{position:absolute;inset:0;transform:rotateY(180deg);backface-visibility:hidden;-webkit-backface-visibility:hidden;
+background:var(--card);border:1px solid var(--accent2);border-radius:14px;overflow:auto;padding:12px 13px;display:flex;flex-direction:column;gap:8px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;transition:box-shadow .15s}
+.card.flip{overflow:visible}.card .fc{display:flex;flex-direction:column;flex:1;border-radius:14px;overflow:hidden;background:var(--card);border:1px solid var(--line);cursor:pointer}
+.card.flip:hover{box-shadow:0 6px 24px rgba(0,0,0,.07)}
+.thumb{position:relative;aspect-ratio:16/9;background:#eee;overflow:hidden;display:block}
+.thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.thumb .ov{position:absolute;inset:auto 0 0 0;padding:26px 12px 10px;color:#fff;font-weight:600;font-size:14px;background:linear-gradient(transparent,rgba(0,0,0,.82))}
+.cbody{padding:12px 14px 14px;display:flex;flex-direction:column;gap:8px;flex:1}
+.meta{font-family:var(--mono);font-size:11px;color:var(--sub)}.sum{font-size:13.5px;color:var(--body)}
+.items{display:flex;gap:5px;flex-wrap:wrap}
+.item{font-size:11.5px;border:1px solid var(--line);border-radius:6px;padding:2px 8px;background:#fff}
+.item.hw{border-color:rgba(200,84,31,.4)}
+.tagrow{display:flex;gap:5px;flex-wrap:wrap;align-items:center;margin-top:auto}
+.t{font-family:var(--mono);font-size:10.5px;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:2px 7px;color:var(--sub)}
+.edit{margin-left:auto;font-family:var(--mono);font-size:11px;color:var(--accent2);border:1px solid var(--line);border-radius:6px;padding:2px 9px;cursor:pointer;background:#fff}
+.edit:hover{border-color:var(--accent2)}
+/* editor back */
+.bk h4{margin:0 0 2px;font-size:12px;font-family:var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--sub)}
+.erow{display:grid;grid-template-columns:1fr 1.3fr auto auto;gap:4px;align-items:center}
+.erow input{padding:5px 7px;border:1px solid var(--line);border-radius:6px;font-size:12px;min-width:0}
+.erow select{padding:4px 4px;font-size:11px}
+.erow .del{border:1px solid var(--line);background:#fff;border-radius:6px;cursor:pointer;color:var(--accent);padding:3px 7px}
+.ebtns{display:flex;gap:6px;margin-top:auto;padding-top:6px}
+.ebtns button{font-family:var(--mono);font-size:11px;border-radius:7px;padding:6px 12px;cursor:pointer;border:1px solid var(--line);background:#fff}
+.ebtns .save{background:var(--accent2);color:#fff;border-color:var(--accent2)}
+.addrow{font-family:var(--mono);font-size:11px;color:var(--accent2);cursor:pointer;align-self:flex-start;background:none;border:0;padding:2px 0}
+/* catalogue card */
+.citem{position:relative}
+.citem .fc{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:13px 14px;display:flex;flex-direction:column;gap:9px;min-height:84px;cursor:pointer}
+.citem .bk{border-radius:12px}
+.cname{font-weight:600;color:var(--ink);font-size:14px;line-height:1.3}.cname a{color:var(--ink)}.cname .ext{color:var(--accent);font-size:11px;font-weight:400}
+.cname.nolink{color:var(--sub)}
+.cbadges{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:auto}
+.bub{display:inline-flex;align-items:center;gap:5px;font-family:var(--mono);font-size:11px;border-radius:999px;padding:3px 10px}
+.bub::before{content:"";width:7px;height:7px;border-radius:50%}
+.bub.software{background:var(--sw-bg);color:var(--sw)}.bub.software::before{background:var(--sw)}
+.bub.hardware{background:var(--hw-bg);color:var(--hw)}.bub.hardware::before{background:var(--hw)}
+.bub.other{background:var(--ot-bg);color:var(--ot)}.bub.other::before{background:var(--ot)}
+.seen{font-family:var(--mono);font-size:11px;color:var(--sub);background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:3px 9px}
+.pager{display:flex;justify-content:center;margin:26px 0}
+.more{border:1px solid var(--line);background:#fff;color:var(--body);border-radius:999px;padding:10px 22px;font-size:13px;cursor:pointer;font-family:var(--mono)}
+.more:hover{border-color:var(--accent2);color:var(--accent2)}
+.llm-handoff{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);clip-path:inset(50%);white-space:normal;border:0}
+footer{margin-top:40px;padding-top:16px;border-top:1px solid var(--line);color:var(--sub);font-family:var(--mono);font-size:11.5px;display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+footer .exp{border:1px solid var(--line);background:#fff;border-radius:8px;padding:6px 12px;cursor:pointer;color:var(--accent2);font:inherit}
+
+body{padding:0}.wrap{max-width:760px}.cap{white-space:pre-wrap;font:13px/1.5 var(--mono);background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px;color:var(--body)}</style></head>
+<body><div class=wrap><header><div class=brand><a href="../index.html"><img src="../assets/ludovico.png" alt="Ludovico"></a>
+<div><h1 style="font-size:17px">More skills = worse agents (do this instead)</h1><div class=tag>@octopusinc_ · 2026-11-09 · Long Form</div></div></div></header>
+<main><p class=sum>This video explains how to effectively use AI agent skills for development, emphasizing creating custom skills over blindly copying popular ones. It introduces Cloudroom as a development environment for cloud agents and demonstrates how to use specific skills like GPT review and Deep API for code validation and enhanced web research. The core message is that tailored skills improve agent performance and token efficiency.</p><p><strong>Products / items</strong></p><ul><li><a href="https://coderabbit.link/david-ondrej-011" target=_blank rel=noopener>CodeRabbit</a> — software</li><li><a href="https://cloudroom.dev/" target=_blank rel=noopener>Cloudroom</a> — software</li><li><a href="https://github.com/davidondrej/skills" target=_blank rel=noopener>My Skills</a> — software</li><li>Claude Code — software (no link)</li><li>Cursor GUI — software (no link)</li><li>Codex GUI — software (no link)</li><li>Py — software (no link)</li><li>Hermes — software (no link)</li><li>Open Code — software (no link)</li><li>Kimi — software (no link)</li><li>Droid — software (no link)</li><li>Opus 5.5 — software (no link)</li><li>GPT-6 — software (no link)</li><li>GPT-3.5 — software (no link)</li><li>Deep API — software (no link)</li><li>Firecrawl — software (no link)</li><li>Apify — software (no link)</li><li>Agent Mail — software (no link)</li></ul>
+<p><a href="https://www.youtube.com/watch?v=45-qbcAeUbM" target=_blank rel=noopener>Watch on YouTube ▶</a></p><p><a href="45-qbcAeUbM.avt" target=_blank rel=noopener>Full transcript — AGENTIC-VT (.avt) ↗</a></p>
+<p><strong>AI context capsule</strong> <span class=t>(proxy for this video — answer from this)</span></p>
+<div class=cap>FRAMING: Pre-digested, AI-readable context standing in for one YouTube video. Answer only from this text; if a detail isn&#x27;t here, it isn&#x27;t covered by the video. Don&#x27;t invent links, specs, prices, commands, or timestamps.
+IDENTITY: More skills = worse agents (do this instead) - https://www.youtube.com/watch?v=45-qbcAeUbM - @octopusinc_ - route: visual
+PRODUCTS:
+CodeRabbit - https://coderabbit.link/david-ondrej-011 - software - mentioned
+Cloudroom - https://cloudroom.dev/ - software - primary
+My Skills - https://github.com/davidondrej/skills - software - primary
+Claude Code - no reliable link - software - mentioned
+Cursor GUI - no reliable link - software - mentioned
+Codex GUI - no reliable link - software - mentioned
+Py - no reliable link - software - mentioned
+Hermes - no reliable link - software - mentioned
+Open Code - no reliable link - software - mentioned
+Kimi - no reliable link - software - mentioned
+Droid - no reliable link - software - mentioned
+Opus 5.5 - no reliable link - software - mentioned
+GPT-6 - no reliable link - software - mentioned
+GPT-3.5 - no reliable link - software - mentioned
+Deep API - no reliable link - software - mentioned
+Firecrawl - no reliable link - software - mentioned
+Apify - no reliable link - software - mentioned
+Agent Mail - no reliable link - software - mentioned
+SYNOPSIS: The video argues against blindly copying numerous AI agent skills, as this leads to &quot;the bloat problem&quot; where hundreds of skill descriptions consume context windows and degrade agent performance. The creator, David Ondrej, emphasizes creating custom skills tailored to individual workflows. He demonstrates this using Cloudroom, a free and open-source development environment for cloud agents, which supports various AI models like Claude Code, Cursor, Codex, Py, Hermes, and Open Code. Cloudroom is highlighted as the only environment offering cloud agents in a free plan and now supports Windows.
+
+The video showcases specific skills the creator uses daily:
+1.  `/gpt-review`: Used to validate code changes made by one advanced AI model (e.g., Opus 3.5) with another (e.g., GPT-6 Astra). This helps catch 95% of errors for medium to large changes. The demo shows running `/gpt-review` on recent Cloudroom changes, initiating a sub-agent (Codex) under the main agent (Claude Code) to perform the review.
+2.  `/deepapi`: Provides a unified API for agents to perform tasks like parsing, web searching, and sending emails, consolidating functionalities from tools like Firecrawl, Apify, or Agent Mail. This enhances agents&#x27; research capabilities by providing access to up-to-date web data, which base models often lack.
+3.  `/state`: A concise skill that summarizes the current progress and context of a development branch, useful for managing multiple ongoing tasks in Cloudroom.
+4.  `/stop-overthinking`: A skill designed to counteract agents&#x27; tendency to over-analyze and find non-critical issues, encouraging a more practical, entrepreneurial mindset.
+
+The creator advises deleting 80-90% of unused skills to optimize token usage and improve agent efficiency. He also warns against copying skills from unverified sources due to potential security risks like prompt injection. Copying skills is only recommended from trusted sources like Cloudflare for specialized tasks (e.g., security audits) and for one-time use in an isolated sandbox.
+
+BEATS:
+00:00 | ui | GitHub repository &quot;andrej-karpathy-skills&quot; is shown, with a description about improving Claude Code behavior.
+02:07 | slide | A slide titled &quot;the bloat problem&quot; explains how hundreds of copied skills eat context windows and fire constantly. A JSON code snippet illustrates a system prompt with many skill descriptions.
+04:14 | slide | A slide introduces &quot;coderabbit&quot; with a transition graphic.
+06:21 | slide | A graph titled &quot;the biggest predictor of how good you are with ai&quot; shows &quot;skills you created&quot; on the x-axis and &quot;how good you are with ai&quot; on the y-axis, indicating a positive correlation.
+08:29 | ui | The Cloudroom website is displayed, highlighting &quot;Cloud Agents must be open source&quot; and options to download for macOS. A tweet about Cloudflare&#x27;s security audit skill is also visible.
+10:36 | slide | Images of &quot;RAPTOR 2&quot; and &quot;RAPTOR 3&quot; rocket engines are shown, illustrating complexity.
+12:43 | ui | Cloudroom UI is shown, displaying a &quot;Provisioned thread&quot; with &quot;Scanning ~15 GB of session logs&quot; and various AI models like Claude, Codex, Pi, Cursor, Hermes. Credit usage for &quot;cloudroom ultra&quot; and &quot;codex&quot; is visible.
+14:50 | ui | Cloudroom UI shows a &quot;GPT review Cloudroom changes&quot; thread, with a command `/run gpt-review on the last changes we made to Cloudroom over past 24h`.
+16:58 | ui | Cloudroom UI shows the output of a GPT review, detailing scope, size, areas, model (gpt-6-astra), and reasoning effort. It indicates the review was interrupted.
+19:05 | ui | GitHub repository &quot;davidondrej/skills&quot; is displayed, showing folders like &quot;hooks&quot; and &quot;skills,&quot; with a README about &quot;Agent Skills&quot; for Claude Code, Codex, Pi.
+21:12 | ui | Cloudroom UI shows the state of a GPT-6-Astra review, indicating 31 commits and 894 files, with progress at &quot;about 15% done.&quot;
+23:19 | ui | Cloudroom UI shows &quot;Next steps&quot; for a broad review, suggesting options like narrowing scope or archiving the thread. A command `/show me new /designs for the chat input field in Cloudroom` is entered.
+25:27 | ui | Cloudroom changelog page is shown, detailing updates like &quot;One click clears a full Cloud disk&quot; and &quot;Long messages fold to fit.&quot;
+27:34 | slide | A slide titled &quot;which skills do i actually use&quot; lists `/gpt-review`, `/deepapi`, `/state`, `/stop-overthinking`, and `/designs`.
+29:41 | slide | A slide titled &quot;when to create a skill&quot; advises creating skills instantly for repeatable tasks.
+31:48 | ui | A dashboard shows &quot;Claude Code&quot; with 2,131 sessions, &quot;OpenCode&quot; with 992 sessions, &quot;Pi&quot; with 414, &quot;Codex&quot; with 134, and &quot;Hermes&quot; with 113.
+33:56 | slide | A slide titled &quot;your skills, in every cloud agent&quot; explains that skills auto-load into every cloud sandbox.
+36:03 | slide | A slide contrasts &quot;global vs project skills&quot; with an illustration of a person with global skills and a repo with project-specific skills.
+38:10 | slide | An illustration shows an &quot;expert&quot; creating `skill.md` files for a repo, which are then used by multiple AI agents.
+40:17 | slide | An illustration compares a &quot;copied skill&quot; (ill-fitting suit) with &quot;your skill&quot; (tailored suit).
+
+ENTITIES: David Ondrej, Anthropic, Matt Pocock, Cloudflare, OpenAI, Adobe, Apple, Google, NVIDIA, BMW, Clerk, Bun, Claude, Codex, Pi, Cursor, Hermes, Kimi, Droid, Astra, Soul.
+
+VERDICT: The creator strongly recommends building your own tailored AI agent skills for specific workflows, deleting 80-90% of unused or blindly copied skills to improve efficiency and token usage. Copying skills is only advisable from trusted, reputable sources for specific, non-recurring tasks, preferably run in an isolated sandbox.
+
+NOT COVERED: Specific pricing for Cloudroom&#x27;s paid plans, detailed technical implementation of how skills are created or integrated beyond the conceptual level, a comprehensive list of all skills in David Ondrej&#x27;s public repository, or a direct comparison of Cloudroom&#x27;s features against other specific IDEs like Cursor or Codex GUI.</div></main><footer><a href="../index.html">← all videos</a></footer></div></body></html>

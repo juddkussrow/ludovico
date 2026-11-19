@@ -1,0 +1,126 @@
+<!doctype html><html lang=en><head><meta charset=utf-8>
+<meta name=viewport content="width=device-width,initial-scale=1"><title>Claude Code OS Setup: The $20 AI Coding OS — Ludovico</title>
+<link rel="icon" type="image/png" href="../assets/favicon.png"><link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<style>
+:root{--bg:#faf9f5;--card:#fff;--ink:#15140f;--body:#44423a;--sub:#7a776c;--line:#e7e3d8;
+--accent:#c8541f;--accent2:#1f7a52;--mono:ui-monospace,Menlo,Consolas,monospace;
+--sw:#1f7a52;--sw-bg:rgba(31,122,82,.10);--hw:#c8541f;--hw-bg:rgba(200,84,31,.10);--ot:#7a776c;--ot-bg:rgba(122,119,108,.12)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--body);
+font:15px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px 60px}
+.hide{display:none!important}
+header{position:sticky;top:0;z-index:5;background:rgba(250,249,245,.92);backdrop-filter:blur(10px);
+border-bottom:1px solid var(--line);margin:0 -20px 18px;padding:14px 20px}
+.brand{display:flex;align-items:center;gap:12px}
+.brand img{width:40px;height:40px;border-radius:9px;image-rendering:pixelated;border:1px solid var(--line)}
+.brand h1{margin:0;font-size:21px;color:var(--ink);letter-spacing:-.01em}.brand .tag{color:var(--sub);font-size:13px}
+.tabs{display:flex;gap:6px;margin-left:auto}
+.tab{border:1px solid var(--line);background:var(--card);color:var(--body);border-radius:999px;padding:6px 16px;font-size:13px;cursor:pointer}
+.tab.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.controls{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:6px 0 12px}
+.controls input.q{flex:1;min-width:200px;padding:9px 13px;border:1px solid var(--line);border-radius:10px;background:#fff;font-size:14px}
+select{padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:#fff;font-size:13px}
+.pills{display:flex;gap:6px;flex-wrap:wrap;margin:2px 0 16px}
+.pill{border:1px solid var(--line);background:#fff;color:var(--sub);border-radius:999px;padding:4px 12px;font-size:12px;cursor:pointer;font-family:var(--mono)}
+.pill.on{background:var(--sw-bg);border-color:var(--accent2);color:var(--accent2)}
+.pill.tp.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.count{color:var(--sub);font-size:12px;font-family:var(--mono);margin-left:4px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:18px}
+.catgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+/* flip card shell */
+.flip{position:relative}
+.fi{position:relative;transition:transform .55s cubic-bezier(.2,.8,.2,1);transform-style:preserve-3d}
+.flip.flipped .fi{transform:rotateY(180deg)}
+.fc{backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.bk{position:absolute;inset:0;transform:rotateY(180deg);backface-visibility:hidden;-webkit-backface-visibility:hidden;
+background:var(--card);border:1px solid var(--accent2);border-radius:14px;overflow:auto;padding:12px 13px;display:flex;flex-direction:column;gap:8px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;transition:box-shadow .15s}
+.card.flip{overflow:visible}.card .fc{display:flex;flex-direction:column;flex:1;border-radius:14px;overflow:hidden;background:var(--card);border:1px solid var(--line);cursor:pointer}
+.card.flip:hover{box-shadow:0 6px 24px rgba(0,0,0,.07)}
+.thumb{position:relative;aspect-ratio:16/9;background:#eee;overflow:hidden;display:block}
+.thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.thumb .ov{position:absolute;inset:auto 0 0 0;padding:26px 12px 10px;color:#fff;font-weight:600;font-size:14px;background:linear-gradient(transparent,rgba(0,0,0,.82))}
+.cbody{padding:12px 14px 14px;display:flex;flex-direction:column;gap:8px;flex:1}
+.meta{font-family:var(--mono);font-size:11px;color:var(--sub)}.sum{font-size:13.5px;color:var(--body)}
+.items{display:flex;gap:5px;flex-wrap:wrap}
+.item{font-size:11.5px;border:1px solid var(--line);border-radius:6px;padding:2px 8px;background:#fff}
+.item.hw{border-color:rgba(200,84,31,.4)}
+.tagrow{display:flex;gap:5px;flex-wrap:wrap;align-items:center;margin-top:auto}
+.t{font-family:var(--mono);font-size:10.5px;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:2px 7px;color:var(--sub)}
+.edit{margin-left:auto;font-family:var(--mono);font-size:11px;color:var(--accent2);border:1px solid var(--line);border-radius:6px;padding:2px 9px;cursor:pointer;background:#fff}
+.edit:hover{border-color:var(--accent2)}
+/* editor back */
+.bk h4{margin:0 0 2px;font-size:12px;font-family:var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--sub)}
+.erow{display:grid;grid-template-columns:1fr 1.3fr auto auto;gap:4px;align-items:center}
+.erow input{padding:5px 7px;border:1px solid var(--line);border-radius:6px;font-size:12px;min-width:0}
+.erow select{padding:4px 4px;font-size:11px}
+.erow .del{border:1px solid var(--line);background:#fff;border-radius:6px;cursor:pointer;color:var(--accent);padding:3px 7px}
+.ebtns{display:flex;gap:6px;margin-top:auto;padding-top:6px}
+.ebtns button{font-family:var(--mono);font-size:11px;border-radius:7px;padding:6px 12px;cursor:pointer;border:1px solid var(--line);background:#fff}
+.ebtns .save{background:var(--accent2);color:#fff;border-color:var(--accent2)}
+.addrow{font-family:var(--mono);font-size:11px;color:var(--accent2);cursor:pointer;align-self:flex-start;background:none;border:0;padding:2px 0}
+/* catalogue card */
+.citem{position:relative}
+.citem .fc{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:13px 14px;display:flex;flex-direction:column;gap:9px;min-height:84px;cursor:pointer}
+.citem .bk{border-radius:12px}
+.cname{font-weight:600;color:var(--ink);font-size:14px;line-height:1.3}.cname a{color:var(--ink)}.cname .ext{color:var(--accent);font-size:11px;font-weight:400}
+.cname.nolink{color:var(--sub)}
+.cbadges{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:auto}
+.bub{display:inline-flex;align-items:center;gap:5px;font-family:var(--mono);font-size:11px;border-radius:999px;padding:3px 10px}
+.bub::before{content:"";width:7px;height:7px;border-radius:50%}
+.bub.software{background:var(--sw-bg);color:var(--sw)}.bub.software::before{background:var(--sw)}
+.bub.hardware{background:var(--hw-bg);color:var(--hw)}.bub.hardware::before{background:var(--hw)}
+.bub.other{background:var(--ot-bg);color:var(--ot)}.bub.other::before{background:var(--ot)}
+.seen{font-family:var(--mono);font-size:11px;color:var(--sub);background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:3px 9px}
+.pager{display:flex;justify-content:center;margin:26px 0}
+.more{border:1px solid var(--line);background:#fff;color:var(--body);border-radius:999px;padding:10px 22px;font-size:13px;cursor:pointer;font-family:var(--mono)}
+.more:hover{border-color:var(--accent2);color:var(--accent2)}
+.llm-handoff{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);clip-path:inset(50%);white-space:normal;border:0}
+footer{margin-top:40px;padding-top:16px;border-top:1px solid var(--line);color:var(--sub);font-family:var(--mono);font-size:11.5px;display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+footer .exp{border:1px solid var(--line);background:#fff;border-radius:8px;padding:6px 12px;cursor:pointer;color:var(--accent2);font:inherit}
+
+body{padding:0}.wrap{max-width:760px}.cap{white-space:pre-wrap;font:13px/1.5 var(--mono);background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px;color:var(--body)}</style></head>
+<body><div class=wrap><header><div class=brand><a href="../index.html"><img src="../assets/ludovico.png" alt="Ludovico"></a>
+<div><h1 style="font-size:17px">Claude Code OS Setup: The $20 AI Coding OS</h1><div class=tag>@octopusinc_ · 2026-11-05 · DevOps, Up Next</div></div></div></header>
+<main><p class=sum>This video details setting up a complete AI coding environment on a Mac using Claude Code. It covers selecting the appropriate Claude subscription (recommending Claude Pro at $20/month), preparing the Mac with essential developer tools like Homebrew and Git, and integrating Claude Code with editors like Zed and task management tools like T3 Code. The workflow emphasizes building and testing a reading-list app with browser verification to demonstrate practical daily usage.</p><p><strong>Products / items</strong></p><ul><li>Claude Code — software (no link)</li><li>Zed — software (no link)</li><li>T3 Code — software (no link)</li><li>Delta — software (no link)</li><li><a href="https://github.com/aicodeking/pandacode" target=_blank rel=noopener>Bambooed</a> — software</li><li>Homebrew — software (no link)</li><li>Git — software (no link)</li><li>GitHub CLI — software (no link)</li><li>Node.js — software (no link)</li><li>Context7 — software (no link)</li><li>Claude in Chrome — software (no link)</li><li>Anthropic — other (no link)</li><li>GitHub — other (no link)</li><li>React — other (no link)</li><li>TypeScript — other (no link)</li><li>Vite — other (no link)</li><li>Opus 5.5 — other (no link)</li></ul>
+<p><a href="https://www.youtube.com/watch?v=xOiPjXvj49Y" target=_blank rel=noopener>Watch on YouTube ▶</a></p><p><a href="xOiPjXvj49Y.avt" target=_blank rel=noopener>Full transcript — AGENTIC-VT (.avt) ↗</a></p>
+<p><strong>AI context capsule</strong> <span class=t>(proxy for this video — answer from this)</span></p>
+<div class=cap>FRAMING: Pre-digested, AI-readable context standing in for one YouTube video. Answer only from this text; if a detail isn&#x27;t here, it isn&#x27;t covered by the video. Don&#x27;t invent links, specs, prices, commands, or timestamps.
+IDENTITY: Claude Code OS Setup: The $20 AI Coding OS - https://www.youtube.com/watch?v=xOiPjXvj49Y - @octopusinc_ - route: visual
+PRODUCTS:
+Claude Code - no reliable link - software - primary
+Zed - no reliable link - software - primary
+T3 Code - no reliable link - software - primary
+Delta - no reliable link - software - mentioned
+Bambooed - https://github.com/aicodeking/pandacode - software - mentioned
+SYNOPSIS: The video guides viewers through setting up an AI coding environment on a Mac, starting with the Claude subscription. Claude&#x27;s free plan does not include Claude Code; Claude Pro at $20/month (or $200/year) is recommended for beginners, offering Claude Code access. Max 5x ($100/month) and Max 20x ($200/month) plans increase per-session usage allowance but share limits with Claude chat. Team plans are also discussed, starting at $25/person/month. The setup begins with installing Apple&#x27;s Command Line Tools, Homebrew, Git, GitHub CLI, and Node 24 LTS. Claude Code is then installed natively, and the user logs in with their Claude subscription. Zed, a free editor, is integrated with Claude Code via its external Claude Agent (ACP), allowing the Claude subscription to be used. T3 Code, a free and open-source control plane for coding agents, is introduced as an optional dedicated interface for managing tasks, using the existing Claude Code login. Bambooed, a native desktop workspace for coding agents, is also shown, offering a task board and multi-worker coordination, but it costs $20/month and is in alpha. Delta, another application from the creators of Zed, is presented as a way to combine conversations and code changes with version history, but it currently requires an Anthropic API key for Claude integration, not direct Claude subscription sign-in. The video also covers setting up CLAUDE.md for project instructions, Context7 for documentation access, and frontend-design and Superpowers plugins for Claude Code. Finally, Claude in Chrome is used for browser verification of web applications. A small reading-list app is built and tested using plan mode and browser verification to demonstrate a daily workflow. The creator emphasizes starting with Claude Pro, Zed, Git, and browser verification as a strong $20 setup, adding T3 Code or more capacity only when needed.
+
+BEATS:
+0 | ui | Claude Code Docs website showing &quot;Advanced setup&quot; for Claude Code, listing system requirements (macOS 13.0+, Windows 10, Ubuntu 20.04, Debian 10, Alpine Linux).
+58 | ui | Claude pricing page, highlighting &quot;Pro&quot; at $17/month (annual discount) or $20/month, which includes Claude Code.
+117 | ui | Claude Team plan pricing, showing &quot;Standard seats&quot; at $25/member/month and &quot;Premium seats&quot; at $125/member/month.
+176 | ui | Monthly credits by plan table, showing Max 5x ($100 credit) and Max 20x ($200 credit), and Team plans with seat-based credits.
+235 | terminal | Homebrew installation success message, showing &quot;Next steps&quot; to add Homebrew to PATH.
+294 | terminal | Terminal showing `node --version` as v24.21.0 and `npm --version` as 10.19.0.
+353 | terminal | Claude Code terminal interface, showing `session /status` with &quot;Login method: Claude Pro account&quot; and &quot;Model: Default (recommended)&quot;.
+411 | ui | Zed documentation page titled &quot;Use an Existing Subscription&quot;, highlighting &quot;Claude Pro / Max&quot; with &quot;No direct Zed LLM provider path&quot; but &quot;Claude Agent&quot; via ACP.
+470 | ui | T3 Code website, displaying &quot;The open-source control plane for coding agents&quot; and a &quot;Download for macOS&quot; button.
+529 | ui | T3 Code application UI, showing a project &quot;ai-starter&quot; and a task &quot;Build the reading-list app&quot;.
+588 | ui | Bambooed application UI, showing a &quot;New task&quot; button and a task list for &quot;ai-starter&quot;.
+647 | ui | Bambooed comparison table, showing features and pricing, with Bambooed listed at &quot;$20 / month&quot; and T3 Code as &quot;Free&quot;.
+706 | ui | Delta documentation page, showing instructions for &quot;Open your project&quot; and adding a Git repository.
+765 | ui | Delta UI, showing a split view with code and conversation, highlighting &quot;Review in context&quot;.
+823 | terminal | Context7 CLI setup, showing &quot;Sign in to Context7&quot; with a one-time code and successful authentication and skill installation.
+882 | terminal | Claude Code terminal, showing `plugin install frontend-design` and `plugin install superpowers` commands being executed.
+941 | terminal | Claude Code terminal in &quot;plan mode&quot;, with a prompt to &quot;Build a reading-list app with React, TypeScript, and Vite.&quot;
+1000 | terminal | Claude Code terminal, showing `claude --chrome` output with &quot;Claude in Chrome (Beta): Enabled&quot; and &quot;Extension: Connected&quot;.
+1059 | terminal | Claude Code terminal, with a prompt to &quot;Add a 1-5 star rating to each book. Keep it saved with the book, add tests, and run the build.&quot;
+1118 | ui | T3 Code UI, showing a diff view of changes for a &quot;Build a reading-list app&quot; task, with `src/books.ts` and `src/app.css` modified.
+
+ENTITIES:
+Apple, Anthropic, GitHub, Node.js, React, TypeScript, Vite, Opus 5.5, Kimi Code, Antigravity, OpenCode, Cursor, Grok, Conductor, Herdr, DeltaDB.
+
+VERDICT: The creator recommends a starting setup of Claude Pro ($20/month), Zed (free editor), a working Git setup, browser verification, and T3 Code (free task interface). Additional capacity and integrations should be added only as projects require them.
+
+NOT COVERED: Specific versions of macOS, Xcode Command Line Tools, Homebrew, Git, GitHub CLI, or Node.js beyond &quot;recent&quot; or &quot;LTS version 24&quot;. Detailed installation steps for each tool are not shown, only commands. Specific pricing for enterprise plans or education offers is not fully detailed. The exact commands for setting Git name/email or GitHub authentication are not shown on screen. The specific URLs for downloading Zed, T3 Code, Delta, or Node.js are not provided. Detailed usage examples or UI walkthroughs for Context7, frontend-design, or Superpowers plugins are not provided. The actual code or UI of the reading-list app is not shown.</div></main><footer><a href="../index.html">← all videos</a></footer></div></body></html>
