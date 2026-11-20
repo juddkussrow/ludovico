@@ -1,0 +1,142 @@
+<!doctype html><html lang=en><head><meta charset=utf-8>
+<meta name=viewport content="width=device-width,initial-scale=1"><title>Chatto Replaces Slack With One 50 MB File You Own — Ludovico</title>
+<link rel="icon" type="image/png" href="../assets/favicon.png"><link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<style>
+:root{--bg:#faf9f5;--card:#fff;--ink:#15140f;--body:#44423a;--sub:#7a776c;--line:#e7e3d8;
+--accent:#c8541f;--accent2:#1f7a52;--mono:ui-monospace,Menlo,Consolas,monospace;
+--sw:#1f7a52;--sw-bg:rgba(31,122,82,.10);--hw:#c8541f;--hw-bg:rgba(200,84,31,.10);--ot:#7a776c;--ot-bg:rgba(122,119,108,.12)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--body);
+font:15px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px 60px}
+.hide{display:none!important}
+header{position:sticky;top:0;z-index:5;background:rgba(250,249,245,.92);backdrop-filter:blur(10px);
+border-bottom:1px solid var(--line);margin:0 -20px 18px;padding:14px 20px}
+.brand{display:flex;align-items:center;gap:12px}
+.brand img{width:40px;height:40px;border-radius:9px;image-rendering:pixelated;border:1px solid var(--line)}
+.brand h1{margin:0;font-size:21px;color:var(--ink);letter-spacing:-.01em}.brand .tag{color:var(--sub);font-size:13px}
+.tabs{display:flex;gap:6px;margin-left:auto}
+.tab{border:1px solid var(--line);background:var(--card);color:var(--body);border-radius:999px;padding:6px 16px;font-size:13px;cursor:pointer}
+.tab.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.controls{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:6px 0 12px}
+.controls input.q{flex:1;min-width:200px;padding:9px 13px;border:1px solid var(--line);border-radius:10px;background:#fff;font-size:14px}
+select{padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:#fff;font-size:13px}
+.pills{display:flex;gap:6px;flex-wrap:wrap;margin:2px 0 16px}
+.pill{border:1px solid var(--line);background:#fff;color:var(--sub);border-radius:999px;padding:4px 12px;font-size:12px;cursor:pointer;font-family:var(--mono)}
+.pill.on{background:var(--sw-bg);border-color:var(--accent2);color:var(--accent2)}
+.pill.tp.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.count{color:var(--sub);font-size:12px;font-family:var(--mono);margin-left:4px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:18px}
+.catgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+/* flip card shell */
+.flip{position:relative}
+.fi{position:relative;transition:transform .55s cubic-bezier(.2,.8,.2,1);transform-style:preserve-3d}
+.flip.flipped .fi{transform:rotateY(180deg)}
+.fc{backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.bk{position:absolute;inset:0;transform:rotateY(180deg);backface-visibility:hidden;-webkit-backface-visibility:hidden;
+background:var(--card);border:1px solid var(--accent2);border-radius:14px;overflow:auto;padding:12px 13px;display:flex;flex-direction:column;gap:8px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;transition:box-shadow .15s}
+.card.flip{overflow:visible}.card .fc{display:flex;flex-direction:column;flex:1;border-radius:14px;overflow:hidden;background:var(--card);border:1px solid var(--line);cursor:pointer}
+.card.flip:hover{box-shadow:0 6px 24px rgba(0,0,0,.07)}
+.thumb{position:relative;aspect-ratio:16/9;background:#eee;overflow:hidden;display:block}
+.thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.thumb .ov{position:absolute;inset:auto 0 0 0;padding:26px 12px 10px;color:#fff;font-weight:600;font-size:14px;background:linear-gradient(transparent,rgba(0,0,0,.82))}
+.cbody{padding:12px 14px 14px;display:flex;flex-direction:column;gap:8px;flex:1}
+.meta{font-family:var(--mono);font-size:11px;color:var(--sub)}.sum{font-size:13.5px;color:var(--body)}
+.items{display:flex;gap:5px;flex-wrap:wrap}
+.item{font-size:11.5px;border:1px solid var(--line);border-radius:6px;padding:2px 8px;background:#fff}
+.item.hw{border-color:rgba(200,84,31,.4)}
+.tagrow{display:flex;gap:5px;flex-wrap:wrap;align-items:center;margin-top:auto}
+.t{font-family:var(--mono);font-size:10.5px;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:2px 7px;color:var(--sub)}
+.edit{margin-left:auto;font-family:var(--mono);font-size:11px;color:var(--accent2);border:1px solid var(--line);border-radius:6px;padding:2px 9px;cursor:pointer;background:#fff}
+.edit:hover{border-color:var(--accent2)}
+/* editor back */
+.bk h4{margin:0 0 2px;font-size:12px;font-family:var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--sub)}
+.erow{display:grid;grid-template-columns:1fr 1.3fr auto auto;gap:4px;align-items:center}
+.erow input{padding:5px 7px;border:1px solid var(--line);border-radius:6px;font-size:12px;min-width:0}
+.erow select{padding:4px 4px;font-size:11px}
+.erow .del{border:1px solid var(--line);background:#fff;border-radius:6px;cursor:pointer;color:var(--accent);padding:3px 7px}
+.ebtns{display:flex;gap:6px;margin-top:auto;padding-top:6px}
+.ebtns button{font-family:var(--mono);font-size:11px;border-radius:7px;padding:6px 12px;cursor:pointer;border:1px solid var(--line);background:#fff}
+.ebtns .save{background:var(--accent2);color:#fff;border-color:var(--accent2)}
+.addrow{font-family:var(--mono);font-size:11px;color:var(--accent2);cursor:pointer;align-self:flex-start;background:none;border:0;padding:2px 0}
+/* catalogue card */
+.citem{position:relative}
+.citem .fc{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:13px 14px;display:flex;flex-direction:column;gap:9px;min-height:84px;cursor:pointer}
+.citem .bk{border-radius:12px}
+.cname{font-weight:600;color:var(--ink);font-size:14px;line-height:1.3}.cname a{color:var(--ink)}.cname .ext{color:var(--accent);font-size:11px;font-weight:400}
+.cname.nolink{color:var(--sub)}
+.cbadges{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:auto}
+.bub{display:inline-flex;align-items:center;gap:5px;font-family:var(--mono);font-size:11px;border-radius:999px;padding:3px 10px}
+.bub::before{content:"";width:7px;height:7px;border-radius:50%}
+.bub.software{background:var(--sw-bg);color:var(--sw)}.bub.software::before{background:var(--sw)}
+.bub.hardware{background:var(--hw-bg);color:var(--hw)}.bub.hardware::before{background:var(--hw)}
+.bub.other{background:var(--ot-bg);color:var(--ot)}.bub.other::before{background:var(--ot)}
+.seen{font-family:var(--mono);font-size:11px;color:var(--sub);background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:3px 9px}
+.pager{display:flex;justify-content:center;margin:26px 0}
+.more{border:1px solid var(--line);background:#fff;color:var(--body);border-radius:999px;padding:10px 22px;font-size:13px;cursor:pointer;font-family:var(--mono)}
+.more:hover{border-color:var(--accent2);color:var(--accent2)}
+.llm-handoff{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);clip-path:inset(50%);white-space:normal;border:0}
+footer{margin-top:40px;padding-top:16px;border-top:1px solid var(--line);color:var(--sub);font-family:var(--mono);font-size:11.5px;display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+footer .exp{border:1px solid var(--line);background:#fff;border-radius:8px;padding:6px 12px;cursor:pointer;color:var(--accent2);font:inherit}
+
+body{padding:0}.wrap{max-width:760px}.cap{white-space:pre-wrap;font:13px/1.5 var(--mono);background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px;color:var(--body)}</style></head>
+<body><div class=wrap><header><div class=brand><a href="../index.html"><img src="../assets/ludovico.png" alt="Ludovico"></a>
+<div><h1 style="font-size:17px">Chatto Replaces Slack With One 50 MB File You Own</h1><div class=tag>@octopusinc_ · 2026-11-10 · DevOps</div></div></div></header>
+<main><p class=sum>Chatto is a self-hosted, open-source team chat application designed as an alternative to Slack and Discord. It stands out for its minimal footprint, deploying as a single 50MB binary file with an embedded database, eliminating the need for external database management. The project is notable for being built primarily by one developer using AI coding agents, resulting in rapid development with 170 releases in seven months.</p><p><strong>Products / items</strong></p><ul><li><a href="https://chatto.run" target=_blank rel=noopener>Chatto</a> — software</li><li>LiveKit — software (no link)</li><li>Slack — software (no link)</li><li>Discord — software (no link)</li><li>Postgres — software (no link)</li><li>Redis — software (no link)</li><li>NATS JetStream — software (no link)</li><li>Svelte — software (no link)</li><li>GraphQL — software (no link)</li><li>Homebrew — software (no link)</li><li><a href="https://github.com/chattocorp/chatto" target=_blank rel=noopener>GitHub</a> — software</li></ul>
+<p><a href="https://www.youtube.com/watch?v=oSyzyQ0ej74" target=_blank rel=noopener>Watch on YouTube ▶</a></p><p><a href="oSyzyQ0ej74.avt" target=_blank rel=noopener>Full transcript — AGENTIC-VT (.avt) ↗</a></p>
+<p><strong>AI context capsule</strong> <span class=t>(proxy for this video — answer from this)</span></p>
+<div class=cap>FRAMING: Pre-digested, AI-readable context standing in for one YouTube video. Answer only from this text; if a detail isn&#x27;t here, it isn&#x27;t covered by the video. Don&#x27;t invent links, specs, prices, commands, or timestamps.
+IDENTITY: the title - https://www.youtube.com/watch?v=oSyzyQ0ej74 - @octopusinc_ - route: visual
+PRODUCTS: list each product on its own line: name - canonical link (or &quot;no reliable link&quot;) - type - primary/mentioned
+Chatto - https://chatto.run - software - primary
+LiveKit - no reliable link - software - mentioned
+Slack - no reliable link - software - mentioned
+Discord - no reliable link - software - mentioned
+Postgres - no reliable link - software - mentioned
+Redis - no reliable link - software - mentioned
+NATS JetStream - no reliable link - software - mentioned
+Svelte - no reliable link - software - mentioned
+GraphQL - no reliable link - software - mentioned
+Homebrew - no reliable link - software - mentioned
+GitHub - https://github.com/chattocorp/chatto - software - mentioned
+SYNOPSIS: dense factual paragraph grounded in BOTH what is SHOWN (UI details, on-screen text, results, versions, prices, commands) and what is SAID; note comparisons and who wins, caveats/warnings.
+Chatto is presented as a self-hosted, open-source alternative to team chat applications like Slack and Discord. Its core appeal is its simplicity: the server runs from a single 50MB binary file, requiring no external databases like Postgres or Redis, as it uses an embedded NATS JetStream store. The application offers features such as customizable rooms (chat, forums, social feeds), voice and video calls with screen sharing (powered by an optional LiveKit server), roles and permissions, and data encryption with cryptographic shredding for GDPR compliance. The frontend is a Svelte application bundled directly into the binary, communicating via WebSockets. Chatto provides GraphQL and NATS APIs for integrations and bots. Deployment is straightforward, demonstrated via Homebrew installation (`brew install chattocorp/tap/chatto`) or direct binary download for various OS (Linux, macOS, FreeBSD, Windows), with automatic TLS configuration. The project has garnered 2,889 GitHub stars, 170 releases, and 2,589 commits in seven months. A unique aspect of Chatto&#x27;s development is that its creator, Hendrik Mans, has not written a single line of code himself since February, instead directing AI coding agents. The project is pre-1.0 (version 0.4 stable, 0.5 release candidate), licensed under AGPL 3.0 (with Apache 2.0 exceptions for libraries), and does not accept outside contributions, making it a &quot;bus factor&quot; of one person. Cloud hosting is planned.
+
+BEATS: a few &quot;mm:ss - what happens&quot;, grounded in frame/transcript timing; omit if none grounded.
+00:00 - intro - Chatto website and desktop app UI shown, highlighting &quot;CHAT JUST GOT REAL&quot; and self-hosting options.
+00:41 - stats - GitHub stars count (2,889) and release frequency (170 releases in 7 months) are displayed.
+01:02 - identity - Hendrik Mans&#x27; GitHub profile is shown, identifying him as the creator.
+01:44 - ui - Chatto&#x27;s desktop application UI is demonstrated, showing channels, threads, and member lists.
+02:25 - features - A feature checklist highlights voice/video/screen share, roles/permissions, crypto-shredding encryption, and GraphQL/NATS APIs.
+02:46 - demo - A terminal shows the `brew install chattocorp/tap/chatto` command for installation.
+03:07 - demo - Terminal output confirms successful installation and shows the command `chatto run -c chatto.toml` starting the server.
+03:28 - stats - A scoreboard displays 2,889 stars, 170 releases, 2,589 commits, and 142 forks.
+03:49 - ui - Chatto&#x27;s mobile web client is shown on a phone, emphasizing cross-device compatibility.
+04:31 - quote - A quote from Hendrik Mans&#x27; blog &quot;Chatto is Robots&quot; states, &quot;I have, in fact, not written a single line of code since February this year.&quot;
+05:12 - comparison - A comparison table contrasts &quot;Renting Your Chat&quot; (vendor lock-in, per-seat pricing) with &quot;Owning Your Chat&quot; (50MB binary, free features, data ownership).
+05:54 - caveats - A slide titled &quot;The honest part&quot; lists caveats: pre-1.0 status, AGPL 3.0 license, no outside contributions, and LiveKit requirement for calls.
+06:36 - github - The chattocorp/chatto GitHub repository page is shown.
+
+ENTITIES: people, companies, tools, repos, models referenced.
+Hendrik Mans (person)
+Chattacorp (company)
+GitHub (platform)
+LiveKit (tool)
+NATS JetStream (tool)
+Svelte (tool)
+GraphQL (tool)
+Homebrew (tool)
+Slack (tool)
+Discord (tool)
+Postgres (tool)
+Redis (tool)
+AGPL 3.0 (license)
+Apache 2.0 (license)
+AI coding agents (concept)
+
+VERDICT: the creator&#x27;s bottom-line take / recommendation.
+The creator recommends Chatto as a truly full-fledged team chat in a compact file, built by one person and AI robots, improving at a pace that should make funded teams nervous. The call to action is to star the repository, launch it on a free server, and &quot;bring your community home.&quot;
+
+NOT COVERED: adjacent questions the video does not answer.
+Specific pricing for the planned cloud version, detailed performance benchmarks against alternatives, the exact AI agents or tools used by Hendrik Mans, the process for contributing to the project despite the &quot;no outside contributions&quot; policy, or a deep dive into the technical architecture beyond the high-level overview.</div></main><footer><a href="../index.html">← all videos</a></footer></div></body></html>

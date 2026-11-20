@@ -1,0 +1,165 @@
+<!doctype html><html lang=en><head><meta charset=utf-8>
+<meta name=viewport content="width=device-width,initial-scale=1"><title>The New Cinematic AI Film Workflow (What Actually Works) — Ludovico</title>
+<link rel="icon" type="image/png" href="../assets/favicon.png"><link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<style>
+:root{--bg:#faf9f5;--card:#fff;--ink:#15140f;--body:#44423a;--sub:#7a776c;--line:#e7e3d8;
+--accent:#c8541f;--accent2:#1f7a52;--mono:ui-monospace,Menlo,Consolas,monospace;
+--sw:#1f7a52;--sw-bg:rgba(31,122,82,.10);--hw:#c8541f;--hw-bg:rgba(200,84,31,.10);--ot:#7a776c;--ot-bg:rgba(122,119,108,.12)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--body);
+font:15px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px 60px}
+.hide{display:none!important}
+header{position:sticky;top:0;z-index:5;background:rgba(250,249,245,.92);backdrop-filter:blur(10px);
+border-bottom:1px solid var(--line);margin:0 -20px 18px;padding:14px 20px}
+.brand{display:flex;align-items:center;gap:12px}
+.brand img{width:40px;height:40px;border-radius:9px;image-rendering:pixelated;border:1px solid var(--line)}
+.brand h1{margin:0;font-size:21px;color:var(--ink);letter-spacing:-.01em}.brand .tag{color:var(--sub);font-size:13px}
+.tabs{display:flex;gap:6px;margin-left:auto}
+.tab{border:1px solid var(--line);background:var(--card);color:var(--body);border-radius:999px;padding:6px 16px;font-size:13px;cursor:pointer}
+.tab.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.controls{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:6px 0 12px}
+.controls input.q{flex:1;min-width:200px;padding:9px 13px;border:1px solid var(--line);border-radius:10px;background:#fff;font-size:14px}
+select{padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:#fff;font-size:13px}
+.pills{display:flex;gap:6px;flex-wrap:wrap;margin:2px 0 16px}
+.pill{border:1px solid var(--line);background:#fff;color:var(--sub);border-radius:999px;padding:4px 12px;font-size:12px;cursor:pointer;font-family:var(--mono)}
+.pill.on{background:var(--sw-bg);border-color:var(--accent2);color:var(--accent2)}
+.pill.tp.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.count{color:var(--sub);font-size:12px;font-family:var(--mono);margin-left:4px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:18px}
+.catgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+/* flip card shell */
+.flip{position:relative}
+.fi{position:relative;transition:transform .55s cubic-bezier(.2,.8,.2,1);transform-style:preserve-3d}
+.flip.flipped .fi{transform:rotateY(180deg)}
+.fc{backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.bk{position:absolute;inset:0;transform:rotateY(180deg);backface-visibility:hidden;-webkit-backface-visibility:hidden;
+background:var(--card);border:1px solid var(--accent2);border-radius:14px;overflow:auto;padding:12px 13px;display:flex;flex-direction:column;gap:8px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;transition:box-shadow .15s}
+.card.flip{overflow:visible}.card .fc{display:flex;flex-direction:column;flex:1;border-radius:14px;overflow:hidden;background:var(--card);border:1px solid var(--line);cursor:pointer}
+.card.flip:hover{box-shadow:0 6px 24px rgba(0,0,0,.07)}
+.thumb{position:relative;aspect-ratio:16/9;background:#eee;overflow:hidden;display:block}
+.thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.thumb .ov{position:absolute;inset:auto 0 0 0;padding:26px 12px 10px;color:#fff;font-weight:600;font-size:14px;background:linear-gradient(transparent,rgba(0,0,0,.82))}
+.cbody{padding:12px 14px 14px;display:flex;flex-direction:column;gap:8px;flex:1}
+.meta{font-family:var(--mono);font-size:11px;color:var(--sub)}.sum{font-size:13.5px;color:var(--body)}
+.items{display:flex;gap:5px;flex-wrap:wrap}
+.item{font-size:11.5px;border:1px solid var(--line);border-radius:6px;padding:2px 8px;background:#fff}
+.item.hw{border-color:rgba(200,84,31,.4)}
+.tagrow{display:flex;gap:5px;flex-wrap:wrap;align-items:center;margin-top:auto}
+.t{font-family:var(--mono);font-size:10.5px;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:2px 7px;color:var(--sub)}
+.edit{margin-left:auto;font-family:var(--mono);font-size:11px;color:var(--accent2);border:1px solid var(--line);border-radius:6px;padding:2px 9px;cursor:pointer;background:#fff}
+.edit:hover{border-color:var(--accent2)}
+/* editor back */
+.bk h4{margin:0 0 2px;font-size:12px;font-family:var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--sub)}
+.erow{display:grid;grid-template-columns:1fr 1.3fr auto auto;gap:4px;align-items:center}
+.erow input{padding:5px 7px;border:1px solid var(--line);border-radius:6px;font-size:12px;min-width:0}
+.erow select{padding:4px 4px;font-size:11px}
+.erow .del{border:1px solid var(--line);background:#fff;border-radius:6px;cursor:pointer;color:var(--accent);padding:3px 7px}
+.ebtns{display:flex;gap:6px;margin-top:auto;padding-top:6px}
+.ebtns button{font-family:var(--mono);font-size:11px;border-radius:7px;padding:6px 12px;cursor:pointer;border:1px solid var(--line);background:#fff}
+.ebtns .save{background:var(--accent2);color:#fff;border-color:var(--accent2)}
+.addrow{font-family:var(--mono);font-size:11px;color:var(--accent2);cursor:pointer;align-self:flex-start;background:none;border:0;padding:2px 0}
+/* catalogue card */
+.citem{position:relative}
+.citem .fc{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:13px 14px;display:flex;flex-direction:column;gap:9px;min-height:84px;cursor:pointer}
+.citem .bk{border-radius:12px}
+.cname{font-weight:600;color:var(--ink);font-size:14px;line-height:1.3}.cname a{color:var(--ink)}.cname .ext{color:var(--accent);font-size:11px;font-weight:400}
+.cname.nolink{color:var(--sub)}
+.cbadges{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:auto}
+.bub{display:inline-flex;align-items:center;gap:5px;font-family:var(--mono);font-size:11px;border-radius:999px;padding:3px 10px}
+.bub::before{content:"";width:7px;height:7px;border-radius:50%}
+.bub.software{background:var(--sw-bg);color:var(--sw)}.bub.software::before{background:var(--sw)}
+.bub.hardware{background:var(--hw-bg);color:var(--hw)}.bub.hardware::before{background:var(--hw)}
+.bub.other{background:var(--ot-bg);color:var(--ot)}.bub.other::before{background:var(--ot)}
+.seen{font-family:var(--mono);font-size:11px;color:var(--sub);background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:3px 9px}
+.pager{display:flex;justify-content:center;margin:26px 0}
+.more{border:1px solid var(--line);background:#fff;color:var(--body);border-radius:999px;padding:10px 22px;font-size:13px;cursor:pointer;font-family:var(--mono)}
+.more:hover{border-color:var(--accent2);color:var(--accent2)}
+.llm-handoff{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);clip-path:inset(50%);white-space:normal;border:0}
+footer{margin-top:40px;padding-top:16px;border-top:1px solid var(--line);color:var(--sub);font-family:var(--mono);font-size:11.5px;display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+footer .exp{border:1px solid var(--line);background:#fff;border-radius:8px;padding:6px 12px;cursor:pointer;color:var(--accent2);font:inherit}
+
+body{padding:0}.wrap{max-width:760px}.cap{white-space:pre-wrap;font:13px/1.5 var(--mono);background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px;color:var(--body)}</style></head>
+<body><div class=wrap><header><div class=brand><a href="../index.html"><img src="../assets/ludovico.png" alt="Ludovico"></a>
+<div><h1 style="font-size:17px">The New Cinematic AI Film Workflow (What Actually Works)</h1><div class=tag>@octopusinc_ · 2026-11-06 · Music Gen, Story, Video Gen</div></div></div></header>
+<main><p class=sum>The video details the AI filmmaking workflow for &quot;Planet Hell: Seedance 2.5,&quot; primarily using OpenArt for generation and production. It highlights the use of AI models like Gemini 4 Argon for story editing and color grading in DaVinci Resolve, and Claude Code/Codex for managing generation via MCP. The creator also discusses challenges, such as AI models resisting specific character designs and the need for traditional tools like After Effects for certain fixes.</p><p><strong>Products / items</strong></p><ul><li><a href="https://openart.ai" target=_blank rel=noopener>OpenArt</a> — software</li><li><a href="https://theoreticallymedia.com/newsletter/" target=_blank rel=noopener>Theoretically Studio widget</a> — software</li><li>Gemini 4 Argon — software (no link)</li><li>Claude Code — software (no link)</li><li>Codex — software (no link)</li><li>Nano Banana — software (no link)</li><li><a href="https://github.com/NomaDamas/CozyClay/releases" target=_blank rel=noopener>CozyClay</a> — software</li><li>three.js — software (no link)</li><li><a href="https://worldlabs.ai/blog/atlas" target=_blank rel=noopener>World Labs Atlas</a> — software</li><li>Genie 4 — software (no link)</li><li><a href="https://shotdeck.com" target=_blank rel=noopener>ShotDeck</a> — software</li><li><a href="https://www.blackmagicdesign.com/products/davinciresolve" target=_blank rel=noopener>DaVinci Resolve</a> — software</li><li>After Effects — software (no link)</li><li><a href="https://suno.com" target=_blank rel=noopener>Suno</a> — software</li><li><a href="https://treblo.com" target=_blank rel=noopener>Treblo</a> — software</li><li>Stable Diffusion 2.5 — software (no link)</li><li>When 3.0 — software (no link)</li><li>King 3.0 — software (no link)</li><li>FLUX 3 Image — software (no link)</li><li>FLUX 3 Video — software (no link)</li><li>Jecraft V1.1 — software (no link)</li><li>Gemini Omni 1.1 Flash — software (no link)</li><li>Von 3.0 — software (no link)</li><li>FinVerse V0 — software (no link)</li><li>GPT Image 2.5 — software (no link)</li><li>Claude Opus 5 — software (no link)</li><li>Premiere — software (no link)</li><li>YouTube — software (no link)</li></ul>
+<p><a href="https://www.youtube.com/watch?v=OWr3IU82bJ8" target=_blank rel=noopener>Watch on YouTube ▶</a></p><p><a href="OWr3IU82bJ8.avt" target=_blank rel=noopener>Full transcript — AGENTIC-VT (.avt) ↗</a></p>
+<p><strong>AI context capsule</strong> <span class=t>(proxy for this video — answer from this)</span></p>
+<div class=cap>FRAMING: Pre-digested, AI-readable context standing in for one YouTube video. Answer only from this text; if a detail isn&#x27;t here, it isn&#x27;t covered by the video. Don&#x27;t invent links, specs, prices, commands, or timestamps.
+IDENTITY: The New Cinematic AI Film Workflow (What Actually Works) - https://www.youtube.com/watch?v=OWr3IU82bJ8 - @octopusinc_ - route: visual
+PRODUCTS:
+OpenArt - https://openart.ai - software - primary
+Theoretically Studio widget - https://theoreticallymedia.com/newsletter/ - software - primary
+Gemini 4 Argon - no reliable link - software - primary
+Claude Code - no reliable link - software - primary
+Codex - no reliable link - software - primary
+Nano Banana - no reliable link - software - mentioned
+CozyClay - https://github.com/NomaDamas/CozyClay/releases - software - mentioned
+three.js - no reliable link - software - mentioned
+World Labs Atlas - https://worldlabs.ai/blog/atlas - software - mentioned
+Genie 4 - no reliable link - software - mentioned
+ShotDeck - https://shotdeck.com - software - mentioned
+DaVinci Resolve - https://www.blackmagicdesign.com/products/davinciresolve - software - primary
+After Effects - no reliable link - software - primary
+Suno - https://suno.com - software - mentioned
+Treblo - https://treblo.com - software - mentioned
+SYNOPSIS: The video details the AI filmmaking workflow for &quot;Planet Hell: Seedance 2.5,&quot; an ongoing series. The production heavily relies on the &quot;Theoretically Studio widget&quot; as a second brain and asset tracker, with generation and production primarily handled by OpenArt. Gemini 4 Argon served as a series editor, organizing two years of accumulated notes and ideas into a logical structure, leveraging its strong writing and storytelling instincts. For asset and location generation, the creator aimed to shift from a Giger-esque biomechanical style to a more organic aesthetic. A significant challenge was the AI model Seedance 2.5 resisting the main character, Tom, which was unexpectedly resolved by running the original character image through Nano Banana. Another change involved recasting the character Sunny, with &quot;Flamethrower Girl&quot; stepping into the role, which was facilitated by OpenArt&#x27;s wardrobe change features. The creator experimented with 3D previs using CozyClay and three.js, guided by Claude and Codex, but found it consumed more time than it saved, leading to a return to more traditional methods. Future tools considered for backplates and locations include World Labs Atlas and Genie 4. ShotDeck was used to create a lookbook of movie stills and reference information, integrated into the studio&#x27;s &quot;brain.&quot; Generation on OpenArt often utilized MCP (Model Context Protocol) with Claude Code and GPT Codex to manage the process, acting as a second brain that understood the script and references. However, for minor frame changes, direct platform interaction or manual fixes were sometimes easier and more token-efficient, such as changing a pen color. OpenArt also offers a &quot;director mode&quot; for a streamlined workflow and an &quot;arena&quot; to compare AI models, noting Stable Diffusion 2.5&#x27;s dominance for images and When 3.0&#x27;s utility for video editing. OpenArt outputs 10-bit format, beneficial for color correction. The production involved approximately 79 clips, with 59 ultimately used, often requiring trimming. For specific visual fixes, like removing a rifle or an oversized bullet, After Effects was employed, with Claude assisting in rotoscoping, demonstrating that &quot;old methods still work.&quot; Post-production involved exporting an XML from Premiere to DaVinci Resolve, where Gemini 4 Argon handled color correction and audio mixing (equalization, compression, volume leveling). Music for the film was generated using Suno and Treblo (formerly Sonauto).
+
+BEATS:
+00:53 | ui | A workflow diagram for &quot;STUDIO 4.0 PLANET HELL FILM WORKFLOW&quot; is shown, detailing steps from &quot;CREATE FILM&quot; to &quot;HANDOFF.&quot;
+01:47 | scene | A behind-the-scenes shot of actors and crew on a set, with a large backdrop of a futuristic landscape.
+02:41 | ui | A &quot;PLANET HELL - MASTER STORY BIBLE&quot; document is displayed, outlining cast, &quot;The Camp Engine,&quot; &quot;The World &amp; Creative DNA,&quot; and an &quot;EPISODE SPINE.&quot;
+03:34 | scene | A close-up shot of the character Tom, looking upwards.
+04:28 | ui | An OpenArt UI for character creation, showing an image of &quot;Sunny&quot; in an orange jumpsuit and fields for &quot;Name,&quot; &quot;Voice,&quot; and &quot;Background Story.&quot;
+05:22 | ui | A 3D previs animation of a large, dark, angular structure with small human figures in a desert-like environment.
+07:09 | ui | A grid of &quot;Cinema references&quot; from ShotDeck, showing various movie stills with metadata like category, size, and options to select/hold/reject.
+08:03 | ui | A chat interface with multiple &quot;Generating...&quot; boxes, indicating AI model processing, with &quot;Opus 4.6 High&quot; visible at the bottom.
+09:50 | ui | OpenArt website showcasing &quot;Create Both Images and Videos&quot; and &quot;THE LATEST AI MODELS, ALL IN ONE PLACE,&quot; listing models like King 3.0, FLUX 3, Jecraft V1.1, Seedance 2.5, Gemini Omni 1.1 Flash, and Nano Banana 2 Lite.
+10:44 | scene | A character in an orange jumpsuit, Tom, sitting on a crate, looking up.
+11:38 | scene | Two characters in orange jumpsuits, Tom and a rookie, standing in a desolate, rocky landscape with large bone-like structures.
+13:25 | ui | DaVinci Resolve interface showing color grading adjustments, with &quot;BEFORE / AFTER&quot; comparisons of film scenes and detailed color wheels and scopes.
+14:19 | ui | A YouTube settings menu overlay, highlighting &quot;Stable Volume&quot; and &quot;Voice boost&quot; toggles.
+15:12 | ui | The Treblo (formerly Sonauto) music generation interface, with &quot;Start Your Masterpiece&quot; input field and &quot;Staff Picks&quot; of generated songs.
+16:06 | scene | A group of people, including the creator, cheering and holding red cups in a celebratory selfie shot.
+
+ENTITIES:
+Planet Hell (film)
+OpenArt (platform, sponsor)
+Theoretically Studio widget (tool)
+Claude Code (AI model)
+Codex (AI model)
+Gemini 4 Argon (AI model)
+DaVinci Resolve (software)
+After Effects (software)
+Nano Banana (AI model)
+CozyClay (software)
+three.js (software)
+World Labs Atlas (software)
+Genie 4 (software)
+ShotDeck (website)
+Suno (software)
+Treblo (formerly Sonauto) (software)
+Stable Diffusion 2.5 (AI model)
+When 3.0 (AI model)
+King 3.0 (AI model)
+FLUX 3 (AI model)
+Jecraft V1.1 (AI model)
+Gemini Omni 1.1 Flash (AI model)
+VON 3.0 (AI model)
+FinVerse V0 (AI model)
+GPT Image 2.5 (AI model)
+Claude Opus 5 (AI model)
+Premiere (software)
+YouTube (platform)
+Tim (creator)
+Tom (character)
+Sunny (character)
+Flamethrower Girl (character)
+Eric Stolz (actor reference)
+Harry Lime (character reference)
+Not Queen (music artist)
+
+VERDICT: The creator emphasizes that while AI tools significantly streamline filmmaking, they are not perfect. He recommends using AI for initial generation and editing, but not for critical &quot;HR decisions&quot; or complex narrative choices. For minor frame adjustments or rotoscoping, traditional tools like After Effects or DaVinci Fusion, guided by AI, are more efficient than regenerating. The overall takeaway is that creating a film is now easier than ever, even if it&#x27;s not perfect, and creators shouldn&#x27;t wait for perfection.
+
+NOT COVERED: Specific pricing for any of the mentioned tools or models, detailed technical specifications of the AI models, exact commands or prompts used for generation, the specific version of After Effects or Premiere used, or the cost of the OpenArt sponsorship.</div></main><footer><a href="../index.html">← all videos</a></footer></div></body></html>

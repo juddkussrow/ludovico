@@ -1,0 +1,144 @@
+<!doctype html><html lang=en><head><meta charset=utf-8>
+<meta name=viewport content="width=device-width,initial-scale=1"><title>It’s Over for Paid AI Mocap Subscriptions — Ludovico</title>
+<link rel="icon" type="image/png" href="../assets/favicon.png"><link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<style>
+:root{--bg:#faf9f5;--card:#fff;--ink:#15140f;--body:#44423a;--sub:#7a776c;--line:#e7e3d8;
+--accent:#c8541f;--accent2:#1f7a52;--mono:ui-monospace,Menlo,Consolas,monospace;
+--sw:#1f7a52;--sw-bg:rgba(31,122,82,.10);--hw:#c8541f;--hw-bg:rgba(200,84,31,.10);--ot:#7a776c;--ot-bg:rgba(122,119,108,.12)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--body);
+font:15px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px 60px}
+.hide{display:none!important}
+header{position:sticky;top:0;z-index:5;background:rgba(250,249,245,.92);backdrop-filter:blur(10px);
+border-bottom:1px solid var(--line);margin:0 -20px 18px;padding:14px 20px}
+.brand{display:flex;align-items:center;gap:12px}
+.brand img{width:40px;height:40px;border-radius:9px;image-rendering:pixelated;border:1px solid var(--line)}
+.brand h1{margin:0;font-size:21px;color:var(--ink);letter-spacing:-.01em}.brand .tag{color:var(--sub);font-size:13px}
+.tabs{display:flex;gap:6px;margin-left:auto}
+.tab{border:1px solid var(--line);background:var(--card);color:var(--body);border-radius:999px;padding:6px 16px;font-size:13px;cursor:pointer}
+.tab.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.controls{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:6px 0 12px}
+.controls input.q{flex:1;min-width:200px;padding:9px 13px;border:1px solid var(--line);border-radius:10px;background:#fff;font-size:14px}
+select{padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:#fff;font-size:13px}
+.pills{display:flex;gap:6px;flex-wrap:wrap;margin:2px 0 16px}
+.pill{border:1px solid var(--line);background:#fff;color:var(--sub);border-radius:999px;padding:4px 12px;font-size:12px;cursor:pointer;font-family:var(--mono)}
+.pill.on{background:var(--sw-bg);border-color:var(--accent2);color:var(--accent2)}
+.pill.tp.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.count{color:var(--sub);font-size:12px;font-family:var(--mono);margin-left:4px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:18px}
+.catgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+/* flip card shell */
+.flip{position:relative}
+.fi{position:relative;transition:transform .55s cubic-bezier(.2,.8,.2,1);transform-style:preserve-3d}
+.flip.flipped .fi{transform:rotateY(180deg)}
+.fc{backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.bk{position:absolute;inset:0;transform:rotateY(180deg);backface-visibility:hidden;-webkit-backface-visibility:hidden;
+background:var(--card);border:1px solid var(--accent2);border-radius:14px;overflow:auto;padding:12px 13px;display:flex;flex-direction:column;gap:8px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;transition:box-shadow .15s}
+.card.flip{overflow:visible}.card .fc{display:flex;flex-direction:column;flex:1;border-radius:14px;overflow:hidden;background:var(--card);border:1px solid var(--line);cursor:pointer}
+.card.flip:hover{box-shadow:0 6px 24px rgba(0,0,0,.07)}
+.thumb{position:relative;aspect-ratio:16/9;background:#eee;overflow:hidden;display:block}
+.thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.thumb .ov{position:absolute;inset:auto 0 0 0;padding:26px 12px 10px;color:#fff;font-weight:600;font-size:14px;background:linear-gradient(transparent,rgba(0,0,0,.82))}
+.cbody{padding:12px 14px 14px;display:flex;flex-direction:column;gap:8px;flex:1}
+.meta{font-family:var(--mono);font-size:11px;color:var(--sub)}.sum{font-size:13.5px;color:var(--body)}
+.items{display:flex;gap:5px;flex-wrap:wrap}
+.item{font-size:11.5px;border:1px solid var(--line);border-radius:6px;padding:2px 8px;background:#fff}
+.item.hw{border-color:rgba(200,84,31,.4)}
+.tagrow{display:flex;gap:5px;flex-wrap:wrap;align-items:center;margin-top:auto}
+.t{font-family:var(--mono);font-size:10.5px;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:2px 7px;color:var(--sub)}
+.edit{margin-left:auto;font-family:var(--mono);font-size:11px;color:var(--accent2);border:1px solid var(--line);border-radius:6px;padding:2px 9px;cursor:pointer;background:#fff}
+.edit:hover{border-color:var(--accent2)}
+/* editor back */
+.bk h4{margin:0 0 2px;font-size:12px;font-family:var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--sub)}
+.erow{display:grid;grid-template-columns:1fr 1.3fr auto auto;gap:4px;align-items:center}
+.erow input{padding:5px 7px;border:1px solid var(--line);border-radius:6px;font-size:12px;min-width:0}
+.erow select{padding:4px 4px;font-size:11px}
+.erow .del{border:1px solid var(--line);background:#fff;border-radius:6px;cursor:pointer;color:var(--accent);padding:3px 7px}
+.ebtns{display:flex;gap:6px;margin-top:auto;padding-top:6px}
+.ebtns button{font-family:var(--mono);font-size:11px;border-radius:7px;padding:6px 12px;cursor:pointer;border:1px solid var(--line);background:#fff}
+.ebtns .save{background:var(--accent2);color:#fff;border-color:var(--accent2)}
+.addrow{font-family:var(--mono);font-size:11px;color:var(--accent2);cursor:pointer;align-self:flex-start;background:none;border:0;padding:2px 0}
+/* catalogue card */
+.citem{position:relative}
+.citem .fc{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:13px 14px;display:flex;flex-direction:column;gap:9px;min-height:84px;cursor:pointer}
+.citem .bk{border-radius:12px}
+.cname{font-weight:600;color:var(--ink);font-size:14px;line-height:1.3}.cname a{color:var(--ink)}.cname .ext{color:var(--accent);font-size:11px;font-weight:400}
+.cname.nolink{color:var(--sub)}
+.cbadges{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:auto}
+.bub{display:inline-flex;align-items:center;gap:5px;font-family:var(--mono);font-size:11px;border-radius:999px;padding:3px 10px}
+.bub::before{content:"";width:7px;height:7px;border-radius:50%}
+.bub.software{background:var(--sw-bg);color:var(--sw)}.bub.software::before{background:var(--sw)}
+.bub.hardware{background:var(--hw-bg);color:var(--hw)}.bub.hardware::before{background:var(--hw)}
+.bub.other{background:var(--ot-bg);color:var(--ot)}.bub.other::before{background:var(--ot)}
+.seen{font-family:var(--mono);font-size:11px;color:var(--sub);background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:3px 9px}
+.pager{display:flex;justify-content:center;margin:26px 0}
+.more{border:1px solid var(--line);background:#fff;color:var(--body);border-radius:999px;padding:10px 22px;font-size:13px;cursor:pointer;font-family:var(--mono)}
+.more:hover{border-color:var(--accent2);color:var(--accent2)}
+.llm-handoff{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);clip-path:inset(50%);white-space:normal;border:0}
+footer{margin-top:40px;padding-top:16px;border-top:1px solid var(--line);color:var(--sub);font-family:var(--mono);font-size:11.5px;display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+footer .exp{border:1px solid var(--line);background:#fff;border-radius:8px;padding:6px 12px;cursor:pointer;color:var(--accent2);font:inherit}
+
+body{padding:0}.wrap{max-width:760px}.cap{white-space:pre-wrap;font:13px/1.5 var(--mono);background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px;color:var(--body)}</style></head>
+<body><div class=wrap><header><div class=brand><a href="../index.html"><img src="../assets/ludovico.png" alt="Ludovico"></a>
+<div><h1 style="font-size:17px">It’s Over for Paid AI Mocap Subscriptions</h1><div class=tag>@octopusinc_ · 2026-11-18 · Hardware, Video Gen</div></div></div></header>
+<main><p class=sum>The video introduces RGB MoCap by toyxyz, a free, local AI tool that converts standard video into 3D motion capture data. It highlights the tool&#x27;s ability to produce high-quality results, including complex movements like backflips, without requiring specialized hardware or subscriptions. The creator demonstrates its installation, various modes (ExMR, FlowHMR, MAMMA), and the process of exporting and retargeting motion data to a Mixamo character for use in applications like iClone and Unreal Engine.</p><p><strong>Products / items</strong></p><ul><li><a href="https://github.com/toyxyz/toyxyz_RGBMocap" target=_blank rel=noopener>RGB MoCap</a> — software</li><li>Rokoko Smartsuit — hardware (no link)</li><li>ChatGPT — software (no link)</li><li>Claude — software (no link)</li><li>Hugging Face — software (no link)</li><li><a href="https://www.mixamo.com/" target=_blank rel=noopener>Mixamo</a> — software</li><li>iClone — software (no link)</li><li>Unreal Engine 5 — software (no link)</li><li>Git for Windows — software (no link)</li><li>Google Pixel — hardware (no link)</li></ul>
+<p><a href="https://www.youtube.com/watch?v=Ca8jQZYUi7s" target=_blank rel=noopener>Watch on YouTube ▶</a></p><p><a href="Ca8jQZYUi7s.avt" target=_blank rel=noopener>Full transcript — AGENTIC-VT (.avt) ↗</a></p>
+<p><strong>AI context capsule</strong> <span class=t>(proxy for this video — answer from this)</span></p>
+<div class=cap>FRAMING: Pre-digested, AI-readable context standing in for one YouTube video. Answer only from this text; if a detail isn&#x27;t here, it isn&#x27;t covered by the video. Don&#x27;t invent links, specs, prices, commands, or timestamps.
+IDENTITY: It’s Over for Paid AI Mocap Subscriptions - https://www.youtube.com/watch?v=Ca8jQZYUi7s - @octopusinc_ - route: visual
+PRODUCTS:
+RGB MoCap - https://github.com/toyxyz/toyxyz_RGBMocap - software - primary
+Rokoko Smartsuit - no reliable link - hardware - mentioned
+ChatGPT - no reliable link - software - mentioned
+Claude - no reliable link - software - mentioned
+Hugging Face - no reliable link - software - mentioned
+Mixamo - https://www.mixamo.com/ - software - mentioned
+iClone - no reliable link - software - mentioned
+Unreal Engine 5 - no reliable link - software - mentioned
+Git for Windows - no reliable link - software - mentioned
+Google Pixel - no reliable link - hardware - mentioned
+SYNOPSIS: The video showcases RGB MoCap by toyxyz, a free, open-source, local AI motion capture tool that converts standard video into 3D animation. The creator expresses strong enthusiasm, stating it&#x27;s the best AI video mocap technology they&#x27;ve seen, even considering selling their Rokoko Smartsuit. The installation process is detailed, involving Git for Windows, cloning the repository, and running `install.cmd` and `RGBMocap.cmd`. An easier alternative is presented: using ChatGPT or Claude to handle the installation. AI models are managed and downloaded via the Model Manager, with some requiring manual download from Hugging Face and access requests for multi-camera models.
+
+The tutorial covers several modes: ExMR, a fast all-rounder for static and moving cameras, is demonstrated with a video shot on a Google Pixel. Key settings like &quot;static camera,&quot; &quot;motion smoothing,&quot; &quot;flat ground,&quot; and &quot;foot locks&quot; are highlighted to prevent foot slipping. A 21-second clip took about 3 minutes to render on an RTX 3090. FlowHMR is presented as the highest quality model, taking longer but offering better results, including finger tracking and multi-person capture (though it can struggle with overlapping subjects). A &quot;mind-blowing&quot; backflip capture is shown as evidence of its capability. MAMMA (Multi-Angle Camera Model) is also discussed, where the creator attempted a three-camera setup, noting high GPU usage (almost 10 GB VRAM) but poor results, suggesting issues with the source material or space.
+
+Export options include FBX, BVH, or Blender project formats. A crucial step for workflows involving iClone or Unreal Engine is retargeting to a Mixamo skeleton, as RGB MoCap typically only exports animation keyframes, not a mesh. The process involves downloading a Mixamo Y-bot in T-Pose (FBX binary with skin), importing it into RGB MoCap, and then exporting the character with the mesh. The creator concludes by highly recommending RGB MoCap over paid alternatives, despite its large disk space requirement, calling it &quot;the future of motion capture from video.&quot;
+
+BEATS:
+00:00 | intro | Two dancers are shown in the RGB MoCap UI, with 3D skeletons tracking their movements.
+00:23 | ui | A person walking by a lake is tracked with a 3D skeleton in the RGB MoCap interface.
+00:46 | install | GitHub page for toyxyz_RGBMocap is displayed, showing installation instructions.
+01:09 | install | A command prompt window shows Python and other dependencies being downloaded.
+01:33 | ui | The RGB MoCap Model Manager window is open, showing various AI models and their statuses.
+01:56 | ui | Hugging Face website is shown, specifically a model page for VGIT-Omega.
+02:19 | ui | The RGB MoCap interface is empty, ready for a video to be dragged in.
+02:43 | ui | RGB MoCap settings panel is visible, highlighting &quot;Flat Ground&quot; and &quot;Foot&quot; lock options.
+03:06 | result | A person performing movements is shown in the RGB MoCap UI, with orange and green circles indicating foot locks.
+03:29 | result | A person walking by a lake is tracked, demonstrating stability with internet videos.
+03:53 | ui | A person is tracked in the RGB MoCap UI using the FlowHMR model, showing detailed body tracking.
+04:16 | result | Two dancers are tracked simultaneously in RGB MoCap, demonstrating multi-person capture.
+04:39 | ui | The RGB MoCap interface shows a multi-camera setup with three camera views and a 3D skeleton.
+05:02 | result | A person is tracked with a 3D skeleton in RGB MoCap using the MAMMA multi-camera model.
+05:26 | ui | A person is tracked in RGB MoCap, demonstrating the export preparation for animation.
+05:49 | ui | The Mixamo website is displayed, showing various 3D characters for download.
+06:12 | result | The Mixamo Y-bot character is shown alongside the tracked person in RGB MoCap, demonstrating retargeting.
+06:36 | result | A Mixamo character with retargeted animation is displayed in Unreal Engine.
+06:59 | result | A person boxing is tracked in RGB MoCap, showcasing the quality of the motion capture.
+07:22 | outro | The &quot;tiedtke.&quot; logo is displayed on a black background.
+
+ENTITIES:
+toyxyz (developer of RGB MoCap)
+ChatGPT (AI assistant)
+Claude (AI assistant)
+Hugging Face (platform for AI models)
+Mixamo (platform for 3D characters and animations)
+iClone (animation software)
+Unreal Engine (game engine)
+Git for Windows (version control system)
+Google Pixel (smartphone)
+Michael (creator of the video)
+
+VERDICT: The creator highly recommends RGB MoCap by toyxyz as a free, local, and high-quality alternative to paid AI motion capture subscriptions, despite its large disk space requirement. They believe it represents the future of motion capture from video.
+
+NOT COVERED: Specific GPU requirements beyond &quot;your own GPU&quot; and &quot;RTX 3090,&quot; detailed pricing or subscription models for the paid alternatives mentioned, exact file sizes for models, or advanced troubleshooting for issues like the MAMMA multi-camera mode.</div></main><footer><a href="../index.html">← all videos</a></footer></div></body></html>
