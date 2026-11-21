@@ -1,0 +1,119 @@
+<!doctype html><html lang=en><head><meta charset=utf-8>
+<meta name=viewport content="width=device-width,initial-scale=1"><title>This Free Cloner Rebuilds Any Site With Your Claude Code — Ludovico</title>
+<link rel="icon" type="image/png" href="../assets/favicon.png"><link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<style>
+:root{--bg:#faf9f5;--card:#fff;--ink:#15140f;--body:#44423a;--sub:#7a776c;--line:#e7e3d8;
+--accent:#c8541f;--accent2:#1f7a52;--mono:ui-monospace,Menlo,Consolas,monospace;
+--sw:#1f7a52;--sw-bg:rgba(31,122,82,.10);--hw:#c8541f;--hw-bg:rgba(200,84,31,.10);--ot:#7a776c;--ot-bg:rgba(122,119,108,.12)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--body);
+font:15px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px 60px}
+.hide{display:none!important}
+header{position:sticky;top:0;z-index:5;background:rgba(250,249,245,.92);backdrop-filter:blur(10px);
+border-bottom:1px solid var(--line);margin:0 -20px 18px;padding:14px 20px}
+.brand{display:flex;align-items:center;gap:12px}
+.brand img{width:40px;height:40px;border-radius:9px;image-rendering:pixelated;border:1px solid var(--line)}
+.brand h1{margin:0;font-size:21px;color:var(--ink);letter-spacing:-.01em}.brand .tag{color:var(--sub);font-size:13px}
+.tabs{display:flex;gap:6px;margin-left:auto}
+.tab{border:1px solid var(--line);background:var(--card);color:var(--body);border-radius:999px;padding:6px 16px;font-size:13px;cursor:pointer}
+.tab.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.controls{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:6px 0 12px}
+.controls input.q{flex:1;min-width:200px;padding:9px 13px;border:1px solid var(--line);border-radius:10px;background:#fff;font-size:14px}
+select{padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:#fff;font-size:13px}
+.pills{display:flex;gap:6px;flex-wrap:wrap;margin:2px 0 16px}
+.pill{border:1px solid var(--line);background:#fff;color:var(--sub);border-radius:999px;padding:4px 12px;font-size:12px;cursor:pointer;font-family:var(--mono)}
+.pill.on{background:var(--sw-bg);border-color:var(--accent2);color:var(--accent2)}
+.pill.tp.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.count{color:var(--sub);font-size:12px;font-family:var(--mono);margin-left:4px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:18px}
+.catgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+/* flip card shell */
+.flip{position:relative}
+.fi{position:relative;transition:transform .55s cubic-bezier(.2,.8,.2,1);transform-style:preserve-3d}
+.flip.flipped .fi{transform:rotateY(180deg)}
+.fc{backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.bk{position:absolute;inset:0;transform:rotateY(180deg);backface-visibility:hidden;-webkit-backface-visibility:hidden;
+background:var(--card);border:1px solid var(--accent2);border-radius:14px;overflow:auto;padding:12px 13px;display:flex;flex-direction:column;gap:8px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;transition:box-shadow .15s}
+.card.flip{overflow:visible}.card .fc{display:flex;flex-direction:column;flex:1;border-radius:14px;overflow:hidden;background:var(--card);border:1px solid var(--line);cursor:pointer}
+.card.flip:hover{box-shadow:0 6px 24px rgba(0,0,0,.07)}
+.thumb{position:relative;aspect-ratio:16/9;background:#eee;overflow:hidden;display:block}
+.thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.thumb .ov{position:absolute;inset:auto 0 0 0;padding:26px 12px 10px;color:#fff;font-weight:600;font-size:14px;background:linear-gradient(transparent,rgba(0,0,0,.82))}
+.cbody{padding:12px 14px 14px;display:flex;flex-direction:column;gap:8px;flex:1}
+.meta{font-family:var(--mono);font-size:11px;color:var(--sub)}.sum{font-size:13.5px;color:var(--body)}
+.items{display:flex;gap:5px;flex-wrap:wrap}
+.item{font-size:11.5px;border:1px solid var(--line);border-radius:6px;padding:2px 8px;background:#fff}
+.item.hw{border-color:rgba(200,84,31,.4)}
+.tagrow{display:flex;gap:5px;flex-wrap:wrap;align-items:center;margin-top:auto}
+.t{font-family:var(--mono);font-size:10.5px;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:2px 7px;color:var(--sub)}
+.edit{margin-left:auto;font-family:var(--mono);font-size:11px;color:var(--accent2);border:1px solid var(--line);border-radius:6px;padding:2px 9px;cursor:pointer;background:#fff}
+.edit:hover{border-color:var(--accent2)}
+/* editor back */
+.bk h4{margin:0 0 2px;font-size:12px;font-family:var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--sub)}
+.erow{display:grid;grid-template-columns:1fr 1.3fr auto auto;gap:4px;align-items:center}
+.erow input{padding:5px 7px;border:1px solid var(--line);border-radius:6px;font-size:12px;min-width:0}
+.erow select{padding:4px 4px;font-size:11px}
+.erow .del{border:1px solid var(--line);background:#fff;border-radius:6px;cursor:pointer;color:var(--accent);padding:3px 7px}
+.ebtns{display:flex;gap:6px;margin-top:auto;padding-top:6px}
+.ebtns button{font-family:var(--mono);font-size:11px;border-radius:7px;padding:6px 12px;cursor:pointer;border:1px solid var(--line);background:#fff}
+.ebtns .save{background:var(--accent2);color:#fff;border-color:var(--accent2)}
+.addrow{font-family:var(--mono);font-size:11px;color:var(--accent2);cursor:pointer;align-self:flex-start;background:none;border:0;padding:2px 0}
+/* catalogue card */
+.citem{position:relative}
+.citem .fc{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:13px 14px;display:flex;flex-direction:column;gap:9px;min-height:84px;cursor:pointer}
+.citem .bk{border-radius:12px}
+.cname{font-weight:600;color:var(--ink);font-size:14px;line-height:1.3}.cname a{color:var(--ink)}.cname .ext{color:var(--accent);font-size:11px;font-weight:400}
+.cname.nolink{color:var(--sub)}
+.cbadges{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:auto}
+.bub{display:inline-flex;align-items:center;gap:5px;font-family:var(--mono);font-size:11px;border-radius:999px;padding:3px 10px}
+.bub::before{content:"";width:7px;height:7px;border-radius:50%}
+.bub.software{background:var(--sw-bg);color:var(--sw)}.bub.software::before{background:var(--sw)}
+.bub.hardware{background:var(--hw-bg);color:var(--hw)}.bub.hardware::before{background:var(--hw)}
+.bub.other{background:var(--ot-bg);color:var(--ot)}.bub.other::before{background:var(--ot)}
+.seen{font-family:var(--mono);font-size:11px;color:var(--sub);background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:3px 9px}
+.pager{display:flex;justify-content:center;margin:26px 0}
+.more{border:1px solid var(--line);background:#fff;color:var(--body);border-radius:999px;padding:10px 22px;font-size:13px;cursor:pointer;font-family:var(--mono)}
+.more:hover{border-color:var(--accent2);color:var(--accent2)}
+.llm-handoff{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);clip-path:inset(50%);white-space:normal;border:0}
+footer{margin-top:40px;padding-top:16px;border-top:1px solid var(--line);color:var(--sub);font-family:var(--mono);font-size:11.5px;display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+footer .exp{border:1px solid var(--line);background:#fff;border-radius:8px;padding:6px 12px;cursor:pointer;color:var(--accent2);font:inherit}
+
+body{padding:0}.wrap{max-width:760px}.cap{white-space:pre-wrap;font:13px/1.5 var(--mono);background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px;color:var(--body)}</style></head>
+<body><div class=wrap><header><div class=brand><a href="../index.html"><img src="../assets/ludovico.png" alt="Ludovico"></a>
+<div><h1 style="font-size:17px">This Free Cloner Rebuilds Any Site With Your Claude Code</h1><div class=tag>@octopusinc_ · 2026-11-06 · DevOps</div></div></div></header>
+<main><p class=sum>The video analyzes Craft Anything, a free tool that uses your Claude Code to rebuild websites. It studies a target site&#x27;s visual appearance across different screen widths, then iteratively generates and refines a copy, scoring its likeness based on layout and visual details. The tool aims to provide a fast head start on a page&#x27;s look, but does not replicate functionality like buttons or forms.</p><p><strong>Products / items</strong></p><ul><li><a href="https://getartcraft.com/apps/craft-anything" target=_blank rel=noopener>Craft Anything</a> — software</li><li><a href="https://code.claude.com/docs/en/legal-and-compliance" target=_blank rel=noopener>Claude Code</a> — software</li><li>ArtCraft — other (no link)</li><li>Adobe — software (no link)</li><li>Gemini CLI — software (no link)</li><li>CapCut — software (no link)</li><li>Opus — software (no link)</li><li>Anthropic — other (no link)</li></ul>
+<p><a href="https://www.youtube.com/watch?v=3z7wa9m6_Rs" target=_blank rel=noopener>Watch on YouTube ▶</a></p><p><a href="3z7wa9m6_Rs.avt" target=_blank rel=noopener>Full transcript — AGENTIC-VT (.avt) ↗</a></p>
+<p><strong>AI context capsule</strong> <span class=t>(proxy for this video — answer from this)</span></p>
+<div class=cap>FRAMING: Pre-digested, AI-readable context standing in for one YouTube video. Answer only from this text; if a detail isn&#x27;t here, it isn&#x27;t covered by the video. Don&#x27;t invent links, specs, prices, commands, or timestamps.
+IDENTITY: The 96% claim - https://www.youtube.com/watch?v=3z7wa9m6_Rs - @octopusinc_ - route: visual
+PRODUCTS:
+Craft Anything - https://getartcraft.com/apps/craft-anything - software - primary
+Claude Code - https://code.claude.com/docs/en/legal-and-compliance - software - primary
+SYNOPSIS:
+Craft Anything is a free tool from the ArtCraft team that leverages a user&#x27;s Claude Code to clone websites. It operates by first &quot;studying&quot; a target website, capturing screenshots, visible text, and layout measurements at 1440, 768, and 390 pixels. This information is then used by the user&#x27;s signed-in Claude Code to build its own version of the site. The tool enters a loop where it grades the generated copy against the original, aiming for a 90% likeness score or stopping after a maximum of six refinement rounds in the app (two by default in the CLI). The likeness score is calculated as half layout (matching 16px color tiles) and half detail (SSIM of brightness), with self-changing elements masked out. This means the score reflects the visual appearance, not the functionality of interactive elements like buttons or forms. The tool includes a &quot;Clean room&quot; mode, which provides the AI only with what a visitor sees, not the original code. There&#x27;s also a &quot;Deep mode&quot; with a decompiler, which is like &quot;tearing a suit apart at the seams&quot; but does not bypass DRM, logins, or anti-cheat. The maker reported a single website clone achieving 96% likeness in 1.5 minutes using the headless CLI on Windows 10, though the mode used was not stated. A live test on example.com passed at 80%. The tool is in early alpha, with 140 open issues as of Nov 5, 2026. Reported issues include a check loop on an empty app folder (with Gemini CLI and Claude Code), a CapCut desktop app clone that never compiled, and users hitting plan limits after three prompts due to the default use of Opus 5.5 at high effort. The &quot;Clean room&quot; mode, despite being a main feature, has no live build runs reported on the maker&#x27;s status page. Craft Anything routes all permission requests through an approval tool, limiting edits to the project&#x27;s app folder and a specific list of build commands, but the `npm install` command still runs on the user&#x27;s machine.
+BEATS:
+0:00 - intro - &quot;COPY ANY WEBSITE WITH YOUR CLAUDE CODE&quot; and a likeness meter.
+0:13 - concept - &quot;COPYING A PAGE BY HAND&quot; showing a laptop and a blank browser window.
+0:26 - concept - &quot;REAL PAGES REARRANGE BY WIDTH&quot; showing two browser windows of different sizes.
+0:39 - ui - &quot;FIRST IT STUDIES THE PAGE&quot; with a &quot;Study -&gt; Build -&gt; Check -&gt; Ready&quot; loop diagram and three browser windows of different widths.
+0:52 - ui - &quot;BUILD, CHECK, GO ROUND AGAIN&quot; showing the loop, &quot;notes&quot;, &quot;Claude Code&quot;, and &quot;copy&quot; with circled inconsistencies.
+1:05 - concept - &quot;MEASURE IT, DON&#x27;T UNPICK IT&quot; showing a tailor measuring a suit on a mannequin.
+1:18 - intro - &quot;FIRST COMMIT, EARLY ALPHA&quot; showing Brandon Thomas&#x27;s profile photo and &quot;first public commit&quot; and &quot;labelled alpha&quot; text.
+1:31 - ui - &quot;AN AGENT BUILDING ALONE&quot; showing Claude Code interacting with &quot;your computer&quot;.
+1:44 - ui - &quot;EVERY REQUEST HITS ONE GATE&quot; illustrating an &quot;approval tool&quot; and options like &quot;Allow once&quot;, &quot;Always for this project&quot;, &quot;Don&#x27;t allow&quot;.
+1:57 - ui - &quot;HALF IS LAYOUT: MATCHING SQUARES&quot; comparing two website layouts with different colored blocks.
+2:10 - ui - &quot;WHAT THE SCORE SKIPS&quot; showing masked-out sections of a website.
+2:23 - ui - &quot;not tested&quot; on a button and form, indicating functionality is not scored.
+2:36 - result - Text from STATUS.md showing a &quot;website clone reached Ready at 96% likeness in 1.5 min&quot;.
+2:49 - ui - &quot;WHERE IT BREAKS&quot; with &quot;140 open issues (Nov 5, 2026)&quot; and a bar chart.
+3:02 - ui - &quot;REPORT TWO: A CLONE THAT WON&#x27;T COMPILE&quot; showing &quot;Issue #399&quot; and a desktop app with a loading spinner.
+3:15 - ui - &quot;A HEAVY DEFAULT, A ROUND CAP&quot; showing a gauge for &quot;Opus 5.5 - high effort&quot; and a round cap indicator.
+3:28 - ui - &quot;DEEP MODE RUNS A DECOMPILER&quot; with a toggle switch and a diagram of a decompiler.
+3:41 - ui - Text from github.com/storytold/craft-anything README about not bypassing DRM, logins, or anti-cheat.
+3:54 - result - &quot;Maker&#x27;s run: 96% alike in 1.5 min&quot; comparing an &quot;original&quot; and &quot;copy&quot; website, noting &quot;look: copied&quot; and &quot;working parts: your job&quot;.
+4:07 - outro - &quot;MORE NEW JOBS FOR YOUR CLAUDE CODE&quot; with a subscribe button and a magnifying glass over a README.
+ENTITIES: Brandon Thomas, ArtCraft, Adobe, Anthropic, Claude Code, Gemini CLI, CapCut, Opus.
+VERDICT: Install if you want a fast visual start for a page you have permission to use and are comfortable with alpha software. Skip if you need working features, the target is login-protected, or you&#x27;re concerned about hitting plan limits.
+NOT COVERED: Specific pricing for Claude Code or Opus, detailed installation instructions, a live demo of Craft Anything in action, or a comparison with other website cloning tools.</div></main><footer><a href="../index.html">← all videos</a></footer></div></body></html>

@@ -1,0 +1,164 @@
+AGENTIC-VT 1.0
+
+[metadata]
+title: This Repo ENABLES Infinite Context in Claude Code & Deepseek!
+channel: @octopusinc_
+duration: 08:06
+source: https://www.youtube.com/watch?v=IeW7DDQeTgU
+upload_date: 20261106
+transcript_source: captions+frames
+route: visual
+
+---
+
+[00:02] [scene:talk]
+VISUAL: 
+AUDIO: 'Greetings. Welcome to the new video. So, if you use AI agents for coding for long tasks, you know this problem. The session is constantly growing. The context window fills up, and then the agent either compresses everything into one blurry'
+
+[00:14] [scene:talk]
+VISUAL: 
+AUDIO: 'summary, or simply crashes, and each new request resends the entire story. So you pay for the same tokens over and over again. There\'s now a project on GitHub called billion context that\'s trying to fix this,'
+
+[00:26] [scene:talk]
+VISUAL: 
+AUDIO: 'and it\'s become very popular. It has about 3700 stars and 300 forks in less than 3 months. His idea is monthly sessions, billions of tokens through one context window, where a window is enough for 100 thousand'
+
+[00:39] [scene:talk]
+VISUAL: 
+AUDIO: 'tokens, which reduces token spending by five times . So in this video I want to show what it does, what the benchmarks say, and how I set it up with Klein and Klein pass so you get cheap open models and a session that doesn\'t'
+
+[00:51] [scene:talk]
+VISUAL: 
+AUDIO: 'end. I will also show where the Panda code fits in here. So, let\'s get to the point. Billion context is a small proxy server. It stands between your agent and the model API. You point your agent\'s base URL to this proxy,'
+
+[01:04] [scene:talk]
+VISUAL: 
+AUDIO: 'and every request goes through it. The proxy reads the conversation, compresses the already executed parts, and then forwards it to the real model. It works with Anthropic and OpenAI-style APIs, so it fits almost any agent. But the most interesting thing is how it'
+
+[01:17] [scene:talk]
+VISUAL: 
+AUDIO: 'compresses the data. He doesn\'t just cut the story off at a certain limit. Instead, it provides the model with four new tools . Compress collapses a range of messages into a detailed summary. Decompress returns the range when precise details are needed again. Search context performs a'
+
+[01:31] [scene:talk]
+VISUAL: 
+AUDIO: 'keyword search across everything that has been compressed, and ACP status shows how full the context is and what else can be compressed. So the model itself decides when to compress and what to compress. And that\'s why it\'s different from'
+
+[01:43] [scene:talk]
+VISUAL: 
+AUDIO: 'the summarizer built into your agent. The compression is gradual, so it generalizes small ranges rather than everything at once. It is reversible because everything can be unzipped, and this keeps the prompt cache'
+
+[01:56] [scene:talk]
+VISUAL: 
+AUDIO: 'intact. It is said that a healthy session has 95% to 97% cache hits, and compression itself costs 2% or less. This is very important because cached tokens are extremely cheap. Now let\'s talk about numbers.'
+
+[02:10] [scene:talk]
+VISUAL: 
+AUDIO: 'The author has an article in the repository that covers 4 and a half months of real-world usage, 174,000 model calls, and 18.76 billion input tokens with zero context window overflows on 200K models. There is also a'
+
+[02:24] [scene:talk]
+VISUAL: 
+AUDIO: 'third-party benchmark running on Deep Seek V 4.1 Flash, which is very important for this video. In the Context Bench test, where a coding agent explores real repositories, Billion Context took first'
+
+[02:37] [scene:talk]
+VISUAL: 
+AUDIO: 'place with an F1 of 0.31, ahead of Full Context at 0.29, and cost $4.61 instead of $11.05. So, it\'s 58% cheaper and a little better. In the Long Memo Val test, it scored 79.2% versus 83.2% for full'
+
+[02:51] [scene:talk]
+VISUAL: 
+AUDIO: 'context and 62.6% for the best RAG setting at a cost 71% lower. And in the 1.48 million token test, the full context failed 199 times out of 199, while the Billion Context'
+
+[03:04] [scene:talk]
+VISUAL: 
+AUDIO: 'managed to squeeze in about 30x every time. But it\'s not magic. In the " needle in a haystack" test, where you have to get back one exact sentence, the result fell from 69% to 27%. So,'
+
+[03:16] [scene:talk]
+VISUAL: 
+AUDIO: 'summaries preserve the meaning, not every word verbatim. For coding agents, this is usually the right compromise, but you should be aware of it. Now let\'s configure it. You install it with npm install -g billion-context'
+
+[03:29] [scene:talk]
+VISUAL: 
+AUDIO: 'prefixed to your local folder, and that gives you a command called billy. There are three ways to use it. You can run billy plugin install with the name of your client and it will become a native plugin for clients like Pie,'
+
+[03:42] [scene:talk]
+VISUAL: 
+AUDIO: 'OpenCode, Kimiko, and Hermes. You can run billy after the client name, such as billy Claude or billy codex, and this will run the client through the proxy without changing your configuration. Or for everything else you just run billy and insert the proxy address in front of your'
+
+[03:55] [scene:talk]
+VISUAL: 
+AUDIO: 'base URL. And it is this third option that you use with the client. If you don\'t know about this client, it\'s a $9.99 per month plan from the Klien team for open source models. You get DeepSeek V 4.1 Flash, Kimiko 31 Pro, GLM 5.3, Qwen'
+
+[04:09] [scene:talk]
+VISUAL: 
+AUDIO: '38 Max, MiniMax M31 Flash and more with query limits two to five times higher than normal. Klien Pass also works outside of Klien through the Klien API, which is compatible with OpenAI. You simply'
+
+[04:21] [scene:talk]
+VISUAL: 
+AUDIO: 'create an API key in the Klien control panel . So, here are the settings. In Klien, you choose a provider compatible with OpenAI. For the base URL, you enter localhost:8787/billy, then'
+
+[04:34] [scene:talk]
+VISUAL: 
+AUDIO: 'add the Client API address. You insert your Klien API key, and for the model you specify Klien Pass/DeepSeek V 4.1 Flash. Now every request from Klien goes through a billion contexts, is compressed, and then enters Klien'
+
+[04:47] [scene:talk]
+VISUAL: 
+AUDIO: 'Pass. The billion context Klien repository lists it as a verified client for this purpose, via a base URL compatible with OpenAI. And this should work in the desktop version of Klien as well. Klien desktop is the Klien agent as a standalone'
+
+[04:59] [scene:talk]
+VISUAL: 
+AUDIO: 'application, and it is great for long-running tasks. You can run parallel sessions, schedule tasks, and import conversations from Claude code or Codex to continue them. If you look at the list of providers on the'
+
+[05:12] [scene:talk]
+VISUAL: 
+AUDIO: 'Klien desktop page, there is an OpenAI compatible option next to Klien Pass. So you use the same base URL, the same key, and the same model. Now you have a long-lasting flash session in a full-fledged application where the'
+
+[05:24] [scene:talk]
+VISUAL: 
+AUDIO: 'context never overflows. It\'s a pretty great combination. Why does this combination make sense? Klien Pass gives you a fixed price, but still has a 5- hour window, a weekly limit, and a monthly limit. And a long session quickly exhausts these'
+
+[05:36] [scene:talk]
+VISUAL: 
+AUDIO: 'limits due to re-sending the history at every step. Billion context shortens this story, so the same plan works much longer. And DeepSeek V 4.1 Flash is the same family of models that were'
+
+[05:48] [scene:talk]
+VISUAL: 
+AUDIO: 'tested. Once everything is working, you can open localhost:8787 in your browser. You will get a control panel , a session list, real-time logs, and a configuration editor. If you type / acp cache in a supported client, you'
+
+[06:01] [scene:talk]
+VISUAL: 
+AUDIO: 'will get a report with the cache hit rate , the number of tokens saved, and the reason for the cache flush if it occurred . This is very useful to see if it really saves you money. And if you need a GUI for'
+
+[06:13] [scene:talk]
+VISUAL: 
+AUDIO: 'orchestration, I use Pandacode . Pandacode has an architect who keeps track of all the tasks and sends work to individual performers, and Kline is one of the tools there. Architect is the session that lives the longest and grows the most. So this is where'
+
+[06:25] [scene:talk]
+VISUAL: 
+AUDIO: 'compression helps the most. Since artists can work on Pi, Open Code, or Kimi Code, which have built-in Billy plugins, you can keep the whole team compact. Now I have to mention the limitations. Firstly, everything'
+
+[06:38] [scene:talk]
+VISUAL: 
+AUDIO: 'is developing very quickly. This is currently version 0.121. It is updated automatically, and the master branch can become corrupted at any time. Therefore, install the release from NPM. Second, if'
+
+[06:50] [scene:talk]
+VISUAL: 
+AUDIO: 'you run this on your network with the --host option, authentication is completely absent. Therefore, only do this on a network you trust. Third, the code tab in the Claude desktop app bypasses the proxy, so there is no'
+
+[07:03] [scene:talk]
+VISUAL: 
+AUDIO: 'compression there. Fourth, as we have seen, the accuracy of reproduction decreases . So, if you need a line word for word from the past, the model has to unpack it. And the documentation is huge and very technical. So the setup'
+
+[07:15] [scene:talk]
+VISUAL: 
+AUDIO: 'takes time to learn. So, to summarize: Billion Context is a proxy that allows a model to compress its own history using tools into small, recoverable blocks, keeping the cache intact. Tests on DeepSeek v 4.1 Flash show that it is'
+
+[07:27] [scene:talk]
+VISUAL: 
+AUDIO: 'cheaper than full context, and in programming the result was even slightly better. Connect it to Cline, Continue or Cline Desktop and you get cheap open models and uninterrupted sessions. If your long agent sessions'
+
+[07:39] [scene:talk]
+VISUAL: 
+AUDIO: 'are constantly interrupted or are too expensive, I would definitely try this solution. Overall, it\'s pretty cool. Anyway, let me know what you think in the comments. If you liked this video, you can donate via Super Thanks or become a sponsor by clicking the "'
+
+[07:52] [scene:talk]
+VISUAL: 
+AUDIO: 'Join" button. Also, like this video and subscribe to my channel . See you in the next video. Until then, bye.'

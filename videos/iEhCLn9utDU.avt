@@ -1,0 +1,152 @@
+AGENTIC-VT 1.0
+
+[metadata]
+title: Agent Desktop: Free Open Source Computer Use, 40x Faster
+channel: @octopusinc_
+duration: 07:16
+source: https://www.youtube.com/watch?v=iEhCLn9utDU
+upload_date: 20261102
+transcript_source: captions+frames
+route: visual
+
+---
+
+[00:00] [scene:intro]
+VISUAL: "Computer Use Without Screenshots" title card, mobile phone displaying text about agent-browser.dev/desktop
+AUDIO: 'Using a computer based on screenshots takes between 3 and 8 seconds each time an agent looks at the screen. Vercel\'s new Agent Desktop reads the real interface in 50–200 milliseconds because it doesn\'t take screenshots at all. It queries the operating system for the actual structure of'
+
+[00:13] [scene:intro]
+VISUAL: Vercel Labs GitHub profile card with 10k followers and 395 public repos
+AUDIO: 'each window, and the project is free and open source for Mac, Windows, and Linux . However, there is one case where this approach really doesn\'t work, and that part of the story will be before it ends. It is a development by Vercel Labs, the experimental'
+
+[00:27] [scene:talk]
+VISUAL: 
+AUDIO: 'division of the company behind next.js, which has nearly 10,000 subscribers and 395 public repositories on GitHub. Chris Tate announced it on October 31st with a single line. Agent browser for your entire'
+
+[00:40] [scene:intro]
+VISUAL: Vercel Labs GitHub profile card with 10k followers and 395 public repos
+AUDIO: 'computer. This wording is important because the Agent browser has already gained popularity as a token-efficient way to manage websites for agents. Agent desktop extends the same philosophy beyond the browser to every program on your computer. At Prism'
+
+[00:53] [scene:talk]
+VISUAL: 
+AUDIO: 'Labs, the infrastructure of computer use is exactly the level we monitor. Here\'s the basic idea, straight from the documentation. Instead of looking at pixels, Agent desktop accesses the OS\'s accessibility API—the same layer'
+
+[01:05] [scene:ui]
+VISUAL: agent-browser.dev/desktop website showing "Platform support" and technical details
+AUDIO: 'used by screen readers—to get a live structure of the application. The snapshot returns JSON with a reference (ref ) for each element that the agent can interact with. Every button, every text field, labeled by role. The agent'
+
+[01:17] [scene:ui]
+VISUAL: agent-browser.dev/desktop website showing "Platform support" and technical details
+AUDIO: 'clicks or enters data on the link, and then takes the snapshot again to check what has changed. Observe, act, observe. Links remain stable between snapshots. The actions can be safely repeated, and nothing can'
+
+[01:30] [scene:talk]
+VISUAL: 
+AUDIO: 'be guessed from the picture. If you\'ve ever seen a visual agent click two pixels to the left of a button, you already understand why this is important. The difference in performance is not insignificant at all. Independent testing shows that reading the availability tree takes between'
+
+[01:42] [scene:result]
+VISUAL: Bar chart comparing "Time per observation (milliseconds)" for "Tree snapshot" (120ms), "Vision (best case)" (3,000ms), and "Vision (worst case)" (8,000ms)
+AUDIO: '50 and 200 milliseconds. A typical snapshot takes about 120 milliseconds. Using a computer through visual screenshots, an approach used by large models in cycles, requires 3 to 8 seconds per observation, as the'
+
+[01:54] [scene:talk]
+VISUAL: 
+AUDIO: 'front-end model has to view the image and calculate coordinates at each step. Through the native binary, a single Agent desktop call is executed in approximately 21 milliseconds . When an agent needs 50 observations to complete a task, that\'s the difference between'
+
+[02:07] [scene:demo]
+VISUAL: Terminal showing `npm install -g agent-desktop` command
+AUDIO: 'seconds and minutes. And since snapshots are plain JSON, you also don\'t pay for visual tokens with every view. It is installed as a single NPM package. Take a screenshot of the app and you will get interactive elements with their'
+
+[02:20] [scene:talk]
+VISUAL: 
+AUDIO: 'links. Perform actions with the link : click, enter text, set values, and the tool confirms the execution before returning the result. Pay attention to the link format. The snapshot ID and item ID are transmitted together . So the outdated link from the old'
+
+[02:33] [scene:talk]
+VISUAL: 
+AUDIO: 'snapshot is rejected, instead of silently clicking in the wrong place. This one design solution eliminates the classic crash scenario when using a computer, where the screen has changed and the agent has not noticed. This is a complete contract between the agent and your desktop.'
+
+[02:46] [scene:ui]
+VISUAL: JSON output of an `agent-desktop snapshot` command, detailing app "Notes" and elements with refs, roles, and labels
+AUDIO: 'Structured JSON, snapshot ID, and list of items with role, label, and value. No bounds for evaluation, no OCR, no coordinates. A language model can read this directly in a few'
+
+[02:59] [scene:talk]
+VISUAL: 
+AUDIO: 'hundred tokens. Compare this to sending a full screenshot to a visual model at every step. This is the same trick that made browser agents popular on the internet, applied to native applications. Give the model text, because models actually work well'
+
+[03:12] [scene:ui]
+VISUAL: "Safety by Refusal" bullet points: headless by default, snapshot-scoped refs, key-down/mouse-down refusal, protected OS processes, elevated Windows apps -> PERM_DENIED
+AUDIO: 'with text. The security model is extremely conservative and, frankly , that\'s refreshing. Running in headless mode by default, it never moves the pointer or takes focus unless you explicitly specify the headed flag. The'
+
+[03:24] [scene:talk]
+VISUAL: 
+AUDIO: 'keystroke and mouse primitives simply refuse to work until the team trusts the mechanisms for their release. Protected OS processes cannot be closed. On Windows, applications with elevated privileges reject standard calls with an access violation instead of'
+
+[03:36] [scene:result]
+VISUAL: Info cards showing "8.8k GITHUB STARS", "609 FORKS", "60+ COMMANDS", "3 PLATFORMS"
+AUDIO: 'allowing the agent to elevate. The general approach in all of this is: when in doubt, refuse. Make the agent\'s world predictable, not powerful. The numbers were growing rapidly for such a low-level infrastructure. 8778 stars and 609'
+
+[03:48] [scene:result]
+VISUAL: Info cards showing "8.8k GITHUB STARS", "609 FORKS", "60+ COMMANDS", "3 PLATFORMS"
+AUDIO: 'forks in just a few days after the announcement of version 1.0. Over 60 commands for all three platforms, and it\'s not tied to any one agent. It is available as a regular CLI, as an installable'
+
+[04:02] [scene:talk]
+VISUAL: 
+AUDIO: 'skill via the skill ecosystem, and as a C library for in- process calls with Python bindings described in the documentation. Claude code, Codex, Cursor, or your own script—anything that can execute a shell command can control the desktop with it. Such'
+
+[04:16] [scene:ui]
+VISUAL: Comparison table: "Proprietary Screenshot computer use" vs "Open Source Agent Desktop"
+AUDIO: 'neutrality is rare. Most computer management stacks assume that you have chosen a single vendor agent. Compare this to the traditional approach and the architectural divide becomes apparent. Computer control from Anthropic, OpenAI, and'
+
+[04:28] [scene:talk]
+VISUAL: 
+AUDIO: 'Gemini works the same way. Screenshot, send model, output coordinates, click, repeat. The model is looped for each observation. Agent Desktop does not contain any models inside at all. It is a deterministic tool that invokes'
+
+[04:41] [scene:ui]
+VISUAL: Comparison table: "Proprietary Screenshot computer use" vs "Open Source Agent Desktop"
+AUDIO: 'the model, like a compiler or database client . Screenshot loops process everything visible, including the canvas. Reading the tree processes everything marked instantly and cheaply. This compromise is the crux of the discussion, and this is where the criticism arises. Developer'
+
+[04:55] [scene:ui]
+VISUAL: Quote: "The agent observes, acts, and observes again. There is no pixel match in that loop." - Flavio Copes
+AUDIO: 'Flavio Copes ran this on Linux and described the design in one sentence. The agent observes, acts, and observes again. There is no pixel comparison in this loop. His testing confirmed the claimed'
+
+[05:07] [scene:talk]
+VISUAL: 
+AUDIO: 'behavior. The real text went into the real editor. The edits came back verified, and the automatic wait handled the timing without pauses. For a tool that is only 4 days after the 1.0 release, independent verification is more important than any comparative tests'
+
+[05:19] [scene:ui]
+VISUAL: GitHub repository page for vercel-labs/agent-desktop, showing code and documentation
+AUDIO: '. The repository is written entirely in Rust with adapters for each OS. Accessibility API on macOS, UI automation on Windows, AT-SPI on Linux. Releases came out quickly.'
+
+[05:32] [scene:talk]
+VISUAL: 
+AUDIO: 'Version 1.0.0 was released on October 28th, with fixes the same evening, and a public announcement on the 31st. Here\'s another smart bridge for Electron'
+
+[05:44] [scene:ui]
+VISUAL: Speech bubbles discussing "Skeptic" and "Community" views on accessibility trees and fragmentation
+AUDIO: 'and Chromium apps where accessibility labels can be inaccurate. Agent Desktop can open a developer tools port and push web content to Agent Browser. These two tools are designed to work in tandem'
+
+[05:56] [scene:talk]
+VISUAL: 
+AUDIO: '. And here is the nuance I promised at the beginning. The community\'s reaction was divided into two camps. Accessibility trees are only as good as the developers managed to write the labels. Applications rendered via Canvas are invisible'
+
+[06:08] [scene:ui]
+VISUAL: Speech bubbles discussing "Skeptic" and "Community" views on accessibility trees and fragmentation, plus a "Prism Labs" counter-argument
+AUDIO: 'to this approach. Electron apps with incomplete tags only provide part of the interface. Counterargument: transferring data via dev tools to Agent Browser solves exactly the worst problems . And for everything else, the option with screenshots is still available. Others are just'
+
+[06:21] [scene:ui]
+VISUAL: Timeline: "Eight Months to 1.0" showing Repo created (2026-02-19), v1.0.0 ships (2026-10-28), v1.0.2 (2026-10-30), Public announcement (2026-10-31)
+AUDIO: 'glad that someone is unifying their computing experience through Claude, ChatGPT, and Grok, instead of creating yet another isolated solution. The timeline shows a waiting period and then a surge. The repository quietly appeared in February'
+
+[06:33] [scene:talk]
+VISUAL: 
+AUDIO: '2026. Over the spring and summer, he developed a benchmark model and adapters for each platform. Version 1.0.0 appeared on October 28, was fixed within a few hours, and 1.0.2 was released on the 30th.'
+
+[06:46] [scene:outro]
+VISUAL: "Give Your Agent Hands" title card, mentioning Agent Desktop is free, Apache 2.0, and linked next to agent-browser
+AUDIO: 'Then the announcement on Halloween, after the stable release, not before it. Vercel released the software first and the hype second, which shows who they were doing it for. For a category where it\'s'
+
+[06:58] [scene:talk]
+VISUAL: 
+AUDIO: 'so easy to make mistakes, this course of action is a signal of trust. Agent Desktop is free, Apache 2.0 license, link below next to Agent-browser. Subscribe to Prism Labs. The agent infrastructure changes'
+
+[07:11] [scene:talk]
+VISUAL: 
+AUDIO: 'every week, and we help you stay one step ahead.'

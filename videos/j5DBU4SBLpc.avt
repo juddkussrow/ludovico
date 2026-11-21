@@ -1,0 +1,176 @@
+AGENTIC-VT 1.0
+
+[metadata]
+title: Vision, OCR, Decision Model in a Browser with Web Assembly: Cactus Compute Mirage 22MB
+channel: @octopusinc_
+duration: 08:50
+source: https://www.youtube.com/watch?v=j5DBU4SBLpc
+upload_date: 20261111
+transcript_source: captions+frames
+route: visual
+
+---
+
+[00:00] [scene:intro]
+VISUAL: The presenter shows a mobile phone running the Mirage WASM demo, displaying object detection and OCR results on an image of a desk with a book, pen, duck, and mouse.
+AUDIO: 'watch this closely. When I hit describe image, it\'s going to download both the web assembly and the model right here in the browser on the phone. And there it goes. It already did all of its identification.'
+
+[00:12] [scene:talk]
+VISUAL: 
+AUDIO: 'Cactus Mirage on a phone in a web browser. This is Cactus Computes website. They are a Y Combinator backed company or organization whose mission is to create sub 30 megabyte foundation models that'
+
+[00:26] [scene:ui]
+VISUAL: The presenter navigates the Cactus Compute website, highlighting the Mirage model's capabilities: VLM + OCR + Detection + Segment + Decide in 22 MB.
+AUDIO: 'can be used on a TV, a wearable, a phone, whatever device you might want to use one of their models on. Their latest model is Mirage. It is a vision language model, but it\'s also an'
+
+[00:38] [scene:talk]
+VISUAL: 
+AUDIO: 'OCR model, a detection and segmentation model, and a decision model all wrapped up in 22 megabytes. You can download Mirage freely from Hugging Face and we\'re going to dive'
+
+[00:51] [scene:cli]
+VISUAL: A terminal window shows `pip install cactus-compute` command execution, installing the necessary packages.
+AUDIO: 'right into that. So Cactus comes with its own compute engine. You cannot run this in llama C++ or anything like that. We\'re going to install it with pip install Cactus Compute. And once that\'s installed, I\'m going to'
+
+[01:06] [scene:talk]
+VISUAL: 
+AUDIO: 'jump into this directory called test images and show you guys this sign .jpeg. So it\'s a picture of a stop sign kind of in a woody area on a road, whatever.'
+
+[01:19] [scene:cli]
+VISUAL: The command `cactus mirage describe ./test-images/sign.jpeg` is run in the terminal to process a stop sign image.
+AUDIO: 'We\'re going to see what Cactus makes of that or what Mirage makes of that. So we\'re going to run Cactus Mirage, which is our model. I\'m going to say describe and then we\'re going to pass in'
+
+[01:31] [scene:talk]
+VISUAL: 
+AUDIO: 'our image. Cool. So we get this giant mess of JSON, which is a little hard to read. So I\'m going to rerun that. I\'m going to pipe the results to sign .json.'
+
+[01:44] [scene:cli]
+VISUAL: JSON output from the `cactus mirage describe` command is displayed, showing keys like "events", "objects", "reasoning", "relations", "scene", and "text".
+AUDIO: 'Now we\'ve got that. So now we\'ll take a look at it with JQ. So I will cat sign .json. We\'ll pipe that to JQ and we\'ll get the keys. Cool. So we got events, objects,'
+
+[01:59] [scene:talk]
+VISUAL: 
+AUDIO: 'reasoning, bunch of stuff. Let\'s clear that out and take a look at one of these. We will try the uh reasoning keys. So, reasoning. And there we go. We get kind of a standard what you might expect from a uh'
+
+[02:12] [scene:cli]
+VISUAL: The terminal shows `cat sign.json | jq .reasoning` and `cat sign.json | jq .text` commands, extracting specific parts of the JSON output, including the word "STOP" with its bounding box.
+AUDIO: 'VLM, you know, the what\'s in the image. Let\'s take a look at the text. So, we do have a string of stop. We\'ve got a bounding box for that in the'
+
+[02:24] [scene:talk]
+VISUAL: 
+AUDIO: 'image, and we\'ve got a confidence score. So, let\'s try another one of these. We\'ll do scene. And we get setting, background, surface, a whole bunch of detailed attributes of'
+
+[02:36] [scene:cli]
+VISUAL: The terminal displays `cat sign.json | jq .objects`, showing detailed object data including masks for detected items like a "tree" and "stop sign".
+AUDIO: 'the image that we gave to the model. Let\'s try another one here. We\'ll do objects. Now, this is like a giant mess of stuff uh that\'s a little hard to read'
+
+[02:49] [scene:talk]
+VISUAL: 
+AUDIO: 'here, and we\'ll we\'ll take a deeper dive into it, but we\'ve got different objects and confidence scores, and we\'ve got a mask for each and every one of them. Somewhere in here it\'s going to be the uh stop sign. There'
+
+[03:02] [scene:cli]
+VISUAL: The terminal displays `cat sign.json | jq .relations`, showing relationships between detected objects.
+AUDIO: 'we go. So, there\'s a stop sign, and it is very confident that that is in fact a stop sign. Okay, let\'s look at one more. This is going to be the relations. Okay.'
+
+[03:17] [scene:talk]
+VISUAL: 
+AUDIO: 'And what this does is from that list of objects that we had, it is telling us the relationship to other objects. It\'s attached to or on or next to. So, what we\'re going to do is we\'re'
+
+[03:30] [scene:code]
+VISUAL: Visual Studio Code displays TypeScript code for a Bun server, showing an endpoint that calls the `cactus mirage describe` command.
+AUDIO: 'going to load this up in our editor where I\'ve got some code we can take a look at and see if we can\'t use this in a more meaningful way. So, I\'ve just got a very simple Bun server running here with a few endpoints. Only one really matters, and'
+
+[03:42] [scene:talk]
+VISUAL: 
+AUDIO: 'it\'s this post to API describe where we take in the form data. We are expecting an image, and then I literally just call the exact same command that we were running a moment ago, cactus mirage'
+
+[03:54] [scene:terminal]
+VISUAL: The terminal shows `bun start` and `bun run index.ts` commands, launching the local web UI.
+AUDIO: 'describe and the image that we saved to a temporary path. I capture the response JSON and return it to the UI, which I just had my local agent spin up. So, we\'re going to jump into our terminal. I\'m going to run bun'
+
+[04:07] [scene:talk]
+VISUAL: 
+AUDIO: 'start. That\'s going to launch our application in a browser. Here\'s our application. We are going to drop in the sign.jpeg and I\'m going to click Describe Image. That took 0.68 seconds. It says it found'
+
+[04:21] [scene:ui]
+VISUAL: A web UI running on `localhost:3000` displays the stop sign image with detected objects, masks, and extracted text, along with a confidence slider.
+AUDIO: 'eight objects. We\'ve got our description here. And on the right here, I\'ve got our uh confidence. I\'ll explain that in a second. We\'ve got our scene, objects, and text. So, if I go into these'
+
+[04:33] [scene:talk]
+VISUAL: 
+AUDIO: 'objects, it\'ll highlight each of those in the image. And if I slide this confidence scale way up to like 70, it\'s pretty confident that that\'s a tree and we can see the mask there. And it\'s pretty confident'
+
+[04:46] [scene:ui]
+VISUAL: The web UI shows the confidence slider being adjusted, highlighting detected objects like "tree" and "stop sign" with their masks.
+AUDIO: 'that that\'s a stop sign. So, that highlight that you see on the image when I hover over it or when I hover over these guys, that is the mask data. But I can turn that off and we get just simple boxes like you'
+
+[05:00] [scene:talk]
+VISUAL: 
+AUDIO: 'might have seen with other models. You can also highlight the text here. And if I click on that, I can copy it right out of the image. So, let\'s try another one here. I\'m going to drop in'
+
+[05:12] [scene:ui]
+VISUAL: The web UI processes a movie poster image, detecting faces and extracting text like "Bound by Honor".
+AUDIO: 'this image from one of my favorite movies. I\'m going to say Describe the Image and sure enough, there it is. I can copy Found by Honor. And if I do the uh objects here, see we have text, we have a face, we'
+
+[05:29] [scene:talk]
+VISUAL: 
+AUDIO: 'have another face, another face. I can put the mask on there. You can see it highlighting each face with the mask. And I \'ve got this little spotlight feature. So, if I just want that, it\'ll dim everything else or that. Cool. So, that works, but I\'m running it'
+
+[05:43] [scene:ui]
+VISUAL: The presenter shows the Cactus Compute model card on Hugging Face, highlighting the available WASM component for browser and Node.js.
+AUDIO: 'on a server and I have to run that command on my own machine. However, if we look at Cactus Computes uh model card, I can scroll down here and see that they actually have a WASM element'
+
+[05:56] [scene:talk]
+VISUAL: 
+AUDIO: 'that we can use. So, to do this, you need the Cactus JS and the Cactus WASM file. So, what we\'re to do now is run this in a browser with no server whatsoever.'
+
+[06:08] [scene:code]
+VISUAL: A GitHub repository `joemaddalone/mirage-demo/wasm-app` is shown, containing `cactus.js` and `cactus.wasm` files, but no model.
+AUDIO: 'So I\'ve got this Mirage demo repository. I\'ll have a link to it in the description. This is the exact same app that we were just looking at, the server side app, except there\'s no server side. It all runs in the browser. If I jump'
+
+[06:22] [scene:talk]
+VISUAL: 
+AUDIO: 'into Wasm app here, you can see I\'ve got the cactus JS as well as the cactus Wasm, but there\'s no model in here. So what\'ll happen is if you run this in the browser, it will download the model to your browser, the 22 megabytes that it'
+
+[06:35] [scene:ui]
+VISUAL: A live web app on `el337.com/mirage/` (hosted on GitHub Pages) is shown, ready to process an image in the browser.
+AUDIO: 'requires. And I believe that 22 megabytes actually includes the Wasm file, which is 1.2 megabytes. So I have this running here on one of my websites. This is hosted on GitHub'
+
+[06:49] [scene:talk]
+VISUAL: 
+AUDIO: 'Pages. There\'s no server here. And the image I\'m about to upload is this McDonald\'s in Germany receipt. I just want to see how it does with OCR.'
+
+[07:01] [scene:ui]
+VISUAL: The live web app processes a German McDonald's receipt, showing the download progress of `cactus.wasm` and `mirage.cact` (model weights) and then highlighting extracted text.
+AUDIO: 'So I\'ll grab that and drop it in here. And now when I hit Describe Image, we should see it download the Wasm and then the model, but it\'ll go really quick. There\'s the Wasm. There\'s the model.'
+
+[07:14] [scene:talk]
+VISUAL: 
+AUDIO: 'It is all done. And we can see it has highlighted pretty much every piece of text in here. I\'m not sure exactly how accurate it is. If I pull'
+
+[07:26] [scene:mobile]
+VISUAL: The presenter uses his iPhone to access the `el337.com/mirage/` website, preparing to take a photo.
+AUDIO: 'this down a bit. So paper, text blocks, text blocks, and lots and lots of text that I can copy right out of the image. So what that means is I can take my'
+
+[07:38] [scene:talk]
+VISUAL: 
+AUDIO: 'phone here and I can go to the website. I can click on the image target and say take photo. And then I\'ll take a photo of these items here on my desk. Say use photo.'
+
+[07:52] [scene:mobile]
+VISUAL: The iPhone screen shows a photo taken of desk items (book, pen, duck, mouse) being processed by the Mirage WASM model.
+AUDIO: 'And now, we\'ll watch this closely. When I hit Describe Image, it\'s going to download both the WebAssembly and the model right here in the browser on the phone. And there it goes. It did all of its'
+
+[08:06] [scene:talk]
+VISUAL: 
+AUDIO: 'identification. And we\'ve got the So I got the mouse and it got the tablet. Uh it thinks the duck is an apple for'
+
+[08:18] [scene:mobile]
+VISUAL: The iPhone displays the results, showing detected objects like "apple" (incorrectly for the duck), "book", "wooden table", and "computer mouse", along with extracted text including handwritten annotations.
+AUDIO: 'some reason. Let me go to text. And yeah, so it got the handwritten annotation that I put there at the top, but it also picked up on a bunch of other text, which is'
+
+[08:30] [scene:talk]
+VISUAL: 
+AUDIO: 'great. Uh so that\'s Cactus Mirage on a phone in a web browser. I\'m Joe Medalone. I make short, practical videos that respect your'
+
+[08:42] [scene:talk]
+VISUAL: 
+AUDIO: 'intelligence and your time. If that\'s your style, you\'ll like this channel.'
