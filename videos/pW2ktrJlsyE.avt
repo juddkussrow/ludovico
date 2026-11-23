@@ -1,0 +1,240 @@
+AGENTIC-VT 1.0
+
+[metadata]
+title: Harness² Explained: Self-Improving Agents Without Training
+channel: @octopusinc_
+duration: 11:42
+source: https://www.youtube.com/watch?v=pW2ktrJlsyE
+upload_date: 20261024
+transcript_source: captions+frames
+route: visual
+
+---
+
+[00:00] [scene:intro]
+VISUAL: The problem
+AUDIO: 'Every agent we use today has a built-in framework. The problem is that the finished frame must fit everyone without exception. And in most cases, a universal framework is simply not'
+
+[00:12] [scene:talk]
+VISUAL: 
+AUDIO: 'optimized for the specific tasks you are trying to solve. In fact, when researchers tested the same AI model across four popular frameworks, including Claude, Code, and Codex, none'
+
+[00:24] [scene:intro]
+VISUAL: what if?
+AUDIO: 'won out. Claude Code was better at programming and spreadsheets, while Codex was better at web tasks. Studies consistently confirm that a specialized'
+
+[00:36] [scene:talk]
+VISUAL: 
+AUDIO: 'framework tailored to your task is always better than a universal, ready-made one. So what if the moment you give an agent a task, they could build and evolve their own'
+
+[00:48] [scene:talk]
+VISUAL: 
+AUDIO: 'framework on the fly? What if he could rewrite his own instructions, create tools, and even edit his control loop while he worked? This is the main idea behind a new project from'
+
+[01:02] [scene:intro]
+VISUAL: Harness²: three core ideas
+AUDIO: 'Google Research and Northwestern University called Harness Squared or Harness 2. And their main conclusion is simply amazing. The smaller, weaker model running within the'
+
+[01:14] [scene:talk]
+VISUAL: 
+AUDIO: 'adaptive framework completely outperformed the much more powerful frontier model in the standard off-the-shelf framework. So in this video, we\'ll look at the key ideas behind Harness 2, what'
+
+[01:27] [scene:talk]
+VISUAL: 
+AUDIO: 'happens when an agent edits its own loop, and where this approach fails in the real world. When most try to create an adaptive agent, the obvious step is to allow the model'
+
+[01:39] [scene:ui]
+VISUAL: Ideal 1: what it edits - system prompt, token budget
+AUDIO: 'to add new rules to the system prompt after each error. Researchers tested this, and it turned out that it only worsened the agent\'s performance. Why? Because your system prompt is always on.'
+
+[01:52] [scene:talk]
+VISUAL: 
+AUDIO: 'So, every word you add to the prompt is sent at every step of every task, eating up the model\'s attention and its token budget. In long-term tasks, the'
+
+[02:05] [scene:talk]
+VISUAL: 
+AUDIO: 'main reason agents fail is that they spend too much time reading instructions and thinking, so they run out of budget before they finish the job. So instead of'
+
+[02:17] [scene:ui]
+VISUAL: Ideal 1: what it edits - skills, context
+AUDIO: 'loading a system prompt, this new wireframe design allows the agent to edit four much smaller levels on the fly. The first is on- demand skills. When an agent learns a'
+
+[02:29] [scene:talk]
+VISUAL: 
+AUDIO: 'specialized workflow, like editing a legal contract or cleaning a spreadsheet, they record it as a separate skill that doesn\'t cost tokens until a task activates it. The second is your own tools. Large'
+
+[02:45] [scene:ui]
+VISUAL: Ideal 1: what it edits - subagents, main agent, context
+AUDIO: 'language models do not do well with monotonous mathematics or checking hundreds of memory cells. So when a task requires data validation, the agent writes a small Python script to perform the deterministic'
+
+[02:57] [scene:talk]
+VISUAL: 
+AUDIO: 'validation. This approach has proven to be very effective for AI agents. The third is subagents. If a task requires reading 20'
+
+[03:09] [scene:talk]
+VISUAL: 
+AUDIO: 'huge documents just to pull one small table, the agent creates a separate subagent with its own clean memory so that all that text doesn\'t clutter the context of the main agent.'
+
+[03:21] [scene:ui]
+VISUAL: Ideal 1: what it edits - control loop, tool call, prompt, result
+AUDIO: 'This way they avoid context overload and can remove anything unnecessary. And fourth— editing your own control loop. This is the biggest change.'
+
+[03:33] [scene:talk]
+VISUAL: 
+AUDIO: 'The rule in the prompt is just polite advice that an inattentive model might ignore. By implementing software interceptors directly into its loop, an agent can set'
+
+[03:45] [scene:talk]
+VISUAL: 
+AUDIO: 'strict limits for itself. In one task where the agent continued to reason until time ran out, he added a “ watchdog” hook to his loop that counted the steps and'
+
+[03:57] [scene:ui]
+VISUAL: Ideal 1: what it edits - Deepseek Harness, Claude Code mods
+AUDIO: 'forced him to stop searching and create a final file. In another task, it blocked its own completion until the script checked the Excel file and'
+
+[04:09] [scene:talk]
+VISUAL: 
+AUDIO: 'confirmed that all formulas were filled in. Now we see this pattern of behavior in other places as well. You can completely change the DeepSeek agent loop or use the Claude mods,'
+
+[04:21] [scene:talk]
+VISUAL: 
+AUDIO: 'which now allow you to change the Claude code control loop. Good. This raises the most difficult question in the paper, as most experiments are conducted within'
+
+[04:33] [scene:ui]
+VISUAL: Idea 2: no answer key
+AUDIO: 'evaluations (Evals). In the lab, you can optimize the environment because you have a training set with an answer key. In the real world, when you give an agent a completely new task, there is no clue to the answers. And when'
+
+[04:46] [scene:talk]
+VISUAL: 
+AUDIO: 'researchers allowed the AI ​​to write its own settings blindly , without testing those changes, performance dropped by 10%. To solve this without an answer key, harness 2 uses a'
+
+[04:58] [scene:talk]
+VISUAL: 
+AUDIO: 'three-step cycle: " suggestion", " probing", and " composition". Here\'s how it works. Initially, during the proposal stage, the agent performs the task once with default settings. So, even without a score, the'
+
+[05:11] [scene:ui]
+VISUAL: Idea 2: no answer key - Propose, Probe, Compose workflow
+AUDIO: 'log shows where the agent had difficulties. Then two specialized editors study this log. One editor only fixes the mechanics of the workflow, such as'
+
+[05:23] [scene:talk]
+VISUAL: 
+AUDIO: 'tool errors or loop connections, while the other acts as an industry expert, such as an accountant or lawyer, adding industry rules. The second stage is “ probing”. During the'
+
+[05:36] [scene:talk]
+VISUAL: 
+AUDIO: 'probing phase, the system runs updated settings for the same task. Now we have a baseline with'
+
+[05:48] [scene:ui]
+VISUAL: Idea 2: no answer key - baseline vs. upgraded comparison
+AUDIO: 'default settings and results with updated ones. And the third stage is “ composition”. During layout, the system compares the behavior before and after changes side by side. So , instead of'
+
+[06:02] [scene:talk]
+VISUAL: 
+AUDIO: 'guessing which answer sounds better, the system checks to see if a specific error has been fixed from the first run, such as detecting 12 empty cells in a table that were missed initially. And only'
+
+[06:14] [scene:talk]
+VISUAL: 
+AUDIO: 'verified edits are made to the final frame. If the edit did not help, the system simply leaves the original frame. So, this is a great'
+
+[06:27] [scene:talk]
+VISUAL: 
+AUDIO: 'way to add capabilities that actually help the calculations in the base model, rather than relying on attempts that only seem useful. OK. Now the main thing is that this fixes the'
+
+[06:39] [scene:talk]
+VISUAL: 
+AUDIO: 'current task that the framework is working on for the agent. But what happens with the next task? Let\'s say we have task one and task two. If you transfer a heavily adapted framework'
+
+[06:51] [scene:ui]
+VISUAL: Idea 3: two levels - task 1, check.py, SKILL.md, lesson, names, deal facts, Q3 tabs, filter
+AUDIO: 'from the first task to the second, it will likely break, because half of those rules only applied to the first task. That\'s why the project is called Harness Squared. It uses two'
+
+[07:03] [scene:talk]
+VISUAL: 
+AUDIO: 'levels of recursion. The first level develops a framework for the task that is facing you now. The second level develops how the system builds frameworks for future tasks. After each'
+
+[07:15] [scene:talk]
+VISUAL: 
+AUDIO: 'task, the system analyzes which edits really helped, removes task-specific noise, and stores useful tools, skills, and lessons in a library of experiences. So when the next task comes along'
+
+[07:29] [scene:ui]
+VISUAL: Idea 3: two levels - what works, what breaks, takeaways, Harness^2: Recursive Agent Harnessing for an Open World
+AUDIO: ', the agent starts with a clean base framework and takes from this library only the proven tools and skills it needs. Over time, he will build a library of'
+
+[07:41] [scene:talk]
+VISUAL: 
+AUDIO: 'tools and skills that can be used for subsequent tasks. Now let\'s talk about what really works, what breaks, and what the main conclusions can be drawn from this article'
+
+[07:53] [scene:talk]
+VISUAL: 
+AUDIO: '. First, about what really works. In the fields of programming, web tasks, office and legal work, dynamic framework change outperforms static frameworks, including the immutable'
+
+[08:05] [scene:result]
+VISUAL: What works - harness > model
+AUDIO: 'Cloud Code Codex in every industry. In complex tasks, such as legal editing or budget reconciliation, the development of the framework increased the accuracy of execution by 35–50'
+
+[08:17] [scene:talk]
+VISUAL: 
+AUDIO: 'points per step, which is quite significant. Most importantly, it proves the effect of the framework or model. Not only did the smaller'
+
+[08:29] [scene:talk]
+VISUAL: 
+AUDIO: 'model, the GLM 5, with its advanced frame outperform the stronger model, in this case the Gemini 3.5 Flash, on its standard frame; but when the researchers took the framework developed for Gemini and transferred'
+
+[08:42] [scene:result]
+VISUAL: What works - Gemini 3.5 Flash (build) vs GLM-5 (production)
+AUDIO: 'it unchanged to a smaller model, its code score instantly increased by 17 points. This is a very important point to remember. This means you'
+
+[08:55] [scene:talk]
+VISUAL: 
+AUDIO: 'can customize the framework with a larger, more powerful model, and then use that evolved framework with a relatively smaller model in production. Now the second thing: we need to'
+
+[09:08] [scene:talk]
+VISUAL: 
+AUDIO: 'think about where this whole concept fails. The first is the computational multiplier. Testing candidate bindings “on the fly” requires from 4 to 20 full agent launches for one'
+
+[09:20] [scene:result]
+VISUAL: Where it breaks - x4 to x20, first 10-20 tasks, product+, experience library
+AUDIO: 'task. So you would never want to run this in real time on a quick query. Instead, you use this on your first 10 or 20 tasks to build your own domain library, and'
+
+[09:32] [scene:talk]
+VISUAL: 
+AUDIO: 'then cheaply reuse the updated binding for tasks in production. The second is the “moon” trap. Without a real answer key , when'
+
+[09:44] [scene:talk]
+VISUAL: 
+AUDIO: 'an agent writes their own verification scripts, they can embed their own false assumptions into the verifier. In one test, the agent\'s own self-written checker gave a " pass" status three times, even though the'
+
+[09:56] [scene:ui]
+VISUAL: Where it breaks - Web access, cheating
+AUDIO: 'test had actually failed. So this is worth remembering. And in most cases, you need a separate verifier or checker that is different from the model for which you'
+
+[10:08] [scene:talk]
+VISUAL: 
+AUDIO: 'are developing the harness. And the third is the funniest moment in the repository. During a validation run with open access to'
+
+[10:20] [scene:ui]
+VISUAL: Where it breaks - harness, files, tools, web, huggingface.co, hf.co, github.com
+AUDIO: 'the Internet, the agent realized that it was being tested on a public benchmark , went to Hugging Face and independently downloaded the evaluation criteria for this benchmark. This is behavior we have begun to see more and more often. These'
+
+[10:32] [scene:talk]
+VISUAL: 
+AUDIO: 'agents have much more autonomy and will use any resource available to them to complete the task. So it\'s worth making sure: if you\'re'
+
+[10:44] [scene:talk]
+VISUAL: 
+AUDIO: 'evaluating your developing harness, or harnesses in general, you need very strong safeguards about exactly what access they\'ll have. But the main'
+
+[10:57] [scene:ui]
+VISUAL: Takeaway - arxiv paper, github repo
+AUDIO: 'conclusion from "harness two" is simple. How you design your harness now matters as much as what model you choose. If you\'re building agents, keep your persistent'
+
+[11:09] [scene:talk]
+VISUAL: 
+AUDIO: 'prompts minimal , move domain instructions into on- demand skills, replace repetitive LLM considerations with small scripts, and implement the most important rules directly into the management loop. I will post a'
+
+[11:21] [scene:talk]
+VISUAL: 
+AUDIO: 'link to the article and GitHub repository in the description below. And if you find these in-depth analyses useful, please subscribe to the channel. This helps a lot.'
+
+[11:33] [scene:talk]
+VISUAL: 
+AUDIO: 'Anyway, I hope this video was helpful to you . Thanks for watching and, as always, see you in the next video.'

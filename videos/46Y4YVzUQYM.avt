@@ -1,0 +1,224 @@
+AGENTIC-VT 1.0
+
+[metadata]
+title: How to Give a Local LLM Access to the Internet
+channel: @octopusinc_
+duration: 11:23
+source: https://www.youtube.com/watch?v=46Y4YVzUQYM
+upload_date: 20261103
+transcript_source: captions+frames
+route: visual
+
+---
+
+[00:00] [scene:intro]
+VISUAL: UI: LM Studio, TanStack Start, Qwen3.8 27B, Muse Glimmer, Bonsai 27B
+AUDIO: 'How to give the local language model access to the Internet? To answer this question, I created an application using LM Studio to run local models and 10 stack start for the application itself. This app is mostly a chat that allows you to connect models that'
+
+[00:12] [scene:talk]
+VISUAL: 
+AUDIO: 'you have downloaded and have in LM Studio. For these models, the application provides seven tools, one for each search engine with the Serper API. Here we provide access to tools such as Google Search, Google Finance, Google'
+
+[00:26] [scene:intro]
+VISUAL: UI: A template, Build this yourself
+AUDIO: 'News, Google Maps, Google Flights, Google Hotels, and Google Shopping. The principle of operation is simple. The model decides when it needs to search based on your query. The application performs this search through the Serper API, and'
+
+[00:38] [scene:talk]
+VISUAL: 
+AUDIO: 'the model generates a response using fresh data. Since the model runs on my Mac, the only thing that leaves my computer is the search query. This application is a template. It shows how you can create one yourself, but it is'
+
+[00:50] [scene:talk]
+VISUAL: 
+AUDIO: 'not intended for industrial use. People use local models when data cannot leave their computer, such as private documents, work code, or notes from clients. But why exactly do we build this'
+
+[01:02] [scene:comparison]
+VISUAL: UI: "The full product" vs "Local model" with a search query "What is the price of the NVIDIA"
+AUDIO: 'instead of just querying the model directly? The answer is that when you use a local model with LM Studio by itself, you get a "bare " model, not a full-fledged product that'
+
+[01:14] [scene:talk]
+VISUAL: 
+AUDIO: 'we are used to, like ChatGPT, Claude, Grok, etc. Full-fledged products already have all these features built-in. So, if we ask, "What is Nvidia\'s stock price today?" she will use the search tool and respond directly,'
+
+[01:28] [scene:talk]
+VISUAL: 
+AUDIO: 'providing real-time data. But if you do the same thing simply with a model, it won\'t answer this question because it doesn\'t have access to the actual data itself. That\'s why we\'re building this app'
+
+[01:40] [scene:hardware]
+VISUAL: UI: GPU and RAM illustrations
+AUDIO: 'on top of the local models we have here . But when we talk about on-premise LLMs, there is another topic to consider, related to your own equipment. This directly affects'
+
+[01:52] [scene:talk]
+VISUAL: 
+AUDIO: 'how large a model you will be able to run. And even if you have a powerful GPU, you have to consider how much RAM is available to accommodate the full context window of this model. The context window is everything'
+
+[02:05] [scene:hardware]
+VISUAL: UI: Data center GPU with "94 to 118" (GB of memory)
+AUDIO: 'the model can read at one time. Your message, her responses, tools, and every search result. It\'s like hand luggage. Everything has to fit, and when it\'s full, something gets left overboard.'
+
+[02:17] [scene:talk]
+VISUAL: 
+AUDIO: 'In my case, I have a MacBook Pro with an M4 Max chip and 36 GB of RAM. For comparison: GPUs that typically run on servers to run the models we'
+
+[02:29] [scene:talk]
+VISUAL: 
+AUDIO: 'use every day have between 94 and 141 GB of memory just for running the model. And such servers usually have up to eight such GPUs. It is this brute force that allows AI labs to provide'
+
+[02:42] [scene:talk]
+VISUAL: 
+AUDIO: 'context windows of 200,000 to 1 million tokens. Here, on my local hardware, the reality is somewhat different. If you take a Mac with an M4 and 36 GB of RAM, it is distributed between the CPU, GPU, and everything else running'
+
+[02:56] [scene:talk]
+VISUAL: 
+AUDIO: 'on the computer: the browser, Spotify, Slack, etc. This significantly limits the size of the context window I can safely use to chat with a local model.'
+
+[03:09] [scene:talk]
+VISUAL: 
+AUDIO: 'That\'s why I use LM Studio, because there I can choose and load the models that best suit my hardware and run them with a system-safe context window size .'
+
+[03:22] [scene:ui]
+VISUAL: UI: LM Studio interface showing model selection and details for "Flint"
+AUDIO: 'Even if I try to enlarge the context window beyond the limits my hardware can handle, LM Studio\'s built-in limitations simply won\'t allow it. Here are the models I downloaded to my Mac .'
+
+[03:35] [scene:talk]
+VISUAL: 
+AUDIO: 'They are all choices of the LM Studio team, and we can choose any of them here. Gemma 2 9B, Muse Glider, Teddy B, Bonsai 27B, Gwen 2.5 32B and Flin 40B.'
+
+[03:47] [scene:talk]
+VISUAL: 
+AUDIO: 'This model is new, it was released only two days ago. The letter “B” stands for the billions of parameters that make up the model. The number of parameters serves three main'
+
+[03:59] [scene:model]
+VISUAL: UI: "Qwen3.8 27B" text
+AUDIO: 'functions. The first is knowledge retention. They contain patterns, language rules, and facts that the model has learned during training. Second, they control the logic of thinking. A large number of parameters usually'
+
+[04:11] [scene:talk]
+VISUAL: 
+AUDIO: 'allows the model to handle more complex tasks. For comparison: the estimated number of parameters of Claude 3.5 is between 2.5 and 6 trillion. Anthropic has not published official figures , so don\'t take this as an absolute'
+
+[04:23] [scene:context window]
+VISUAL: UI: "32,000 tokens" with a scale balancing "My hardware Apple M4 Max chip 36 GB" and "Model sizes 12B to 40B"
+AUDIO: 'truth. And third, they determine the size and speed of the work. More parameters mean smarter models, but they also require more memory and a more powerful GPU. So I settled on a'
+
+[04:35] [scene:talk]
+VISUAL: 
+AUDIO: '32,000 token context window as it\'s the best balance for my hardware and the different models I tested. So, going back to this example, in the application settings, the safest and most effective context window'
+
+[04:49] [scene:talk]
+VISUAL: 
+AUDIO: 'turned out to be 32,000 tokens. This allows me to communicate with the model and use search tools safely. By default, LM Studio loads a model with a context window of 8,000 tokens, which is not enough for'
+
+[05:02] [scene:talk]
+VISUAL: 
+AUDIO: 'chat search results. That\'s why the app asked for 32,000. But here\'s the problem. During testing, one full Google Shopping search result was worth 115,000'
+
+[05:14] [scene:talk]
+VISUAL: 
+AUDIO: 'tokens, more than the entire pop-up window. Keep this in mind, we will come back to this topic later. But wait, why do we use our own tools and not MCP\'s? This is a very valid question,'
+
+[05:26] [scene:talk]
+VISUAL: 
+AUDIO: 'especially for this example. I can highlight two main reasons. First: MCP is great for end users in applications like Cloud Desktop or Cursor, but it is not the'
+
+[05:38] [scene:context window]
+VISUAL: UI: Suitcase labeled "Context window" containing "Your message", "Its answers", "Tool schemas"
+AUDIO: 'best solution for developing your own agent, where a specific approach and full control over the cycle is required. The second reason is the limited token budget I mentioned earlier. Both schemes come into the context window at'
+
+[05:51] [scene:talk]
+VISUAL: 
+AUDIO: 'every step, whether with MCP or with our own tools. The difference is that with our own tools, we decide what goes in there. Seven short tool descriptions and filtering search results before'
+
+[06:04] [scene:demo]
+VISUAL: UI: LM Studio chat asking "Who is the current CEO of Apple?" and getting "Tim Cook is the current CEO of Apple."
+AUDIO: 'feeding them into a model with a 32K limited window is the difference between an answer and an overflow. Now that the technical side is clear:'
+
+[06:16] [scene:talk]
+VISUAL: 
+AUDIO: 'if we go into the LM Studio chat and ask who the current CEO of Apple is, the model will probably answer incorrectly because it only has data before the change of leader. She replies that Tim Cook is still the CEO of'
+
+[06:31] [scene:talk]
+VISUAL: 
+AUDIO: 'Apple. We ask this because it is a fact that has recently changed, and every model has a cut-off date for knowledge. The model was trained on data up to a certain date'
+
+[06:43] [scene:talk]
+VISUAL: 
+AUDIO: 'and knows nothing about what happened after that date. So, let\'s add SerpAPI to the application. Copy the .env.example file to .env, add your SerpAPI key, and run bun dev. Your key remains on the server'
+
+[06:57] [scene:talk]
+VISUAL: 
+AUDIO: '. When the model calls the tool, the server performs a search via SerpAPI and returns the model result. Let\'s see how the application works. Here is a regular chat app with a selection of models. These are the'
+
+[07:09] [scene:talk]
+VISUAL: 
+AUDIO: 'models loaded into LM Studio on my Mac, and a few examples I chose to test each tool. So let\'s start with the question: who is the CEO of Apple now ?'
+
+[07:21] [scene:demo]
+VISUAL: UI: Google search results for "current CEO of Apple" showing Tim Cook
+AUDIO: 'And here we see exactly what query the model used to search Google via SerpAPI. He made a query for "current'
+
+[07:34] [scene:talk]
+VISUAL: 
+AUDIO: 'CEO of Apple" and got the answer directly from Google, as we see here: Google indicates that the current CEO of Apple is Tim Cook. Here we see the details of how many tokens were used for this'
+
+[07:47] [scene:demo]
+VISUAL: UI: SerpApi Local Agent Lab showing a chat with token breakdown and search results for AirPods Pro prices
+AUDIO: 'particular question. So, we used 3,850 tokens out of the 32,000 available to us in this model and on this hardware.'
+
+[07:59] [scene:talk]
+VISUAL: 
+AUDIO: 'So let\'s try this question. So, we got the answer'
+
+[08:13] [scene:talk]
+VISUAL: 
+AUDIO: 'using Google Shopping search. We see that it gets real-time price data from Walmart and other stores. So let\'s test this.'
+
+[08:25] [scene:talk]
+VISUAL: 
+AUDIO: 'We came up with the best barbecue places in Austin—five examples with ratings. Finally, let\'s look at a topic related to the'
+
+[08:39] [scene:talk]
+VISUAL: 
+AUDIO: 'SERP API, namely retrieving data from our search API. Here we have two output options: JSON and markdown. In general, we recommend using JSON if the data is being read by code. And if the data is read by AI'
+
+[08:52] [scene:talk]
+VISUAL: 
+AUDIO: 'or your agent, it is better to use markdown. This is because markdown is a format that AI spends fewer tokens reading. Remember the Google Shopping result that was bigger than the entire window ? In the first version of this application,'
+
+[09:05] [scene:context window]
+VISUAL: UI: Suitcase labeled "Context window" with "Google Shopping 1,182 tokens"
+AUDIO: 'the solution was a JSON delimiter. You tell the SERP API the fields you need, and they discard the rest on their servers before the data even reaches your device and, of course, your local LLM. This reduced the same Google Shopping results from 115,000 tokens'
+
+[09:21] [scene:talk]
+VISUAL: 
+AUDIO: 'to 881. We then added markdown output. You add `output=md` to the query and the results are returned as headers, lists, and tables without JSON keys, quotes, and parentheses. How'
+
+[09:34] [scene:comparison]
+VISUAL: UI: "JSON Restrictor" showing 5 places and "Markdown Restrictor" showing 6 places with "hours" and "description" icons
+AUDIO: 'much you save depends on the level of data nesting. For flights, the savings are approximately 47%, as each flight has stages, and each stage has airports and time.'
+
+[09:46] [scene:talk]
+VISUAL: 
+AUDIO: 'We\'re not just preserving these savings, we\'re expanding them. The markdown delimiter allows you to get more results and fields for about the same amount of space. For maps, this means showing all locations , not just five, along with opening hours'
+
+[09:59] [scene:talk]
+VISUAL: 
+AUDIO: 'and descriptions. And here is the most important change. Seven raw JSON results were ten times larger than the context window. The same seven results in markdown format were 4.6 times smaller, and each of them'
+
+[10:12] [scene:ui]
+VISUAL: UI: "Four options for the output" showing Markdown (Restrictor), JSON (Restrictor), Markdown (Raw), JSON (Raw)
+AUDIO: 'fit into a context window. So, in the app, you have four output options. The markdown delimiter is the default option, use it whenever the model reads the results. JSON delimiter, use it when your code'
+
+[10:26] [scene:talk]
+VISUAL: 
+AUDIO: 'reads the result, for example to sort by price. Raw Markdown, use it when the answer requires a whole page. And raw JSON—I don\'t recommend sending it to a local model unless you have a powerful server'
+
+[10:39] [scene:pricing]
+VISUAL: UI: SerpApi pricing page showing Starter ($25/month), Developer ($75/month), Production ($150/month), Big Data ($275/month)
+AUDIO: 'at home. So, here\'s how to give the local language model access to the internet. You give her her own tools and only send what fits in her context window. And if it\'s being read by artificial intelligence, send it in Markdown format'
+
+[10:51] [scene:talk]
+VISUAL: 
+AUDIO: '. The repository for this app and both blogs are in the description. Tell us in the comments which model you will launch or what question you want to ask using this app. And we at Sherpa AI offer'
+
+[11:03] [scene:talk]
+VISUAL: 
+AUDIO: '250 free searches every month. So, you can start testing this application with your local models and your own hardware. Thank you very much.'

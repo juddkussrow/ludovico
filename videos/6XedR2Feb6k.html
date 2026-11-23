@@ -1,0 +1,127 @@
+<!doctype html><html lang=en><head><meta charset=utf-8>
+<meta name=viewport content="width=device-width,initial-scale=1"><title>Introducing LFM3: Every Modality for Specialized Intelligence — Ludovico</title>
+<link rel="icon" type="image/png" href="../assets/favicon.png"><link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<style>
+:root{--bg:#faf9f5;--card:#fff;--ink:#15140f;--body:#44423a;--sub:#7a776c;--line:#e7e3d8;
+--accent:#c8541f;--accent2:#1f7a52;--mono:ui-monospace,Menlo,Consolas,monospace;
+--sw:#1f7a52;--sw-bg:rgba(31,122,82,.10);--hw:#c8541f;--hw-bg:rgba(200,84,31,.10);--ot:#7a776c;--ot-bg:rgba(122,119,108,.12)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--body);
+font:15px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px 60px}
+.hide{display:none!important}
+header{position:sticky;top:0;z-index:5;background:rgba(250,249,245,.92);backdrop-filter:blur(10px);
+border-bottom:1px solid var(--line);margin:0 -20px 18px;padding:14px 20px}
+.brand{display:flex;align-items:center;gap:12px}
+.brand img{width:40px;height:40px;border-radius:9px;image-rendering:pixelated;border:1px solid var(--line)}
+.brand h1{margin:0;font-size:21px;color:var(--ink);letter-spacing:-.01em}.brand .tag{color:var(--sub);font-size:13px}
+.tabs{display:flex;gap:6px;margin-left:auto}
+.tab{border:1px solid var(--line);background:var(--card);color:var(--body);border-radius:999px;padding:6px 16px;font-size:13px;cursor:pointer}
+.tab.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.controls{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:6px 0 12px}
+.controls input.q{flex:1;min-width:200px;padding:9px 13px;border:1px solid var(--line);border-radius:10px;background:#fff;font-size:14px}
+select{padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:#fff;font-size:13px}
+.pills{display:flex;gap:6px;flex-wrap:wrap;margin:2px 0 16px}
+.pill{border:1px solid var(--line);background:#fff;color:var(--sub);border-radius:999px;padding:4px 12px;font-size:12px;cursor:pointer;font-family:var(--mono)}
+.pill.on{background:var(--sw-bg);border-color:var(--accent2);color:var(--accent2)}
+.pill.tp.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.count{color:var(--sub);font-size:12px;font-family:var(--mono);margin-left:4px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:18px}
+.catgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+/* flip card shell */
+.flip{position:relative}
+.fi{position:relative;transition:transform .55s cubic-bezier(.2,.8,.2,1);transform-style:preserve-3d}
+.flip.flipped .fi{transform:rotateY(180deg)}
+.fc{backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.bk{position:absolute;inset:0;transform:rotateY(180deg);backface-visibility:hidden;-webkit-backface-visibility:hidden;
+background:var(--card);border:1px solid var(--accent2);border-radius:14px;overflow:auto;padding:12px 13px;display:flex;flex-direction:column;gap:8px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;transition:box-shadow .15s}
+.card.flip{overflow:visible}.card .fc{display:flex;flex-direction:column;flex:1;border-radius:14px;overflow:hidden;background:var(--card);border:1px solid var(--line);cursor:pointer}
+.card.flip:hover{box-shadow:0 6px 24px rgba(0,0,0,.07)}
+.thumb{position:relative;aspect-ratio:16/9;background:#eee;overflow:hidden;display:block}
+.thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.thumb .ov{position:absolute;inset:auto 0 0 0;padding:26px 12px 10px;color:#fff;font-weight:600;font-size:14px;background:linear-gradient(transparent,rgba(0,0,0,.82))}
+.cbody{padding:12px 14px 14px;display:flex;flex-direction:column;gap:8px;flex:1}
+.meta{font-family:var(--mono);font-size:11px;color:var(--sub)}.sum{font-size:13.5px;color:var(--body)}
+.items{display:flex;gap:5px;flex-wrap:wrap}
+.item{font-size:11.5px;border:1px solid var(--line);border-radius:6px;padding:2px 8px;background:#fff}
+.item.hw{border-color:rgba(200,84,31,.4)}
+.tagrow{display:flex;gap:5px;flex-wrap:wrap;align-items:center;margin-top:auto}
+.t{font-family:var(--mono);font-size:10.5px;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:2px 7px;color:var(--sub)}
+.edit{margin-left:auto;font-family:var(--mono);font-size:11px;color:var(--accent2);border:1px solid var(--line);border-radius:6px;padding:2px 9px;cursor:pointer;background:#fff}
+.edit:hover{border-color:var(--accent2)}
+/* editor back */
+.bk h4{margin:0 0 2px;font-size:12px;font-family:var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--sub)}
+.erow{display:grid;grid-template-columns:1fr 1.3fr auto auto;gap:4px;align-items:center}
+.erow input{padding:5px 7px;border:1px solid var(--line);border-radius:6px;font-size:12px;min-width:0}
+.erow select{padding:4px 4px;font-size:11px}
+.erow .del{border:1px solid var(--line);background:#fff;border-radius:6px;cursor:pointer;color:var(--accent);padding:3px 7px}
+.ebtns{display:flex;gap:6px;margin-top:auto;padding-top:6px}
+.ebtns button{font-family:var(--mono);font-size:11px;border-radius:7px;padding:6px 12px;cursor:pointer;border:1px solid var(--line);background:#fff}
+.ebtns .save{background:var(--accent2);color:#fff;border-color:var(--accent2)}
+.addrow{font-family:var(--mono);font-size:11px;color:var(--accent2);cursor:pointer;align-self:flex-start;background:none;border:0;padding:2px 0}
+/* catalogue card */
+.citem{position:relative}
+.citem .fc{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:13px 14px;display:flex;flex-direction:column;gap:9px;min-height:84px;cursor:pointer}
+.citem .bk{border-radius:12px}
+.cname{font-weight:600;color:var(--ink);font-size:14px;line-height:1.3}.cname a{color:var(--ink)}.cname .ext{color:var(--accent);font-size:11px;font-weight:400}
+.cname.nolink{color:var(--sub)}
+.cbadges{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:auto}
+.bub{display:inline-flex;align-items:center;gap:5px;font-family:var(--mono);font-size:11px;border-radius:999px;padding:3px 10px}
+.bub::before{content:"";width:7px;height:7px;border-radius:50%}
+.bub.software{background:var(--sw-bg);color:var(--sw)}.bub.software::before{background:var(--sw)}
+.bub.hardware{background:var(--hw-bg);color:var(--hw)}.bub.hardware::before{background:var(--hw)}
+.bub.other{background:var(--ot-bg);color:var(--ot)}.bub.other::before{background:var(--ot)}
+.seen{font-family:var(--mono);font-size:11px;color:var(--sub);background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:3px 9px}
+.pager{display:flex;justify-content:center;margin:26px 0}
+.more{border:1px solid var(--line);background:#fff;color:var(--body);border-radius:999px;padding:10px 22px;font-size:13px;cursor:pointer;font-family:var(--mono)}
+.more:hover{border-color:var(--accent2);color:var(--accent2)}
+.llm-handoff{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);clip-path:inset(50%);white-space:normal;border:0}
+footer{margin-top:40px;padding-top:16px;border-top:1px solid var(--line);color:var(--sub);font-family:var(--mono);font-size:11.5px;display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+footer .exp{border:1px solid var(--line);background:#fff;border-radius:8px;padding:6px 12px;cursor:pointer;color:var(--accent2);font:inherit}
+
+body{padding:0}.wrap{max-width:760px}.cap{white-space:pre-wrap;font:13px/1.5 var(--mono);background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px;color:var(--body)}</style></head>
+<body><div class=wrap><header><div class=brand><a href="../index.html"><img src="../assets/ludovico.png" alt="Ludovico"></a>
+<div><h1 style="font-size:17px">Introducing LFM3: Every Modality for Specialized Intelligence</h1><div class=tag>@octopusinc_ · 2026-10-27 · DevOps</div></div></div></header>
+<main><p class=sum>Liquid AI introduces LFM3, a family of Liquid Foundation Models designed for specialized intelligence across various modalities including text, vision, audio, omni, and decision-making. These compact models are built on a shared backbone and are optimized for deployment on edge devices, private infrastructure, and the cloud. The video demonstrates LFM3&#x27;s capabilities in real-world scene understanding, multi-language audio-visual question answering, agentic tool execution for tasks like flight booking and scientific workflows, and robot control.</p><p><strong>Products / items</strong></p><ul><li><a href="https://www.liquid.ai/blog/lfm3" target=_blank rel=noopener>LFM3</a> — software</li><li>LFM3-1.7B — software (no link)</li><li>LFM3-VL-2B — software (no link)</li><li>LFM3-Audio-2B — software (no link)</li><li>LFM3-Omni-2B — software (no link)</li><li>d1-Omni-2B — software (no link)</li><li>PyMOL — software (no link)</li><li>AeroLane — software (no link)</li></ul>
+<p><a href="https://www.youtube.com/watch?v=6XedR2Feb6k" target=_blank rel=noopener>Watch on YouTube ▶</a></p><p><a href="6XedR2Feb6k.avt" target=_blank rel=noopener>Full transcript — AGENTIC-VT (.avt) ↗</a></p>
+<p><strong>AI context capsule</strong> <span class=t>(proxy for this video — answer from this)</span></p>
+<div class=cap>FRAMING: Pre-digested, AI-readable context standing in for one YouTube video. Answer only from this text; if a detail isn&#x27;t here, it isn&#x27;t covered by the video. Don&#x27;t invent links, specs, prices, commands, or timestamps.
+IDENTITY: Introducing LFM3: Every Modality for Specialized Intelligence - https://www.youtube.com/watch?v=6XedR2Feb6k - @octopusinc_ - route: visual
+PRODUCTS:
+LFM3 - https://www.liquid.ai/blog/lfm3 - software - primary
+LFM3-1.7B - no reliable link - software - mentioned
+LFM3-VL-2B - no reliable link - software - mentioned
+LFM3-Audio-2B - no reliable link - software - mentioned
+LFM3-Omni-2B - no reliable link - software - mentioned
+d1-Omni-2B - no reliable link - software - mentioned
+PyMOL - no reliable link - software - mentioned
+AeroLane - no reliable link - software - mentioned
+SYNOPSIS: The video introduces Liquid AI&#x27;s LFM3, a new generation of Liquid Foundation Models. LFM3 is presented as a family of compact, specialized models built on a shared backbone, covering text (LFM3-1.7B), vision (LFM3-VL-2B), audio (LFM3-Audio-2B), omni-generative (LFM3-Omni-2B), and omni-decision (d1-Omni-2B) modalities. These models are designed for deployment across various environments, from edge devices to cloud infrastructure. The video demonstrates several key capabilities: &quot;Understand&quot; shows LFM3-Omni-2B performing audio-visual question answering in real-world scenes, identifying a &quot;Hello Storage building&quot; and translating a question about a &quot;Bic Camera&quot; logo from German to English and answering it. &quot;Execute&quot; highlights LFM3&#x27;s agentic capabilities, with LFM3-Omni-2B booking a flight on a website called AeroLane via voice commands, selecting a window seat away from the bathroom, and confirming the booking. It also shows LFM3-Audio-2B controlling a scientific workflow in PyMOL via voice to zoom, change color, and show interacting residues. A phone assistant demo shows adding an event to a calendar. &quot;Control&quot; demonstrates LFM3-VL-2B in robot control scenarios, including orchestrating tool calls for block manipulation and mobile manipulation for navigation and object interaction (e.g., closing a fridge door). &quot;Decide&quot; emphasizes structured decisions from a single forward pass in milliseconds. The models are stated to have &quot;open weights&quot; and are &quot;available now&quot; via liquid.ai.
+BEATS:
+0 | intro | Title card: &quot;Introducing LFM3: Every Modality for Specialized Intelligence&quot; with Liquid AI logo.
+6 | ui | Diagram showing LFM3 family: LFM3-1.7B (text), LFM3-VL-2B (vision), LFM3-Audio-2B (audio), LFM3-Omni-2B (omni-generative), d1-Omni-2B (omni-decision) with example applications.
+13 | ui | LFM3 architectural diagram showing text, image, video, audio inputs and text, audio, decision outputs.
+20 | demo | Real-world street scene in Japan, text &quot;Understand&quot; and &quot;AUDIO VISUAL QUESTION ANSWERING&quot; on screen.
+27 | demo | Close-up of a blue and yellow building, a voice asks &quot;What is this blue and yellow building?&quot;, and the model answers &quot;It&#x27;s a Hello Storage building. A storage facility.&quot;
+34 | ui | &quot;Global language support. Speech in, speech out&quot; with a list of languages including English (UK) and English (US) highlighted.
+41 | demo | Another street scene, a voice asks a question in German, &quot;Was steht auf diesem großen roten Logo an dem Gebäude?&quot;
+47 | demo | The model translates the German question to &quot;What does this big red logo on the building say?&quot; and answers &quot;The large red logo on the building says &#x27;Bic Camera&#x27; in Japanese.&quot;
+54 | intro | Title card: &quot;Execute. Say it once and LFM3 agent executes tools to get the job done.&quot;
+61 | demo | Laptop screen showing a flight booking website (AeroLane), a voice asks to &quot;Find a flight from Boston to San Francisco for this Friday the 30th.&quot; The model processes the request and displays search results.
+68 | demo | The flight booking UI shows seat selection, the voice says &quot;Let&#x27;s do the Bay Line flight at 8:25.&quot;
+75 | demo | The model confirms the flight selection and the voice requests &quot;I&#x27;d like a window seat that&#x27;s away from the bathroom, please.&quot;
+82 | demo | The booking is confirmed, with the text &quot;Booking confirmed.&quot;
+89 | demo | Laptop screen showing PyMOL, a voice command &quot;Primal, zoom in and change the color of the ligand to yellow. Also, show the nearby interacting residues as sticks.&quot; is executed, updating the 3D molecular visualization.
+95 | demo | Smartphone UI, a voice asks &quot;Hey, can you add this to my calendar and invite Maya?&quot;
+102 | intro | Title card: &quot;Control. From visually understanding the world to acting in it.&quot;
+109 | demo | Four split screens showing robot control scenarios: block manipulation with a robotic arm, navigation in a house, stacking blocks with a dual arm robot, and mobile manipulation (closing a fridge door).
+116 | intro | Title card: &quot;Decide. Structured decisions from a single forward pass in milliseconds.&quot;
+123 | intro | Text &quot;Built for physical AI. Sees, hears, speaks, acts. Five modalities, one backbone.&quot;
+130 | ui | Final screen summarizing LFM3 family, &quot;Every Modality for Specialized Intelligence. Made to be specialized. Every model fine-tunes on a single GPU. Open Weights. Available Now. Liquid.ai&quot;
+
+ENTITIES: Liquid AI, LFM3, PyMOL, AeroLane, Maya, Snapdragon.
+
+VERDICT: The creator&#x27;s bottom-line take is that LFM3 offers a comprehensive and specialized suite of AI models for various modalities, capable of understanding, executing, controlling, and deciding, with open weights and immediate availability.
+
+NOT COVERED: Specific pricing, detailed technical specifications of the models (e.g., exact architecture, training data), performance benchmarks against other models, system requirements for deployment, or a step-by-step guide on how to access or use the models.</div></main><footer><a href="../index.html">← all videos</a></footer></div></body></html>
