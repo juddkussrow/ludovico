@@ -1,0 +1,204 @@
+AGENTIC-VT 1.0
+
+[metadata]
+title: Tesla FSD V15: I Rebuilt Reality View From My Own Car
+channel: @octopusinc_
+duration: 10:16
+source: https://www.youtube.com/watch?v=u8SUx7tKaRM
+upload_date: 20261122
+transcript_source: captions+frames
+route: visual
+
+---
+
+[00:00] [scene:intro]
+VISUAL: Tesla FSD V15 Reality View UI shown on a car screen.
+AUDIO: 'So Tesla just launched version 15 of full self-driving and it\'s all cool and they\'ve got all the cool stuff with how it\'s like super safe and everything like that. Big Tesla fan, don\'t get me wrong, but this isn\'t going to be one of those normal Tesla like review videos where I'
+
+[00:12] [scene:talk]
+VISUAL: 
+AUDIO: 'drive around in my car all day. This is going to be something a little bit crazier. A big part of the V15 release was something called reality view. Reality View is Tesla\'s new UI that allows the car to basically render what'
+
+[00:26] [scene:intro]
+VISUAL: Multiple views of Tesla's Reality View UI on a car screen.
+AUDIO: 'is the actual surroundings and it\'s super cool. It looks insane. I can\'t wait for it to come to my Model 3. It looks like it\'s only rolling out to Model Y\'s right now. But that begs the question, I\'m a big tech guy. I like to'
+
+[00:40] [scene:talk]
+VISUAL: 
+AUDIO: 'be able to create stuff. And I was wondering, hm, could I build this? Could could I maybe even come close to it? I don\'t think I\'ll get to Tesla level, but let\'s see how close I can get. And uh safe to say the results are pretty'
+
+[00:55] [scene:demo]
+VISUAL: Six dashcam camera feeds displayed, with a diagram of camera positions.
+AUDIO: 'crazy, but we\'ll get to that. So, what I did is I went to my Tesla and I grabbed the dash cam clips. Uh dash cam clips are apparently recorded, so I had to go to like dash cam.tesla.com to unencrypt them. But then I had my six uh different'
+
+[01:09] [scene:talk]
+VISUAL: 
+AUDIO: 'camera views and around 13 minutes of footage of me just driving around town center where I live. So the whole input is only six videos and then some geo numbers like uh like GPS and speed and'
+
+[01:23] [scene:result]
+VISUAL: A 3D Gaussian splat reconstruction of a road intersection, showing "682,433 splats".
+AUDIO: 'stuff like that. The dash cam clip has the for the six cameras it has front, back and two on each side. Um, and then all the frames carry speed, steering, heading, and GPS around 36 times per'
+
+[01:36] [scene:talk]
+VISUAL: 
+AUDIO: 'second, which makes it really helpful to be able to determine some of this stuff while we build out this Gausian splatting model. One of the initial challenges that'
+
+[01:50] [scene:talk]
+VISUAL: 
+AUDIO: 'immediately presented itself was figuring out the placement of the cameras in the real world. Because to merge the six cameras into a single sort of environment, you have to know exactly where each sits relative to each other.'
+
+[02:02] [scene:demo]
+VISUAL: Visual comparison of two camera views (FRONT and RIGHT PILLAR) with matched feature points.
+AUDIO: 'So Tesla obviously has the easy way. They know all of this information from the factory. So I had to get a little clever. The way I was able to do this was to find the same thing with two cameras. So think of it as the side view'
+
+[02:16] [scene:talk]
+VISUAL: 
+AUDIO: 'cam and the front cam. And maybe there\'s like a crack in the road or something like that. Then I can align up those cameras and align them until that crack matches. Then I just do that with another two cameras. And then from that'
+
+[02:28] [scene:demo]
+VISUAL: Six dashcam camera feeds displayed, showing a car driving.
+AUDIO: 'I can build a map with a decent degree of accuracy where every single point is on the environment which makes it easier to then run this over and over and over again. Basically the result was then all'
+
+[02:41] [scene:talk]
+VISUAL: 
+AUDIO: 'six cameras were accurate to under one pixel. And it was actually funny when I was doing this, we found out that the cameras are a few milliseconds out of sync with each other, up to 8.7'
+
+[02:54] [scene:speaker]
+VISUAL: Creator speaking to the camera.
+AUDIO: 'milliseconds, which is a fun little discovery that I\'m sure Tesla is compensating for somewhere on the inside software side, but it was just an interesting discovery. Then the next step comes in where we have all of the camera positional data where we know'
+
+[03:07] [scene:talk]
+VISUAL: 
+AUDIO: 'where everything is. We know this camera\'s over there, that camera\'s over there, this camera\'s in front. Now comes the hard part where we actually have to project stuff and see what is like depth. We\'ve got to determine depth. And with [snorts] our eyes, this is pretty'
+
+[03:20] [scene:talk]
+VISUAL: 
+AUDIO: 'simple because one eye is here, one eye is here, and they\'re moved just a little bit. So as I\'m like looking at the camera right here, I can tell the camera is closer to me than the Christmas tree behind it. But Tesla, it only has one'
+
+[03:32] [scene:result]
+VISUAL: A 3D reconstruction of a road with blue lines indicating depth or feature points.
+AUDIO: 'camera going in every direction. So it can\'t do like the I think it\'s called like stereo stereopic stereo uh like stereopsy. I don\'t even know. put the editor, put the the correct word up. I\'m I\'m not a genius in this in any sense,'
+
+[03:44] [scene:talk]
+VISUAL: 
+AUDIO: 'but basically we would have to get a little bit smarter. So, we would have to do some sort of um uh generation or detection. The first attempt that we did was we did a rough depth map based on'
+
+[03:57] [scene:demo]
+VISUAL: Side-by-side comparison of a rendered scene (V1) and a "DIFFERENCE" view highlighting discrepancies.
+AUDIO: 'just uh a detection algorithm and we threw that directly into 3D and it looked so so bad. There was a bunch of tree smears and like the poles were like floating. So then we started going into'
+
+[04:11] [scene:talk]
+VISUAL: 
+AUDIO: 'a loop where we would render the splats from exactly where a real camera was and then compare with the real photo and then we would just loop over that to then nudge the splats to shrink the difference etc etc etc and then repeat.'
+
+[04:24] [scene:talk]
+VISUAL: 
+AUDIO: 'And each round um it got even better where then some of the trees would get filled in, the grass would appear under them and then the poles would stand like straight up. And then in about 3 hours later after going through all of the'
+
+[04:37] [scene:result]
+VISUAL: A tweet showing a "MASSIVE update with recreating tesla reality view" with a rendered road scene.
+AUDIO: 'footage and stuff like that, I had a full 3D world that I could fly around in. And it was great. It was awesome. And I posted this and a lot of people seem to enjoy it because I was like, "Massive update when I was working on this because it resembled something'
+
+[04:50] [scene:talk]
+VISUAL: 
+AUDIO: 'similar to what Tesla\'s reality view actually was." And we were getting closer. We\'re getting closer. But it wasn\'t perfect. Now, we did a couple of experiments along the way. I was just kind of throwing everything at it. I me and my agent were working through it and'
+
+[05:03] [scene:speaker]
+VISUAL: Creator speaking to the camera.
+AUDIO: 'we\'re just like what if we try maybe like a a pure diffusion uh method or what if we try um image generation or what if we try uh some sort of like image to 3D model stuff. All of that stuff failed. It was really really bad. Um we tried to do video projection where'
+
+[05:16] [scene:talk]
+VISUAL: 
+AUDIO: 'essentially uh from the view of the car like top down we would project the video onto like the Tesla screen and it just looked really weird and warped and'
+
+[05:28] [scene:result]
+VISUAL: Top-down view of a 3D reconstructed road with some visual artifacts.
+AUDIO: 'everything. So once we had that world generated, now we needed to focus on the different parts and aspects of the reality view where first off we needed to get the road. The road is ideal cuz'
+
+[05:40] [scene:talk]
+VISUAL: 
+AUDIO: 'the road is what the car is on and if you your car is not on the road, it just doesn\'t look good. So when working with a road, it\'s actually really easy because the roads have lane lines and lane lines can be compared with a lot of different cameras. So your front camera'
+
+[05:53] [scene:talk]
+VISUAL: 
+AUDIO: 'can see the lane line coming up on the left and then the side left view camera can see that same lane line and it can kind of be used to align everything. And since we have multiple views of each of those lane lines, we can then use that'
+
+[06:05] [scene:result]
+VISUAL: Cleaned-up top-down view of a 3D reconstructed road with clear lane markings.
+AUDIO: 'to overlap the camera angles to get everything with our splats properly working. So let\'s recap. So now we have a 3D world that is roughly correct that we can use for verifying stuff. And then we have our verified road map that has'
+
+[06:18] [scene:talk]
+VISUAL: 
+AUDIO: 'been generated because we know our lane lines and we we are able to line all of that stuff up and it looks great. It looks awesome. But now we have an issue because not everything in the world is just a 3D building or the road. There\'s'
+
+[06:31] [scene:result]
+VISUAL: 3D reconstructed road scene with a car and other vehicles rendered as simple models.
+AUDIO: 'other things on the road called cars. So now we needed a way to be able to take these splats, these like single point in time splats, but then animate them over'
+
+[06:43] [scene:talk]
+VISUAL: 
+AUDIO: 'time as dynamic splats because we know the cars are moving with us or against us or directly at us while they\'re crashing into us. And we need to make it so that way those are rendered alongside'
+
+[06:55] [scene:talk]
+VISUAL: 
+AUDIO: 'us while everything else stays stationary and it doesn\'t look like very blobby or blocky or something like that. The moving cars are cut out completely from the Gausian splots. That way when we\'re rendering the static stuff, it'
+
+[07:08] [scene:speaker]
+VISUAL: Creator speaking to the camera, with a tweet from Ashok Elluswamy about Tesla Reality View.
+AUDIO: 'just doesn\'t get in the way. Then they\'re tracked on its own with its own position and heading and then each car is replaced by a clean 3D model that drives the same path. Now, obviously this isn\'t exactly the same as what'
+
+[07:20] [scene:talk]
+VISUAL: 
+AUDIO: 'Tesla is doing. And this is where we kind of diverge where from Tesla\'s viewpoint, from what I can see is they have a standard diffusion model. If you zoom into some of the the videos that have been posted so far, you can kind of'
+
+[07:32] [scene:result]
+VISUAL: Side-by-side comparison of the 3D reconstructed environment and a raw camera feed.
+AUDIO: 'see where some of the text is wonky, sort of like AI image generation almost. And from what I can assume that they\'re doing, and Elon Musk has posted about this and some other people, but what I assume they\'re doing is they are taking'
+
+[07:44] [scene:talk]
+VISUAL: 
+AUDIO: 'that 3D data that we kind of got with the Gausian splotting, and then rendering the last mile of it, like the last 10% of it, with that diffusion model, probably based on Grock imagine or something like that to make'
+
+[07:58] [scene:talk]
+VISUAL: 
+AUDIO: 'everything look realistic with all the shading and all the other stuff like that, and then rendering it inside of Unreal Engine, which is probably a lot better. But you know what? We\'re just testing stuff. So, I was pretty happy when I saw the cars moving on the'
+
+[08:10] [scene:speaker]
+VISUAL: Creator speaking to the camera.
+AUDIO: 'overnight update because I let this run overnight and my agents were cooking on it all night long. And I wake up, I check my phone and I see this insane topown junction with all the cars and'
+
+[08:23] [scene:talk]
+VISUAL: 
+AUDIO: 'everything like that working. And I was like, "Holy cow, this is insane. This is absolutely crazy. So, this is basically everything that we'
+
+[08:38] [scene:speaker]
+VISUAL: Creator speaking to the camera, gesturing downwards.
+AUDIO: 'wanted. We wanted a top- down gausian splat that was generated from just the six cameras that we actually had. And I\'m close enough to call this good, but this is a really cool project and I\'m'
+
+[08:51] [scene:talk]
+VISUAL: 
+AUDIO: 'sure a lot of other people can do a ton to iterate on it. So, that\'s why I\'m making all of my research and everything open source. It\'s in the GitHub link below if you want to check it out and point your agent at it or just look into it yourself. But I think this could be a'
+
+[09:03] [scene:speaker]
+VISUAL: Creator speaking to the camera.
+AUDIO: 'super super cool little demo, and especially for all of the Tesla YouTubers. I\'m sure that they would appreciate taking in all of their dash cam footage, putting it into this, whatever I\'m going to call it, and then getting some like cool gausian splatting'
+
+[09:16] [scene:talk]
+VISUAL: 
+AUDIO: '3D environment that they can use for all the transitions in their videos and stuff like that. I know AI Driver or like Dirty Tesla would love that cuz they\'re always trying to find like the coolest visualizations. Actually, I\'m probably going to put it through uh'
+
+[09:28] [scene:talk]
+VISUAL: 
+AUDIO: 'maybe tonight. I did a while ago a 360 camera like an Insta 360 on the top of my Tesla a really really long time ago and I wonder if the Gausian splotting AI tools have gotten good enough that I can'
+
+[09:41] [scene:speaker]
+VISUAL: Creator speaking to the camera.
+AUDIO: 'rerun it through a pipeline similar to this to just from a single 180 camera get a realistic 3D environment. So stay tuned for that. Uh make sure to like and subscribe to get notified of that video. But uh yeah, this was a super fun build'
+
+[09:54] [scene:talk]
+VISUAL: 
+AUDIO: 'log. Um I hope you enjoyed it. Uh, I\'m going to keep posting these sorts of build logs on my channel. Um, as always, if you have any questions, make sure to leave it in the comments below and I will be sure to answer as many of them'
+
+[10:06] [scene:talk]
+VISUAL: 
+AUDIO: 'as I can. But yeah, my name is Ryan. Thank you for coming to my build log and I will see you next time.'
